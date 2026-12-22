@@ -636,6 +636,87 @@ abbr.gl{text-decoration:underline dotted color-mix(in srgb,var(--gold2) 80%,tran
 .hbk{margin-top:6px;padding-top:5px;border-top:1px dashed var(--line);font-size:12px;line-height:1.35;color:var(--ink);display:flex;flex-direction:column;gap:1px;cursor:help}
 .hbk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbk i{font-style:normal;font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-right:5px}.hbk small{font-size:10.5px;color:var(--mute);margin-left:4px}.hbk .hbg{color:var(--mute);margin-right:2px}
 .ph .hbk{margin:6px 0 2px;padding:5px 2px 0}
+
+/* ===== wiki-style (desktop) ===== */
+.gs{position:relative;align-self:center;margin:0 6px 0 4px}
+.gs input{width:250px;height:34px;border-radius:6px;border:1px solid #c9a24a;background:rgb(0 0 0/.22);color:#fff3dc;padding:0 30px 0 10px;font-size:13.5px}
+.gs input::placeholder{color:#f1dcb4;opacity:.75}
+.gs input:focus{outline:2px solid #e8c46a;background:rgb(0 0 0/.35);width:320px}
+.gs kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:600 11px/1 ui-monospace,monospace;color:#f1dcb4;border:1px solid #c9a24a;border-radius:4px;padding:2px 5px;pointer-events:none}
+.gs input:focus+kbd{display:none}
+.gsr{position:absolute;right:0;top:40px;width:440px;max-height:70vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--gold2);border-radius:10px;box-shadow:0 14px 40px rgb(0 0 0/.45);padding:6px;z-index:40}
+.gsr h5{margin:8px 8px 4px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.gsr button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:6px 8px;cursor:pointer;color:inherit;font-size:14px}
+.gsr button:hover,.gsr button.on{background:color-mix(in srgb,var(--gold2) 18%,transparent)}
+.gsr button small{color:var(--mute);font-size:12px;margin-left:auto;white-space:nowrap}
+.gsr .mav{flex:none}
+.gsr .gsk{width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:4px;background:var(--skbg);border-left:3px solid var(--q,var(--line));font-size:12px}
+.gsr .none{padding:10px;color:var(--mute);font-size:13.5px}
+.crumb{font-size:13px;color:var(--mute);margin:0 0 4px}.crumb b{color:var(--gold)}
+.hb2{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.hb2>#prof{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+.hbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
+.hbar input[type=search]{flex:1 1 260px;min-height:38px}
+.hbar .fp{display:flex;gap:4px}
+.hbar .fp button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+.hbar .fp button[aria-pressed=true]{background:var(--c,var(--red));border-color:var(--c,var(--red));color:#fff}
+.hbar label{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;cursor:pointer}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.hc2{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 8px 10px;cursor:pointer;color:var(--ink);transition:transform .12s,border-color .12s,box-shadow .12s}
+.hc2:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 6px 16px rgb(0 0 0/.18)}
+.hc2.sel{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold2)}
+.hring{position:relative;width:84px;height:84px;margin-bottom:8px}
+.hpic{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;overflow:hidden;border:3px solid var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 30%,transparent);background:color-mix(in srgb,var(--c) 22%,var(--card))}
+.hpic img{width:100%;height:100%;object-fit:cover}
+.hpic.ph{font:400 30px "Ma Shan Zheng","Noto Serif",serif;color:var(--c)}
+.hfac{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);background:var(--c);color:#fff;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.hc2 b{font-size:14.5px;line-height:1.25}
+.hc2 .hm{font-size:12px;color:var(--mute)}
+.hc2 .tierc{display:inline-block;font-weight:700;color:var(--gold)}
+.hc2 .hdv{width:70%;height:1px;background:var(--line);margin:6px 0 4px}
+.hc2 .hsl{font-size:10.5px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.hc2 .hsk{font-size:12.5px;color:var(--gold);font-weight:600;line-height:1.3}
+.hc2.own::after{content:"✓";position:absolute;top:7px;right:7px;width:20px;height:20px;border-radius:50%;background:var(--own-ink);color:#fff;font-size:12px;display:grid;place-items:center}
+.hc2.own{border-color:color-mix(in srgb,var(--own-ink) 60%,var(--line))}
+.tierbox{margin-top:22px}.tierbox>summary{cursor:pointer;font-weight:700;font-size:16px;padding:8px 0}
+.wh{display:flex;gap:14px;align-items:flex-start}
+.wh .prof-pt{float:none;margin:0;flex:none;width:120px;height:150px}
+.wh .whp{width:110px;height:110px;flex:none}
+.wh .whp .hpic{width:110px;height:110px}
+.wh h3{margin:0;font-size:24px;line-height:1.2}
+.wh .zh{font:400 18px "Ma Shan Zheng","Noto Serif",serif;color:var(--mute);margin-left:6px}
+.wbd{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.wbd span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--skbg)}
+.wbd .f{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.wbd .g{border-color:var(--gold2);color:var(--gold);font-weight:700}
+.wst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 4px}
+.wst div{font-size:11.5px;color:var(--mute)}.wst b{display:block;font-size:15px;color:var(--ink)}
+.wst i{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:3px;overflow:hidden}.wst i::before{content:"";display:block;height:100%;width:var(--p);background:var(--gold2)}
+.wact{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.wact .btn{font-size:13px;padding:6px 12px;min-height:34px}
+.wact .btn.on{background:var(--own-ink);border-color:var(--own-ink);color:#fff}
+.wsec{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:12px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.wsec h4{margin:0 0 8px;font-size:14px;color:var(--gold);letter-spacing:.03em;display:flex;align-items:center;gap:8px}
+.wsec h4::before{content:"";width:4px;height:14px;background:var(--gold2);border-radius:2px}
+.wsec h4 .note{font-weight:400;letter-spacing:0;margin-left:auto;font-size:11.5px}
+.wsec p{margin:4px 0}
+.wsk b{color:var(--gold);font-size:15px}
+.wchips{display:flex;flex-wrap:wrap;gap:5px}
+.wc{display:inline-flex;align-items:center;gap:5px;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--skbg);color:var(--ink)}
+.wc i{font-style:normal;color:var(--gold);font-weight:700;font-size:12px}
+.wc.own{border-color:var(--own-ink);box-shadow:inset 3px 0 0 var(--own-ink)}
+.wc.sk{border-left:3px solid var(--q,var(--line))}
+.wc .ty{font-size:11px;color:var(--mute)}
+button.wc{cursor:pointer}button.wc:hover{border-color:var(--gold2)}
+.wtb{width:100%;border-collapse:collapse;font-size:13px}
+.wtb th{background:none!important;font-family:inherit;font-size:12.5px;text-transform:none;letter-spacing:0;border:0;text-align:left;font-weight:600;color:var(--mute);width:7.5em;vertical-align:top;padding:5px 6px 5px 0}
+.wtb td{padding:4px 0;border-top:1px dashed var(--line)}.wtb tr:first-child td{border-top:0}
+.wtb .wc{font-size:12.5px;padding:2px 7px;margin:1px 0}
+.stag{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.stag span{font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--skbg);color:var(--ink)}
+.stag .sB{border-color:#c0562e;color:light-dark(#9a3a17,#f3a07c)}.stag .sM{border-color:#5a6fd0;color:light-dark(#3446a8,#a3b2ff)}
+.stag .sC{border-color:#9b4fc0;color:light-dark(#76309a,#d3a4ef)}.stag .sH{border-color:#2f9a5c;color:light-dark(#1f7444,#86dba8)}.stag .sD{border-color:#8a7a4a;color:light-dark(#6a5a2a,#e0cf96)}
+.card .skb{font-size:12.5px;padding:3px 10px;min-height:28px;margin-left:auto}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -656,7 +737,7 @@ abbr.gl{text-decoration:underline dotted color-mix(in srgb,var(--gold2) 80%,tran
    <a href="#tuong">Tướng<span class="lg"> &amp; tier</span></a>
    <a href="#cam-nang">Cẩm nang</a>
    <a href="#kien-thuc">Kiến thức</a>
-  </nav><label class="seasonsel"><span class="sr-only">Mùa</span><select id="season" aria-label="Chọn mùa"><optgroup label="Cơ bản"><option value="1">S1</option><option value="2">S2</option><option value="3">S3</option></optgroup><optgroup label="Quốc tế"><option value="W1">W1 · S4</option><option value="W2">W2 · S5</option><option value="W3">W3 · S6</option><option value="W4">W4 · S7</option></optgroup><optgroup label="Bản Trung"><option value="CN-S4a">S4 Hưng Hán</option><option value="CN-S4b">S4 Nam Quận</option><option value="CN-S5">S5 Nghiệp Chú</option><option value="CN-S11">S11</option><option value="CN-S12">S12</option><option value="CN-S13">S13</option><option value="CN-S15">S15</option><option value="CN-S15b">S15 đồng thời</option><option value="CN-S16">S16</option><option value="CN-S17">S17</option><option value="CN-S18">S18</option><option value="CN-S19">S19</option></optgroup><optgroup label="Vương Nghiệp"><option value="VN-CD">Chu Du</option><option value="VN-TT">Toàn Tướng</option></optgroup></select></label><button class="themebtn" id="themeBtn" aria-label="Đổi giao diện sáng/tối" title="Sáng / tối">☾</button>
+  </nav><label class="seasonsel"><span class="sr-only">Mùa</span><select id="season" aria-label="Chọn mùa"><optgroup label="Cơ bản"><option value="1">S1</option><option value="2">S2</option><option value="3">S3</option></optgroup><optgroup label="Quốc tế"><option value="W1">W1 · S4</option><option value="W2">W2 · S5</option><option value="W3">W3 · S6</option><option value="W4">W4 · S7</option></optgroup><optgroup label="Bản Trung"><option value="CN-S4a">S4 Hưng Hán</option><option value="CN-S4b">S4 Nam Quận</option><option value="CN-S5">S5 Nghiệp Chú</option><option value="CN-S11">S11</option><option value="CN-S12">S12</option><option value="CN-S13">S13</option><option value="CN-S15">S15</option><option value="CN-S15b">S15 đồng thời</option><option value="CN-S16">S16</option><option value="CN-S17">S17</option><option value="CN-S18">S18</option><option value="CN-S19">S19</option></optgroup><optgroup label="Vương Nghiệp"><option value="VN-CD">Chu Du</option><option value="VN-TT">Toàn Tướng</option></optgroup></select></label><div class="gs" role="search"><input id="gs" type="search" autocomplete="off" placeholder="Tìm tướng, chiến pháp, đội hình…" aria-label="Tìm nhanh (phím /)"><kbd>/</kbd><div id="gsr" class="gsr" hidden></div></div><button class="themebtn" id="themeBtn" aria-label="Đổi giao diện sáng/tối" title="Sáng / tối">☾</button>
 </div></div>
 <main class="band">
 <div class="wrap"><p id="seasonNote" class="snote" hidden></p><div id="ob" class="ob" hidden></div></div><div class="wrap">
@@ -731,13 +812,19 @@ abbr.gl{text-decoration:underline dotted color-mix(in srgb,var(--gold2) 80%,tran
  </section>
 
  <section id="tuong" hidden>
+  <p class="crumb">Tra cứu › <b>Võ tướng</b></p>
   <h2>Tướng &amp; tier</h2>
-  <div class="two">
+  <div class="two hb2">
    <div>
+    <div class="hbar"><input id="hbq" type="search" placeholder="Tìm tướng (Lã Bố, 呂布, Lu Bu, tên chiêu tự mang…)" aria-label="Tìm tướng"><div class="fp" id="hbF"></div><label><input type="checkbox" id="hbOwn"> Chỉ tướng trong kho</label><select id="hbS" aria-label="Sắp xếp"><option value="m">Phổ biến meta</option><option value="t">Theo tier</option><option value="a">A → Z</option></select></div>
+    <p class="note" id="hbC"></p>
+    <div class="hgrid" id="hbG"></div>
+    <details class="tierbox"><summary>Bảng tier S1 &amp; tướng cốt lõi</summary>
     <p class="note">Bảng phân hạng tướng S1 theo tài liệu "Meta List Mưu Định Thiên Hạ". Tên viền xanh là tướng bạn có. Bấm một tướng để xem hồ sơ.</p>
     <div class="scroll"><table class="tl stack" id="tierTbl"></table></div>
     <h3 style="margin:22px 0 8px;font-size:20px">Tướng cốt lõi</h3>
     <div class="scroll"><table class="stack" id="coreTbl"></table></div>
+    </details>
    </div>
    <div class="panel" id="prof"></div>
   </div>
@@ -953,6 +1040,13 @@ function variant(x,btn=true){
  const inPlan=plan.includes(x.id);const[a,b]=skCov(x);
  return `<div class="var"><h4>${x.name?esc(x.name)+' ':''}<span class="note">${esc(x.id)}</span>${b?`<span class="tag">CP có ${a}/${b}</span>`:''}</h4><div class="meta" style="margin-bottom:6px">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${varTable(x)}${x.note?`<p class="vnote">${esc(x.note)}</p>`:''}<details class="anad" data-ana="V${esc(x.id)}"><summary>Phân tích bổ trợ và thao lược</summary><div class="anab"></div></details>${btn?`<button class="btn add" data-add="${esc(x.id)}" ${inPlan?'disabled':''}>${inPlan?'Đã trong kế hoạch':'+ Thêm vào kế hoạch'}</button>`:''}</div>`;
 }
+function styleTags(x){
+ if(!x)return '';const c={B:0,M:0,C:0,H:0,D:0};
+ const CTL=/Hết Kế|Tước Vũ Khí|Choáng|Hỗn Loạn|Khiêu Khích|Sợ Hãi|Giao Chiến|Chế Ngự|Bất Động|Tê Liệt/;
+ for(const h of x.heroes){const ds=[HCI[h.n]?.ownDesc,...(h.sk||[]).flatMap(splitSk).map(s=>SCI[s]?.d)].filter(Boolean);
+  for(const d of ds){const t=tagSk(d);if(t.B)c.B++;if(t.M)c.M++;if(t.app.some(a=>CTL.test(a)))c.C++;if(t.heal)c.H++;if(t.red||t.shield)c.D++}}
+ const T=[['B','Binh đao',2],['M','Mưu lược',2],['C','Khống chế',1],['H','Hồi máu',1],['D','Giảm thương',1]].filter(([k,,m])=>c[k]>=m).sort((a,b)=>c[b[0]]-c[a[0]]).slice(0,4);
+ return T.length?`<div class="stag" title="Gắn tự động từ mô tả chiêu tự mang và chiến pháp của cách xếp đầu tiên (số = số chiêu có đặc điểm đó)">${T.map(([k,l])=>`<span class="s${k}">${l} ${c[k]}</span>`).join('')}</div>`:''}
 function card(g){
  const oc=ownCount(g.heroes);
  const gt=trioTier(g.heroes);const bt=gt?gt.t:'–';
@@ -961,7 +1055,7 @@ function card(g){
  const title=g.names[0]||g.heroes.join(' · ');const sub=g.names[0]?g.heroes.join(' · '):'';
  const srcT=g.srcs.map(s=>SRC[s]).join(', ');
  const FM=facMaj(g.heroes);
- return `<article class="card${oc===3?(bc>=50?' full':' fullh'):''}${FM&&FM.n===3?' fc3':''}${gt&&gt.t==='T0'?' t0g':''}" style="--fc:${FM?FACC[FM.f]:'var(--gold2)'}"><div class="top"><span class="tier ${tcls(gt?.tv)}" title="Tier đồng thuận: ${esc(tierWhy(gt))}"><small>Tier</small>${esc(bt)}</span><div class="ttl"><h3>${esc(title)}</h3>${sub?`<p class="tsub">${esc(sub)}</p>`:''}<div class="badges"><span class="bd ${oc===3?'bd-ok':oc===2?'bd-mid':'bd-no'}">${oc===3?'✓ Đủ 3 tướng':'Có '+oc+'/3 tướng'}</span>${oc===3?`<span class="bd bd-cp${bc<50?' lo':''}" title="Tỉ lệ chiến pháp bạn đã có, ở biến thể khớp nhất${bc<50?'. Dưới 50%: đủ tướng nhưng chưa xây được bài gốc':''}">CP có ${bc}%<i style="--p:${bc}%"></i></span>`:''}${FM?`<span class="bd bdf" title="${FM.n===3?'Cả 3 tướng cùng phe':'2/3 tướng cùng phe'}">${FM.n===3?'Thuần ':''}${esc(FM.f)}</span>`:''}<span class="bd" title="${esc(srcT)}">${g.srcs.length} nguồn · ${g.items.length} biến thể</span></div></div></div><div class="trio">${g.heroes.map(n=>heroBlock(g,n)).join('')}</div><details class="more"><summary>Xem ${vis.length} cách xếp chi tiết</summary><p class="note srcl">Nguồn: ${esc(srcT)}</p>${vis.map(x=>variant(x)).join('')}</details></article>`;
+ return `<article class="card${oc===3?(bc>=50?' full':' fullh'):''}${FM&&FM.n===3?' fc3':''}${gt&&gt.t==='T0'?' t0g':''}" style="--fc:${FM?FACC[FM.f]:'var(--gold2)'}"><div class="top"><span class="tier ${tcls(gt?.tv)}" title="Tier đồng thuận: ${esc(tierWhy(gt))}"><small>Tier</small>${esc(bt)}</span><div class="ttl"><h3>${esc(title)}</h3>${sub?`<p class="tsub">${esc(sub)}</p>`:''}<div class="badges"><span class="bd ${oc===3?'bd-ok':oc===2?'bd-mid':'bd-no'}">${oc===3?'✓ Đủ 3 tướng':'Có '+oc+'/3 tướng'}</span>${oc===3?`<span class="bd bd-cp${bc<50?' lo':''}" title="Tỉ lệ chiến pháp bạn đã có, ở biến thể khớp nhất${bc<50?'. Dưới 50%: đủ tướng nhưng chưa xây được bài gốc':''}">CP có ${bc}%<i style="--p:${bc}%"></i></span>`:''}${FM?`<span class="bd bdf" title="${FM.n===3?'Cả 3 tướng cùng phe':'2/3 tướng cùng phe'}">${FM.n===3?'Thuần ':''}${esc(FM.f)}</span>`:''}<span class="bd" title="${esc(srcT)}">${g.srcs.length} nguồn · ${g.items.length} biến thể</span><a class="btn skb" href="#cam-nang" data-kcgo="${esc(JSON.stringify(vis[0].heroes.map(h=>({n:h.n,sk:h.sk||[]}))))}" title="Mở bảng Khắc chế: đội này dễ bị khắc bởi gì, và khắc được ai">So kèo →</a></div></div></div>${styleTags(vis[0])}<div class="trio">${g.heroes.map(n=>heroBlock(g,n)).join('')}</div><details class="more"><summary>Xem ${vis.length} cách xếp chi tiết</summary><p class="note srcl">Nguồn: ${esc(srcT)}</p>${vis.map(x=>variant(x)).join('')}</details></article>`;
 }
 function renderList(){
  const f=filtered();
@@ -1000,26 +1094,47 @@ function renderTier(){
  $('tierTbl').innerHTML=`<thead><tr><th>Tier</th><th>Sát thương</th><th>Hàng trước / Chống chịu</th><th>Hỗ trợ / Hồi máu</th></tr></thead><tbody>${TIERS.map(r=>`<tr><td><b>${r[0]}</b></td><td>${tierCell(r[1])}</td><td>${tierCell(r[2])}</td><td>${tierCell(r[3])}</td></tr>`).join('')}</tbody>`;
  $('coreTbl').innerHTML=`<thead><tr><th>Tướng</th><th>Phe · binh chủng</th><th>Vai trò</th></tr></thead><tbody>${CORE.map(r=>`<tr><td><button class="chip${owned.has(r[0])?' own':''}" data-prof="${esc(r[0])}">${esc(r[0])}</button></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody>`;
 }
+let PROFN='';const hb={f:'',own:false,s:'m',q:''};
+const tierOfH=n=>{const r=TIERS.find(r=>r.slice(1).some(a=>a.includes(n)));return r?r[0]:''};
+const tierNum=t=>t?(t.startsWith('T0.8')?0.9:(parseFloat(t.replace('T',''))||0)):9;
+const FZH={'Ngụy':'魏','Thục':'蜀','Ngô':'吴','Quần':'群'};
+function hpic(n){const fc=FACC[facOf(n)]||'var(--mute)';const p=portrait(n,'hpic');return p||`<span class="hpic ph">${esc((HCI[n]?.zh||'').slice(0,1)||FZH[facOf(n)]||n.slice(0,1))}</span>`}
+function heroCnt(){const m={};for(const x of L)for(const h of x.heroes)m[h.n]=(m[h.n]||0)+1;return m}
+function renderHB(){
+ $('hbF').innerHTML=[['','Tất cả'],['Ngụy','Ngụy'],['Thục','Thục'],['Ngô','Ngô'],['Quần','Quần']].map(([v,l])=>`<button data-hbf="${v}" aria-pressed="${hb.f===v}" style="--c:${FACC[v]||'var(--red)'}">${l}</button>`).join('');
+ const C=heroCnt(),q=fold(hb.q);
+ let hs=HCAT.filter(h=>(!hb.f||h.fac===hb.f)&&(!hb.own||owned.has(h.n))&&(!q||fold(h.n+' '+h.zh+' '+(h.own||'')).includes(q)));
+ hs.forEach(h=>{h._c=C[h.n]||0;h._t=tierOfH(h.n)});
+ hs.sort(hb.s==='a'?(x,y)=>x.n.localeCompare(y.n,'vi'):hb.s==='t'?(x,y)=>(tierNum(x._t)-tierNum(y._t))||(y._c-x._c):(x,y)=>(y._c-x._c)||x.n.localeCompare(y.n,'vi'));
+ $('hbC').textContent=`${hs.length} võ tướng · ${owned.size} trong kho · số "đội meta" đếm theo mùa đang chọn`;
+ $('hbG').innerHTML=hs.map(h=>`<button class="hc2${owned.has(h.n)?' own':''}${h.n===PROFN?' sel':''}" data-prof="${esc(h.n)}" style="--c:${FACC[h.fac]||'var(--mute)'}" title="${owned.has(h.n)?'Có trong kho · ':''}Bấm xem hồ sơ"><span class="hring">${hpic(h.n)}${h.fac?`<span class="hfac">${esc(h.fac)}</span>`:''}</span><b>${esc(h.n)}</b><span class="hm">${h._c} đội meta${h._t?` · <span class="tierc">${esc(h._t)}</span>`:''}</span>${h.own?`<span class="hdv"></span><span class="hsl">Tự mang</span><span class="hsk">${esc(h.own)}</span>`:''}</button>`).join('')||'<p>Không có tướng nào khớp.</p>';
+}
 function heroFreq(n){const sk={};for(const x of L)for(const h of x.heroes)if(h.n===n)for(const s of h.sk||[])for(const p of splitSk(s))sk[p]=(sk[p]||0)+1;return Object.entries(sk).sort((a,b)=>b[1]-a[1])}
 function renderProf(n){
- n=n||(owned.size?[...owned][0]:'Tôn Kiên');
+ n=n||PROFN||(owned.size?[...owned][0]:'Tôn Kiên');PROFN=n;
+ document.querySelectorAll('#hbG .hc2').forEach(b=>b.classList.toggle('sel',b.dataset.prof===n));
  const its=L.filter(x=>x.heroes.some(h=>h.n===n));
- const pa={},bk={};
- for(const x of its){for(const h of x.heroes){if(h.n===n){if(h.books)bk[h.books]=(bk[h.books]||0)+1}else pa[h.n]=(pa[h.n]||0)+1}}
+ const pa={};for(const x of its)for(const h of x.heroes)if(h.n!==n)pa[h.n]=(pa[h.n]||0)+1;
  const top=(o,k)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,k);
- const bars=(arr,kind)=>{const mx=arr[0]?.[1]||1;return `<div class="bars">${arr.map(([s,c])=>{const own=kind==='h'?owned.has(s):mysk.has(s),ci=kind==='h'?null:SCI[s];const lab=kind==='h'?`<button class="bnm${own?' own':''}" data-prof="${esc(s)}" title="${own?'Bạn có':'Bạn chưa có'} · bấm xem hồ sơ">${miniAv(s)}<span>${esc(s)}</span></button>`:`<span class="bnm${own?' own':''}" title="${own?'Bạn có':'Bạn chưa có'}${ci?.d?' · '+esc(ci.d):''}"><span class="sli">${ci?.t?TYG[ci.t]||'':'?'}</span><span>${esc(s)}</span></span>`;return `<div class="${own?'own':''}">${lab}<i style="width:${c/mx*100}%"></i><span>${c}</span></div>`}).join('')}</div>`};
- const tr=TIERS.find(r=>r.slice(1).some(a=>a.includes(n)));const hc=HCI[n];
- $('prof').innerHTML=`${portrait(n,'pt prof-pt')}<h3 style="color:${col(n)}">${esc(n)}</h3><p class="meta"><span>${esc(facOf(n)||'Chưa rõ phe')}${hc?.troop?' · '+esc(hc.troop):''}</span><span>${tr?'Tier '+tr[0]:'Chưa có trong tier list'}</span><span>Có mặt trong ${its.length} đội hình</span>${owned.has(n)?'<span class="bd-ok bdo">✓ Bạn đang có</span>':'<span>Bạn chưa có</span>'}</p>
- ${hc?.own?`<p><b>Tự mang: ${esc(hc.own)}</b> <span class="note">(${esc(hc.ownType)}${hc.tr?', tên dịch':''})</span><br><span class="note">${esc(hc.ownDesc)}</span></p>`:''}
- ${hc?.alt?.length?hc.alt.map(a=>`<p class="note"><b>Bản khác tự mang: ${esc(a.own)}</b> (${esc(a.ownType)}, ${a.cnt} đội)<br>${esc(a.ownDesc)}</p>`).join(''):''}
- ${hc?.st?`<p class="meta"><span>Võ ${hc.st[0]} · Trí ${hc.st[1]} · Thống ${hc.st[2]} · Tốc ${hc.st[3]}</span>${hc.tier?`<span>sgmdtx xếp ${esc(hc.tier)}</span>`:''}${hc.role?.length?`<span>Vai trò: ${esc(hc.role.join(', '))}</span>`:''}</p>`:''}
- ${(()=>{const bs=BD.filter(b=>b.m.includes(n));return bs.length?`<p><b>Duyên</b></p><ul>${bs.map(b=>`<li><b>${esc(b.n)}</b>: ${esc(b.d)} <span class="note">(cần thêm 1 trong: ${b.m.filter(m=>m!==n).map(m=>`<button class="bnm in${owned.has(m)?' own':''}" data-prof="${esc(m)}">${esc(m)}</button>`).join(', ')})</span></li>`).join('')}</ul>`:''})()}
- ${hc?.bk?.length?`<p><b>Thao lược hay dùng</b> <span class="note">(gom từ các nguồn, số lần xuất hiện)</span></p><ul>${hc.bk.map(([b,c])=>`<li>${esc(b)} <span class="note">×${c}</span></li>`).join('')}</ul>${hc.pt?.length?`<p class="note">Cộng điểm: ${esc(hc.pt.join(' / '))}${hc.gr?.length?' · Trang bị: '+esc(hc.gr.map(g=>g.replace(/([a-zà-ỹ])([A-ZĐ])/g,'$1 / $2')).join(' / ')):''}</p>`:''}`:''}
- ${hc?.gold?`<p><b>Thao lược vàng riêng</b></p><ul>${hc.gold.map(([a,b])=>`<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join('')}</ul>`:''}
- <p><b>Chiến pháp hay gắn nhất</b> <span class="olg"><span class="ok">✓ xanh</span> = bạn có</span></p>${bars(heroFreq(n).slice(0,8),'s')}
- <p><b>Hay đi cùng</b> <span class="olg"><span class="ok">✓ xanh</span> = bạn có · bấm tên để xem hồ sơ</span></p>${bars(top(pa,8),'h')}
- 
- <p><a class="btn pri" href="#doi-hinh" data-q="${esc(n)}">Xem các đội có ${esc(n)}</a></p>`;
+ const cnt=(k,f)=>{const m={};for(const x of its)for(const h of x.heroes)if(h.n===n&&h[k]){const v=f(String(h[k]).replace(/\s+/g,' ').trim());if(v)m[v]=(m[v]||0)+1}return top(m,5)};
+ const hc=HCI[n]||{},fac=facOf(n),fc=FACC[fac]||'var(--mute)',tr=tierOfH(n),own=owned.has(n);
+ const tro=cnt('troop',v=>v.split(/[\/,(]/)[0].trim()),pts=cnt('pts',nPt),bks=cnt('books',nBk),grs=cnt('gear',v=>v.replace(/([a-zà-ỹ])([A-ZĐ])/g,'$1 / $2').replace(/\s*\/\s*/g,' / '));
+ const wc=(arr,f=v=>v)=>arr.map(([v,c])=>`<span class="wc">${esc(f(v))}${c!=null?` <i>(${c})</i>`:''}</span>`).join('');
+ const bq=v=>v.split(' · ').map(x=>'《'+x+'》').join(' ');
+ const rows=[['Binh chủng',tro.length?wc(tro):hc.troop?wc([[hc.troop,null]]):''],['Cộng điểm',pts.length?wc(pts):hc.pt?.length?wc(hc.pt.map(p=>[nPt(p),null])):''],['Thao lược',bks.length?wc(bks,bq):hc.bk?.length?wc(hc.bk.map(([b,c])=>[b,c]),bq):''],['Trang bị',grs.length?wc(grs):hc.gr?.length?wc(hc.gr.map(g=>[g.replace(/([a-zà-ỹ])([A-ZĐ])/g,'$1 / $2'),null])):'']].filter(r=>r[1]);
+ const sk=heroFreq(n).slice(0,10),pt=top(pa,8),bs=BD.filter(b=>b.m.includes(n));
+ const stl=['Võ','Trí','Thống','Tốc'];
+ $('prof').innerHTML=`<p class="crumb">Võ tướng › <b>${esc(n)}</b></p>
+ <div class="wh" style="--c:${fc}">${DESK.matches&&portrait(n,'pt prof-pt')||`<span class="whp">${hpic(n)}</span>`}<div style="min-width:0;flex:1"><h3 style="color:${col(n)}">${esc(n)}</h3>${hc.zh?`<span class="zh">${esc(hc.zh)}</span>`:''}
+ <div class="wbd">${fac?`<span class="f">${esc(fac)}</span>`:''}${hc.troop?`<span>${esc(hc.troop)}</span>`:''}<span class="g">${tr?'Tier '+esc(tr):'Chưa có tier'}</span><span>${its.length} đội meta</span>${hc.tier?`<span title="Xếp hạng theo sgmdtx">sgmdtx ${esc(hc.tier)}</span>`:''}${hc.role?.length?`<span>${esc(hc.role.join(', '))}</span>`:''}</div>
+ ${hc.st?`<div class="wst">${hc.st.map((v,i)=>`<div>${stl[i]}<b>${v}</b><i style="--p:${Math.min(100,v/1.5)}%"></i></div>`).join('')}</div>`:''}
+ <div class="wact"><button class="btn${own?' on':''}" data-own="${esc(n)}">${own?'✓ Trong kho · bấm để bỏ':'+ Thêm vào kho'}</button><a class="btn pri" href="#doi-hinh" data-q="${esc(n)}">Xem ${its.length} đội có ${esc(n)} →</a></div></div></div>
+ ${hc.own?`<div class="wsec wsk"><h4>Kỹ năng tự mang</h4><p><b>${esc(hc.own)}</b></p><div class="wchips"><span class="wc">Loại: ${esc(hc.ownType||'?')}</span>${hc.tr?'<span class="wc">Tên dịch tạm</span>':''}</div><p class="note">${esc(hc.ownDesc)}</p>${hc.alt?.length?hc.alt.map(a=>`<p class="note"><b>Bản khác: ${esc(a.own)}</b> (${esc(a.ownType)}, ${a.cnt} đội) · ${esc(a.ownDesc)}</p>`).join(''):''}</div>`:''}
+ ${rows.length?`<div class="wsec"><h4>Thông số trong đội meta</h4><table class="wtb">${rows.map(r=>`<tr><th>${r[0]}</th><td><div class="wchips">${r[1]}</div></td></tr>`).join('')}</table><p class="note">Số trong ngoặc = số cách xếp (mùa đang chọn) có lựa chọn đó. Không có số = gom từ bảng tướng.</p></div>`:''}
+ ${hc.gold?`<div class="wsec"><h4>Thao lược vàng riêng</h4>${hc.gold.map(([a,b])=>`<p><b>${esc(a)}</b>: <span class="note">${esc(b)}</span></p>`).join('')}</div>`:''}
+ ${sk.length?`<div class="wsec"><h4>Chiến pháp hay mang <span class="note">viền xanh = bạn có · ×n = số cách xếp</span></h4><div class="wchips">${sk.map(([s,c])=>{const ci=SCI[s]||{},o=mysk.has(s);return `<span class="wc sk ${QC[ci.q]||''}${o?' own':''}" title="${esc([ci.t,ci.q,o?'Bạn có':'Bạn chưa có',ci.d].filter(Boolean).join(' · '))}">${ci.t?`<span class="ty">${TYG[ci.t]||''}</span>`:''}${esc(s)}${ci.tr?' <span class="ty">tạm dịch</span>':''} <i>×${c}</i></span>`}).join('')}</div></div>`:''}
+ ${pt.length?`<div class="wsec"><h4>Hay đi cùng <span class="note">bấm để xem hồ sơ</span></h4><div class="wchips">${pt.map(([m,c])=>`<button class="wc${owned.has(m)?' own':''}" data-prof="${esc(m)}">${miniAv(m)}${esc(m)} <i>×${c}</i></button>`).join('')}</div></div>`:''}
+ ${bs.length?`<div class="wsec"><h4>Duyên</h4>${bs.map(b=>`<p><b>${esc(b.n)}</b>: ${esc(b.d)}<br><span class="note">Cần thêm 1 trong:</span> ${b.m.filter(m=>m!==n).map(m=>`<button class="bnm in${owned.has(m)?' own':''}" data-prof="${esc(m)}">${esc(m)}</button>`).join(', ')}</p>`).join('')}</div>`:''}`;
 }
 function renderKnow(){
  $('formTbl').innerHTML=`<thead><tr><th>Tên chuẩn</th><th>Các nguồn gọi</th><th>Hiệu ứng</th></tr></thead><tbody>${FORMS.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody>`;
@@ -1751,11 +1866,11 @@ function route(){
  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==ok);document.body.classList.toggle('hcmp',ok!=='doi-hinh');
  document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(ok==='ke-hoach'){if(!plan.length&&owned.size)autoPlan();else renderPlan()}
- if(ok==='tuong'){renderTier();if(!$('prof').innerHTML)renderProf()}
+ if(ok==='tuong'){renderTier();renderHB();if(!$('prof').innerHTML)renderProf()}
  if(ok==='kho')renderKho();
  const O=obState();if(ok==='doi-hinh'&&O.k)obSet('d');if(ok==='ke-hoach'&&plan.length&&O.k&&O.d)obSet('p');renderOB();
 }
-function refreshOwned(){KCP=null;obSet('k');save();renderStats();renderOwnSum();renderList();if(!$('kho').hidden)renderKho();renderCombo()}
+function refreshOwned(){KCP=null;obSet('k');save();renderStats();renderOwnSum();renderList();if(!$('kho').hidden)renderKho();renderCombo();if(!$('tuong').hidden){renderTier();renderHB();if(PROFN)renderProf(PROFN)}}
 
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches)return;
  if(d.matches('details.pk')&&d.open){document.querySelectorAll('details.pk[open]').forEach(o=>{if(o!==d)o.open=false});const[i,hi,j]=d.dataset.pk.split('|').map(Number);const m=d.querySelector('.pkm');m.innerHTML=pickHtml(i,hi,j);const r=d.getBoundingClientRect(),below=innerHeight-r.bottom-12,above=r.top-70;const up=below<360&&above>below;m.classList.toggle('up',up);m.style.maxHeight=Math.max(240,Math.min(480,up?above:below))+'px';setTimeout(()=>m.querySelector('.pkq')?.focus({preventScroll:true}),0)}
@@ -1766,6 +1881,27 @@ function pkFilter(m){const q=fold(m.querySelector('.pkq')?.value||''),f=m.queryS
  const e=m.querySelector('.pke');if(e)e.hidden=n>0}
 document.addEventListener('input',e=>{if(e.target.classList?.contains('pkq'))pkFilter(e.target.closest('.pkm'))});
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.pkc');if(!c)return;e.preventDefault();const m=c.closest('.pkm');m.querySelectorAll('.pkc').forEach(z=>z.classList.toggle('on',z===c));pkFilter(m)});
+
+$('hbq').addEventListener('input',e=>{hb.q=e.target.value;renderHB()});
+$('hbOwn').addEventListener('change',e=>{hb.own=e.target.checked;renderHB()});
+$('hbS').addEventListener('change',e=>{hb.s=e.target.value;renderHB()});
+$('hbF').addEventListener('click',e=>{const b=e.target.closest('[data-hbf]');if(!b)return;hb.f=b.dataset.hbf;renderHB()});
+(function(){const I=$('gs'),R=$('gsr');let A=[],k=-1;
+ const go=o=>{R.hidden=true;I.value='';I.blur();if(o.t==='h'){location.hash='#tuong';setTimeout(()=>{renderProf(o.n);$('prof').scrollTop=0},0)}else{location.hash='#doi-hinh';setTimeout(()=>{$('q').value=o.q;shown=60;renderList();$('list').scrollIntoView({block:'start'})},0)}};
+ const draw=()=>{const q=fold(I.value);if(!q){R.hidden=true;return}
+  const sc=(t,z)=>{const f=fold(t);return f.startsWith(q)?0:f.includes(q)?1:z&&z.includes(I.value.trim())?1:9};
+  const H=HCAT.map(h=>[sc(h.n,h.zh),h]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||(b[1].cnt-a[1].cnt)).slice(0,6).map(a=>({t:'h',n:a[1].n,h:`${miniAv(a[1].n)}<span>${esc(a[1].n)}${a[1].zh?` <span class="note">${esc(a[1].zh)}</span>`:''}</span><small>${esc(a[1].fac||'')} · ${a[1].cnt} đội</small>`}));
+  const S=SCAT.map(s=>[sc(s.n,s.zh),s]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||(b[1].cnt-a[1].cnt)).slice(0,6).map(a=>({t:'s',q:a[1].n,h:`<span class="gsk ${QC[a[1].q]||''}">${TYG[a[1].t]||'?'}</span><span>${esc(a[1].n)}</span><small>${esc(a[1].q||'')} · ${a[1].cnt} đội${mysk.has(a[1].n)?' · ✓ có':''}</small>`}));
+  const D=G.filter(g=>g.names[0]&&fold(g.names.join(' ')).includes(q)).slice(0,5).map(g=>({t:'d',q:g.names[0],h:`<span>${esc(g.names[0])}</span><small>${esc(g.heroes.join(' · '))}</small>`}));
+  A=[...H,...S,...D];k=A.length?0:-1;let i=0;
+  const sec=(t,arr)=>arr.length?`<h5>${t}</h5>`+arr.map(o=>`<button data-gi="${i++}"${i===1?' class="on"':''}>${o.h}</button>`).join(''):'';
+  R.innerHTML=(sec('Võ tướng → hồ sơ',H)+sec('Chiến pháp → lọc đội hình',S)+sec('Đội hình',D))||'<div class="none">Không tìm thấy. Thử tên không dấu, tên Trung hoặc tên chiêu.</div>';R.hidden=false};
+ I.addEventListener('input',draw);I.addEventListener('focus',draw);
+ I.addEventListener('keydown',e=>{const bs=R.querySelectorAll('[data-gi]');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!bs.length)return;k=(k+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,j)=>b.classList.toggle('on',j===k));bs[k].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'&&A[k]){e.preventDefault();go(A[k])}else if(e.key==='Escape'){R.hidden=true;I.blur()}});
+ R.addEventListener('mousedown',e=>{const b=e.target.closest('[data-gi]');if(b){e.preventDefault();go(A[+b.dataset.gi])}});
+ I.addEventListener('blur',()=>setTimeout(()=>R.hidden=true,120));
+ document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();I.focus();I.select()}});
+})();
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.pk[open]').forEach(o=>o.open=false)});
 document.addEventListener('toggle',e=>{const dd=e.target;if(!dd.matches||!dd.matches('details.anad')||!dd.open)return;const b=dd.querySelector('.anab');if(b.dataset.done)return;const k=dd.dataset.ana;let html='';
  if(k[0]==='P'&&ANA[k])html=ANA[k]();else if(k[0]==='V'){const x=L.find(y=>y.id===k.slice(1));if(x)html=analyze(x,x.heroes.map(h=>{const sk=(h.sk||[]).map(z=>splitSk(z)[0]).filter(Boolean);if(sk.length<2&&h.opt)sk.push(...h.opt.slice(0,2-sk.length));return{n:h.n,sk,h}}))}
@@ -1800,7 +1936,7 @@ document.addEventListener('click',e=>{
   if(rep)plan[+k]=rep;else plan.splice(+k,1);saveOvr();save();renderPlan();toast(`Đội ${+i+1} đã mượn tướng. ${rep?`Đội ${+k+1} được ráp lại bằng bộ khác.`:`Không ráp lại được Đội ${+k+1} nên đã bỏ.`}`,()=>{const pl=plan.slice();pl[+i]=oldI;if(rep)pl[+k]=oldK;else pl.splice(+k,0,oldK);plan=pl;save();renderPlan()})}
  else if(t.dataset.swap){const k=t.dataset.swap.indexOf('|'),i=+t.dataset.swap.slice(0,k);if(plan[i])delete ovrOf()[plan[i]];plan[i]=t.dataset.swap.slice(k+1);saveOvr();save();renderPlan();$('team-'+i)?.scrollIntoView({block:'start',behavior:'smooth'})}
  else if(t.dataset.jump){$('team-'+t.dataset.jump)?.scrollIntoView({block:'start',behavior:'smooth'})}
- else if(t.dataset.prof){renderProf(t.dataset.prof);$('prof').scrollIntoView({block:'nearest'})}
+ else if(t.dataset.prof){if($('tuong').hidden)location.hash='#tuong';renderProf(t.dataset.prof);$('prof').scrollTop=0;$('prof').scrollIntoView({block:'nearest'})}
  else if(t.dataset.q!==undefined&&t.tagName==='A'){$('q').value=t.dataset.q;shown=60;renderList()}
  else if(t.id==='goAuto'){plan=[];save()}
 });
@@ -1855,7 +1991,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('assets/heroes/map.json'
  for(const n of ALLH)if(!HCI[n]){const h={n,zh:'',fac:FAC[n]||'',troop:'',own:'',ownType:'',ownDesc:'',carry:[],cnt:L.filter(x=>x.heroes.some(y=>y.n===n)).length};HCAT.push(h);HCI[n]=h}
  group();$('loading').remove();$('season').value=SEASON;seasonNote();
  renderStats();renderOwnSum();renderSrc();renderList();renderKnow();renderCombo();route();
- DESK.addEventListener('change',()=>{renderList();if($('heroGrid').innerHTML)renderKho();const h=$('prof').querySelector('h3');if(h)renderProf(h.textContent)});
+ DESK.addEventListener('change',()=>{renderList();if($('heroGrid').innerHTML)renderKho();if(!$('tuong').hidden)renderHB();if(PROFN)renderProf(PROFN)});
 }).catch(err=>{$('loading').textContent='Không tải được dữ liệu: '+err.message});
 }
 
