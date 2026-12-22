@@ -629,6 +629,11 @@ abbr.gl{text-decoration:underline dotted color-mix(in srgb,var(--gold2) 80%,tran
 .kcwh{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .kcbar{display:block;flex:0 0 110px;width:110px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.kcbar i{display:block;height:100%;width:var(--p);background:var(--okc)}.kcw .kcbar i{background:var(--red)}
 .kct .tier.sm{display:inline-block;padding:2px 6px;border-radius:4px;font-weight:700;background:var(--red);color:#fbe9c4}.kct .tier.sm.t1{background:#9a6a12}.kct .tier.sm.tn{background:var(--mute)}
+
+/* ---- thao lược on hero cards ---- */
+.hbk{margin-top:6px;padding-top:5px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.4;color:var(--mute)}
+.hbk b{color:var(--ink);font-weight:600}
+.ph .hbk{margin:6px 0 2px;padding:5px 2px 0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -901,8 +906,14 @@ function heroBlock(g,n){
  const f=g.freq[n]||[],main=f.slice(0,2),alt=f.slice(2,6),opt=g.opt[n]||[];
  const tc={};for(const x of g.items)for(const h of x.heroes)if(h.n===n&&h.troop){const t=h.troop.split(/[\/,(]/)[0].trim();if(t)tc[t]=(tc[t]||0)+1}
  const tt=Object.entries(tc).sort((a,b)=>b[1]-a[1])[0],tr=tt?tt[0]:HCI[n]?.troop;
- return `<div class="h${has(n)?'':' miss'}" style="--c:${col(n)}"><div class="hh">${avatar(n)}<div><div class="n">${esc(n)}</div><small>${esc(facOf(n)||'—')}${tr?` · <span title="${tt?'Binh chủng đội này dùng':'Binh chủng mặc định của tướng'}">${esc(tr)}</span>`:''}${has(n)?'':' · <b class="lack">thiếu</b>'}</small></div></div><div class="hs"><ul class="skm">${main.map(([s,c])=>skPill(s,c)).join('')}${!main.length&&!opt.length?'<li class="skn">chưa có chiến pháp</li>':''}</ul>${f.length<2&&opt.length?`<div class="ska"><b>Chọn từ:</b> ${skChips(opt,4)}</div>`:''}${alt.length?`<div class="ska"><b>Thay:</b> ${skChips(alt.map(([s])=>s))}</div>`:''}</div></div>`;
+ const BP=bkPts(g.items,n);
+ return `<div class="h${has(n)?'':' miss'}" style="--c:${col(n)}"><div class="hh">${avatar(n)}<div><div class="n">${esc(n)}</div><small>${esc(facOf(n)||'—')}${tr?` · <span title="${tt?'Binh chủng đội này dùng':'Binh chủng mặc định của tướng'}">${esc(tr)}</span>`:''}${has(n)?'':' · <b class="lack">thiếu</b>'}</small></div></div><div class="hs"><ul class="skm">${main.map(([s,c])=>skPill(s,c)).join('')}${!main.length&&!opt.length?'<li class="skn">chưa có chiến pháp</li>':''}</ul>${f.length<2&&opt.length?`<div class="ska"><b>Chọn từ:</b> ${skChips(opt,4)}</div>`:''}${alt.length?`<div class="ska"><b>Thay:</b> ${skChips(alt.map(([s])=>s))}</div>`:''}${BP}</div></div>`;
 }
+// thao lược + cộng điểm hay dùng nhất của tướng trong các biến thể; thiếu thì lấy thống kê chung của tướng
+function bkPts(items,n,sub){const c=(k)=>{const m={};for(const x of items)for(const h of x.heroes)if(h.n===n&&!h.sub&&h[k]){const v=String(h[k]).replace(/\s+/g,' ').trim();m[v]=(m[v]||0)+1}return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+ const hc=HCI[n]||{},b=sub?[]:c('books'),p=sub?[]:c('pts');const bk=b[0]?.[0]||hc.bk?.[0]?.[0]||'',pt=p[0]?.[0]||hc.pt?.[0]||'',gen=!b.length&&bk;
+ if(!bk&&!pt)return '';const more=b.length>1?` <span class="note">+${b.length-1} cách khác</span>`:'';
+ return `<div class="hbk" title="${esc((gen?'Nguồn của đội này không ghi, đây là thao lược tướng này hay dùng nhất. ':'')+(hc.bk?.length>1?'Khác: '+hc.bk.slice(0,4).map(a=>a[0]).filter(z=>z!==bk).join(' / '):''))}">${bk?`<div><b>Thao lược:</b> ${esc(bk)}${gen?' <span class="note">(hay dùng)</span>':''}${more}</div>`:''}${pt?`<div><b>Cộng điểm:</b> ${esc(pt)}</div>`:''}</div>`}
 function heroDetail(h){
  const x=[];
  if(h.own)x.push(`<span class="x">Tự mang: ${esc(h.own)}</span>`);
@@ -1374,7 +1385,7 @@ function slotHtml(i,hi,j,sl){
 }
 function heroCard(i,hi,t,FB){
  const n=t.h.n,hc=HCI[n]||{},own=hc.own,front=FB.front.includes(n),oc=SCI[own]||{};
- return `<div class="ph${has(n)?'':' miss'}" style="--c:${col(n)}"><div class="phh">${portrait(n,'av pic')||avatar(n)}<div class="phb"><div class="phn">${esc(n)}</div><div class="phm"><span class="pos ${front?'f':'b'}">${front?'Hàng trước':'Hàng sau'}</span>${t.h.sub?`<span class="lb lb-mid" title="Tướng gốc của đội">thế ${esc(t.h.sub)}</span>`:''}${has(n)?'':'<span class="lb lb-bad">chưa có</span>'}</div>${own?`<div class="pown" title="${esc(hc.ownDesc||own)}"><span class="ty">${TYG[oc.t]||'自'}</span><span>${esc(own)}</span></div>`:''}</div></div><div class="psl">${t.slots.map((sl,j)=>slotHtml(i,hi,j,sl)).join('')}</div></div>`;
+ return `<div class="ph${has(n)?'':' miss'}" style="--c:${col(n)}"><div class="phh">${portrait(n,'av pic')||avatar(n)}<div class="phb"><div class="phn">${esc(n)}</div><div class="phm"><span class="pos ${front?'f':'b'}">${front?'Hàng trước':'Hàng sau'}</span>${t.h.sub?`<span class="lb lb-mid" title="Tướng gốc của đội">thế ${esc(t.h.sub)}</span>`:''}${has(n)?'':'<span class="lb lb-bad">chưa có</span>'}</div>${own?`<div class="pown" title="${esc(hc.ownDesc||own)}"><span class="ty">${TYG[oc.t]||'自'}</span><span>${esc(own)}</span></div>`:''}</div></div>${bkPts([{heroes:[t.h]}],n,!!t.h.sub)}<div class="psl">${t.slots.map((sl,j)=>slotHtml(i,hi,j,sl)).join('')}</div></div>`;
 }
 function pickHtml(i,hi,j){
  const a=LASTA[i];if(!a)return'';const team=a.team,t=team[hi],sl=t.slots[j],T=cpTI();
