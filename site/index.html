@@ -328,7 +328,7 @@ input[type=search],select,textarea{border-radius:6px;border-color:color-mix(in s
 footer.band{padding-block:28px;text-align:center;color:var(--mute);font-size:13px}
 footer .seal{font:400 22px "Ma Shan Zheng",serif;color:var(--red);letter-spacing:.3em}
 @media(max-width:560px){
- header{min-height:260px;padding-block:26px 4px;background:linear-gradient(0deg,rgb(30 5 3/.85) 10%,rgb(30 5 3/.35) 60%,rgb(30 5 3/.2)),url(assets/hero.svg) 30% bottom/cover no-repeat,#5e110b}
+ header{min-height:260px;padding-block:26px 4px;background:linear-gradient(0deg,rgb(30 5 3/.85) 10%,rgb(30 5 3/.35) 60%,rgb(30 5 3/.2)),url(assets/hero.svg) 0% bottom/cover no-repeat,#5e110b}
  .kick{font-size:15px}
  .card{padding:12px}
  .card .h{grid-template-columns:minmax(0,7.4em) minmax(0,1fr);gap:8px}
@@ -338,6 +338,20 @@ footer .seal{font:400 22px "Ma Shan Zheng",serif;color:var(--red);letter-spacing
 }
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-2px)}}
 
+/* review fixes */
+@media(max-width:560px){
+ #nav{-webkit-mask:linear-gradient(90deg,#000 86%,transparent);mask:linear-gradient(90deg,#000 86%,transparent)}
+ .seasonsel select{width:76px;min-width:0;padding-inline:8px 4px}
+ #fSrc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 85%,transparent)}
+ #fSrc>*{flex:none}
+ header p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media(min-width:1500px){header{background:linear-gradient(90deg,rgb(30 5 3/.96) 0,rgb(30 5 3/.92) calc(100% - 1450px),rgb(30 5 3/.7) calc(100% - 900px),rgb(30 5 3/.2) calc(100% - 640px),rgb(30 5 3/0) calc(100% - 480px)),linear-gradient(0deg,rgb(20 4 2/.7),transparent 45%),url(assets/hero.svg) right bottom/1600px auto no-repeat,linear-gradient(#3a0a07,#7a1a10 60%,#9a3218)}}
+@media(min-width:561px) and (max-width:900px){header{background:linear-gradient(90deg,rgb(30 5 3/.85),rgb(30 5 3/.6)),linear-gradient(0deg,rgb(20 4 2/.7),transparent 45%),url(assets/hero.svg) 0% bottom/cover no-repeat,#5e110b}}
+.grid{align-items:start}
+.card .vh{grid-template-columns:1fr;gap:6px}
+.card .vh>div{padding:6px 0 2px;border-top:1px dashed var(--line);border-left:0}
+.card .vh>div:first-child{border-top:0}
 /* chân dung tướng (desktop) */
 .av.pic{padding:0;overflow:hidden;background:color-mix(in srgb,var(--c) 40%,#1a1410)}
 .av.pic img,.pt img{display:block;width:100%;height:100%;object-fit:cover}
@@ -694,7 +708,8 @@ function renderProf(n){
  const bars=(arr)=>{const mx=arr[0]?.[1]||1;return `<div class="bars">${arr.map(([s,c])=>`<div><span>${mysk.has(s)?`<span class="ok">${esc(s)}</span>`:esc(s)}</span><i style="width:${c/mx*100}%"></i><span>${c}</span></div>`).join('')}</div>`};
  const tr=TIERS.find(r=>r.slice(1).some(a=>a.includes(n)));const hc=HCI[n];
  $('prof').innerHTML=`${portrait(n,'pt prof-pt')}<h3 style="color:${col(n)}">${esc(n)}</h3><p class="meta"><span>${esc(facOf(n)||'Chưa rõ phe')}${hc?.troop?' · '+esc(hc.troop):''}</span><span>${tr?'Tier '+tr[0]:'Chưa có trong tier list'}</span><span>Có mặt trong ${its.length} đội hình</span><span>${owned.has(n)?'Bạn đang có':'Bạn chưa có'}</span></p>
- ${hc?.own?`<p><b>Tự mang: ${esc(hc.own)}</b> <span class="note">(${esc(hc.ownType)})</span><br><span class="note">${esc(hc.ownDesc)}</span></p>`:''}
+ ${hc?.own?`<p><b>Tự mang: ${esc(hc.own)}</b> <span class="note">(${esc(hc.ownType)}${hc.tr?', tên dịch':''})</span><br><span class="note">${esc(hc.ownDesc)}</span></p>`:''}
+ ${hc?.alt?.length?hc.alt.map(a=>`<p class="note"><b>Bản khác tự mang: ${esc(a.own)}</b> (${esc(a.ownType)}, ${a.cnt} đội)<br>${esc(a.ownDesc)}</p>`).join(''):''}
  ${hc?.st?`<p class="meta"><span>Võ ${hc.st[0]} · Trí ${hc.st[1]} · Thống ${hc.st[2]} · Tốc ${hc.st[3]}</span>${hc.tier?`<span>sgmdtx xếp ${esc(hc.tier)}</span>`:''}${hc.role?.length?`<span>Vai trò: ${esc(hc.role.join(', '))}</span>`:''}</p>`:''}
  ${(()=>{const bs=BD.filter(b=>b.m.includes(n));return bs.length?`<p><b>Duyên</b></p><ul>${bs.map(b=>`<li><b>${esc(b.n)}</b>: ${esc(b.d)} <span class="note">(cần thêm 1 trong: ${b.m.filter(m=>m!==n).map(m=>owned.has(m)?`<span class="ok">${esc(m)}</span>`:esc(m)).join(', ')})</span></li>`).join('')}</ul>`:''})()}
  ${hc?.bk?.length?`<p><b>Thao lược hay dùng</b> <span class="note">(gom từ các nguồn, số lần xuất hiện)</span></p><ul>${hc.bk.map(([b,c])=>`<li>${esc(b)} <span class="note">×${c}</span></li>`).join('')}</ul>${hc.pt?.length?`<p class="note">Cộng điểm: ${esc(hc.pt.join(' / '))}${hc.gr?.length?' · Trang bị: '+esc(hc.gr.map(g=>g.replace(/([a-zà-ỹ])([A-ZĐ])/g,'$1 / $2')).join(' / ')):''}</p>`:''}`:''}
