@@ -1,0 +1,8332 @@
+{
+ "doc1": [
+  {
+   "name": "Thiên Hạ Giáo",
+   "tier": "T0",
+   "formation": "Trận Nhạn Hình",
+   "heroes": [
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Nói Cười Diệt Địch"
+     ],
+     "points": "Full Trí",
+     "books": "《Kim Thư》 《Thời Lợi》 《Đoạt Kế》",
+     "troop": "Cung Binh",
+     "priority": "Trí/Thống"
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Né Tránh Nhuệ Khí / Bóc Lột Tàn Nhẫn",
+      "Chặn Đường Lương Địch"
+     ],
+     "points": "Full Trí",
+     "books": "《Kim Thư》 《Đại Phá》 《Hợp Mưu》",
+     "troop": "Thương Binh",
+     "priority": "Trí/Thống"
+    },
+    {
+     "name": "Hoàng Cái",
+     "skills": [
+      "Thần Linh Giúp Sức",
+      "Vạch Đường Chỉ Lối"
+     ],
+     "points": "Full Tốc",
+     "books": "《Cơ Động》 《Lệ Tâm》 《Quỷ Mưu》",
+     "troop": "Thương Binh",
+     "priority": "Trí/Tốc"
+    }
+   ],
+   "note": "Trùm ở S1, Vương Tả là kỹ năng cốt lõi duy nhất, Đoạn Địch có thể thay bằng trị liệu/giảm thương tùy ý, Chỉ Điểm Càn Khôn có thể thay bằng Thúc Thủ Vô Sách, Liệu Sự Như Thần."
+  },
+  {
+   "name": "Thảo Nguyên Mã",
+   "tier": "T0",
+   "formation": "Trận Cơ Hình",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ],
+     "points": "Full Trí",
+     "books": "《Binh Giáo》 《Khí Lâm》 《Binh Lệnh》",
+     "troop": "Thuẫn Binh",
+     "priority": "Trí/Thống"
+    },
+    {
+     "name": "Viên Thiệu",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Vạch Đường Chỉ Lối"
+     ],
+     "points": "Tốc Độ / T.Soái",
+     "books": "《Thế Gia》 《Tiên Dũng》 《Địch Dũng》",
+     "troop": "Kỵ Binh",
+     "priority": "Thống Soái"
+    },
+    {
+     "name": "Mã Siêu",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Thế Chẻ Tre"
+     ],
+     "points": "30 Tốc, Còn lại cộng Võ",
+     "books": "《Thiết Kỵ》 《Địch Âm》 《Địch Phúc》",
+     "troop": "Kỵ Binh",
+     "priority": "Võ Lực"
+    }
+   ],
+   "note": "Dùng tốt nhưng khó cộng dồn, bắt buộc cần Nhuệ Bất Khả Đương, Chỉ Điểm Càn Khôn, yêu cầu nhất định phải như hình minh họa."
+  },
+  {
+   "name": "Trung Nghĩa Cung",
+   "tier": "T0",
+   "formation": "Trận Cơ Hình",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Chí Lớn Vượt Khó"
+     ],
+     "points": "Full Trí",
+     "books": "《Nhân Nghĩa》 《Binh Lệnh》 《Tiên Dũng》",
+     "troop": "Thuẫn Binh",
+     "priority": "Trí/Thống"
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Nước Dìm Bảy Quân",
+      "Khinh Trang Chi Viện"
+     ],
+     "points": "Võ Lực / Tốc Độ",
+     "books": "《Tân Đình Hầu》 《Cửu Chiến》 《Thời Lợi》",
+     "troop": "Thương Binh",
+     "priority": "Võ Lực"
+    },
+    {
+     "name": "Hoàng Trung",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Binh Quý Thần Tốc"
+     ],
+     "points": "Full Võ",
+     "books": "《Cung Thuật》 《Cửu Chiến》 《Mạn Đấu》",
+     "troop": "Cung Binh",
+     "priority": "Võ Lực"
+    }
+   ],
+   "note": "Tương đối dễ cộng dồn, Nhuệ Bất Khả Đương có thể thay bằng các kỹ năng truy kích khác."
+  },
+  {
+   "name": "Đồng Tước Cung",
+   "tier": "T0",
+   "formation": "Trận Cơ Hình",
+   "heroes": [
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Chặn Đường Lương Địch"
+     ],
+     "points": "Full Trí",
+     "books": "《Kim Thư》 《Tiên Dũng》 《Hợp Mưu》",
+     "troop": "Thương Binh",
+     "priority": "Trí/Thống"
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Kỳ Môn Độn Giáp"
+     ],
+     "points": "20 Tốc, Còn Lại Cộng Trí",
+     "books": "《Công Cẩn Tín》 《Cơ Động》 《Lệ Tâm》",
+     "troop": "Cung Binh",
+     "priority": "Trí/Tốc"
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Lửa Rực Đốt Doanh"
+     ],
+     "points": "Full Trí",
+     "books": "《Liệu Địch》 《Thời Kế》 《Đoạt Kế》",
+     "troop": "Cung Binh",
+     "priority": "Trí/Thống"
+    }
+   ],
+   "note": "Một đội hình thân thiện cho Nông dân khi có thể dễ dàng kiếm được Song Kiều ở sự kiện nạp thẻ tháng. Việc còn lại nằm ở vận may khi Roll ra Chu Du. Đội hình có thể dùng tới Mùa 3 nếu như acc của anh em chưa có sự nâng cấp lớn!"
+  },
+  {
+   "name": "Thục Hán Văn Võ",
+   "tier": "T0-0.5",
+   "formation": "Trận Cơ Hình",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ],
+     "points": "Full Trí",
+     "books": "《Nhân Nghĩa》 《Binh Lệnh》 《Hỗ Thế》",
+     "troop": "Thuẫn Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Nước Dìm Bảy Quân",
+      "Khinh Trang Chi Viện"
+     ],
+     "points": "Full Tốc",
+     "books": "《Tân Đình Hầu》 《Cơ Động》 《Lệ Tâm》",
+     "troop": "Thương Binh",
+     "priority": "Võ / Tốc (Tốc độ đi trước)"
+    },
+    {
+     "name": "Từ Thứ",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Văn Võ Song Toàn"
+     ],
+     "points": "Full Trí",
+     "books": "《Kiêm Tư》 《Trượng Kiếm Hành》 《Văn Võ》",
+     "troop": "Kỵ Binh",
+     "priority": "Võ / Trí"
+    }
+   ],
+   "note": "Lưu Bị có thể thay thế bằng Triệu Vân, Chu Thương hoặc các tướng hàng trên khác của nhà Thục; bắt buộc phải có chiến pháp Văn Võ Song Toàn."
+  },
+  {
+   "name": "Mỹ Nhân Kế",
+   "tier": "T0.3",
+   "formation": "Trận Phong Thi",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Chí Lớn Vượt Khó"
+     ],
+     "points": "Full Trí",
+     "books": "《Chiết Phong》 《Binh Lệnh》 《Bị Chiến》",
+     "troop": "Thuẫn Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Hết Lòng Tương Trợ"
+     ],
+     "points": "Full Thống Soái",
+     "books": "《Họa Thủy》 《Địch Dũng》 《Tiên Dũng》",
+     "troop": "Kỵ Binh",
+     "priority": "Thống Soái"
+    },
+    {
+     "name": "Lữ Bố",
+     "skills": [
+      "Bắn Kích Viên Môn / Binh Quý Thần Tốc",
+      "Quét Sạch Quân Thù / Công Kỳ Bất Bị"
+     ],
+     "points": "Full Võ Lực",
+     "books": "《Khiếu Trận》 《Mạn Chiến》 《Cửu Chiến》",
+     "troop": "Kỵ Binh",
+     "priority": "Võ / Tốc (Tốc độ đi trước)"
+    }
+   ],
+   "note": "Đội hình thứ 2 phù hợp nhất để dùng song hành (cùng tồn tại) với Thiên Hạ Giáo (Đại Kiều - Hoàng Cái - Gia Cát Lượng)."
+  },
+  {
+   "name": "Quân Hổ Vệ Mix HNAnh",
+   "tier": "T0.5",
+   "formation": "Trận Truỳ Hình",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Thanh Nang Cấp Cứu"
+     ],
+     "points": "Full Trí",
+     "books": "《Kim Thư Hạ》 《Binh Lệnh》 《Võ Liệt》",
+     "troop": "Thuẫn Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Điển Vi",
+     "skills": [
+      "Dũng Cảm Vô Song",
+      "Dũng Quán Tam Quân"
+     ],
+     "points": "Chia đều điểm cho cả Thống Soái và Võ Lực",
+     "books": "《Chiết Võ》 《Khí Lâm》 《Phân Hợp》",
+     "troop": "Thương Binh",
+     "priority": "Võ/Thống"
+    },
+    {
+     "name": "Hoàng Nguyệt Anh",
+     "skills": [
+      "Bách Chiến Bất Bại",
+      "Xả Thân Vì Nghĩa"
+     ],
+     "points": "Full Trí",
+     "books": "《Cơ Quan Thuật》 《Địch Dũng》 《Tiên Dũng》",
+     "troop": "Cung Binh",
+     "priority": "Trí/Thống"
+    }
+   ],
+   "note": "Các đội hình dùng Trí Lực ngày càng tăng, khiến sức mạnh của đội hình này suy giảm đáng kể."
+  },
+  {
+   "name": "Đôn Chột Phản Kích Đời Đầu",
+   "tier": "T0.8-T1",
+   "formation": "Trận Cơ Hình",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Hết Lòng Tương Trợ"
+     ],
+     "points": "Full Thống Soái",
+     "books": "《Uy Nhiếp》 《Thủ Thổ》 《Phân Trị》",
+     "troop": "Kỵ Binh",
+     "priority": "Võ / Thống"
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Thanh Nang Cấp Cứu"
+     ],
+     "points": "Full Trí",
+     "books": "《Tế Hà》 《Tiên Dũng》 《Địch Dũng》",
+     "troop": "Thương Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Quan Vũ",
+     "skills": [
+      "Bát Chiến",
+      "Nước Dìm Bảy Quân"
+     ],
+     "points": "Full Võ",
+     "books": "《Vương Dự》 《Cơ Động》 《Lệ Tâm》",
+     "troop": "Thương Binh",
+     "priority": "Võ / Tốc (Tốc độ đi trước)"
+    }
+   ],
+   "note": "Sức mạnh ở mức Trung Bình-Khá, có thể dùng làm đội hình số 3 để đi dọn dẹp các đội hình từ T0.5 đổ xuống hoặc có thể dùng đi farm Thổ Phỉ(Cự Kích Sỹ)."
+  },
+  {
+   "name": "Thịnh Chân Hương",
+   "tier": "T0.3",
+   "formation": "Trận Phong Thi",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Chí Lớn Vượt Khó"
+     ],
+     "points": "Full Thống Soái",
+     "books": "《Nghi Thành》 《Địch Dũng》 《Binh Lệnh》",
+     "troop": "Thương Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Chân Cơ(Chân Lạc)",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Xả Thân Vì Nghĩa"
+     ],
+     "points": "Full Trí",
+     "books": "《Binh Lệnh》 《Đại Phá》 《Tiên Dũng》",
+     "troop": "Cung Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Không Thể Ngăn Chặn/ Thiết Kỵ Càn Quét",
+      "Binh Quý Thần Tốc"
+     ],
+     "points": "Full Võ",
+     "books": "《Kim Thư》 《Mạn Chiến》 《Mạn Đấu》",
+     "troop": "Cung Binh",
+     "priority": "Võ / Tốc (Tốc độ đi trước)"
+    }
+   ],
+   "note": "Từ Thịnh có thể thay thế bằng Đại Kiều hoặc Lưu Bị, chủ yếu dùng để khắc chế các đội hình đơn hàng sau (đội hình có 1 tướng chủ lực đứng sau), ví dụ như đội hình Thiên Hạ Giáo(Đại Kiều - Hoàng Cái - Gia Cát Lượng)."
+  },
+  {
+   "name": "Phú Quý Cung",
+   "tier": "T0-T0.3",
+   "formation": "Trận Cơ Hình",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ],
+     "points": "Full Trí",
+     "books": "《Kim Thư Thượng》 《Binh Lệnh》 《Hợp Mưu》",
+     "troop": "Thuẫn Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Thanh Nang Cấp Cứu"
+     ],
+     "points": "Full Trí",
+     "books": "《Phục Hán》 《Cơ Động》 《Lệ Tâm》",
+     "troop": "Cung Binh",
+     "priority": "Trí / Tốc"
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Đánh Bất Ngờ",
+      "Văn Võ Song Toàn"
+     ],
+     "points": "Cộng điểm 10 Tốc Độ, còn lại Full Trí.",
+     "books": "《Quỷ Mưu》 《Cơ Động》 《Lệ Tâm》",
+     "troop": "Cung Binh",
+     "priority": "Trí / Tốc (Tốc độ đi trước)"
+    }
+   ],
+   "note": "Tuân Úc có thể thay thế bằng Chân Cơ, Quách Gia có thể thay thế bằng Trình Dục. Pháp trí Nguỵ cung chân ái dành cho mọi nhà, sốc sát thương to đến từ cặp đôi Úc + Gia. Đồng thời có hiệu ứng giải trạng thái tiêu cực, Tháo buff toàn diện cho đội hình!"
+  },
+  {
+   "name": "Thiên Thương Thục Hán",
+   "tier": "T0.3",
+   "formation": "Trận Ngư Lân",
+   "heroes": [
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Không Thể Ngăn Chặn"
+     ],
+     "points": "Full Võ",
+     "books": "《Thần Dũng》 《Thắng Mẫn》 《Cửu Chiến》",
+     "troop": "Kỵ Binh",
+     "priority": "Võ / Thống"
+    },
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Vạch Đường Chỉ Lối"
+     ],
+     "points": "Full Trí",
+     "books": "《Nhân Nghĩa》 《Binh Giáo》 《Hợp Mưu》",
+     "troop": "Thuẫn Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Hiền Tài Phò Tá"
+     ],
+     "points": "Full Trí.",
+     "books": "《Xuất Sư Biểu》 《Liệu Địch》 《Đoạt Kế》",
+     "troop": "Cung Binh",
+     "priority": "Trí / Thống"
+    }
+   ],
+   "note": "Đây không phải đội hình thân thiện cho Nông Dân do yêu cầu đội hình chuẩn xác như trên và chiến pháp core khá nhiều, nhưng lại cực kỳ hiệu quả khi đối đầu với đội hình Thiên Hạ Giáo (Đại Kiều - Hoàng Cái - Gia Cát Lượng). Nếu thay Gia Cát Lượng bằng Điêu Thuyền thì sẽ chuyển thành đội hình Hoàng Long Kỵ (kết hợp chiến pháp Bách Chiến + Thanh Phong)."
+  },
+  {
+   "name": "Vua Khai Hoang 1.0, Nông Dân Rất Yêu",
+   "tier": "T0.3",
+   "formation": "Trận Cơ Hình",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Hết Lòng Tương Trợ"
+     ],
+     "points": "Full Thống Soái",
+     "books": "《Tương Liên》 《Địch Dũng》 《Tiên Dũng》",
+     "troop": "Kỵ Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Đổng Trác",
+     "skills": [
+      "Lập Kế",
+      "Bát Chiến"
+     ],
+     "points": "Full Tốc Độ",
+     "books": "《Luyện Sĩ》 《Thời Lợi》 《Lệ Tâm》",
+     "troop": "Thuẫn Binh",
+     "priority": "Thống / Tốc (Tốc độ đi trước)"
+    },
+    {
+     "name": "Bàng Đức",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Uy Danh Hiển Hách"
+     ],
+     "points": "Full Võ Lực",
+     "books": "《Thảo Kế》 《Thắng Chiến》 《Thời Lợi》",
+     "troop": "Kỵ Binh",
+     "priority": "Võ / Thống"
+    }
+   ],
+   "note": "Một trong những đội hình toàn những hàng free của game, khi Điêu thuyền nhận miễn phí trong điểm danh hằng ngày và Bàng Đức có tỉ lệ nhận được sau khi tạo acc quay 20 lượt đầu tiên với tỉ lệ nổ 70%. Đổng Trác thì mọi người cứ cày cuốc bình thường tích vé sớm muộn cũng ra được. Đây được xem là biểu tượng của F2P khi anh em dễ sở hữu sớm đội hình vừa có khả năng Khai Hoang/Đánh mỏ 7 đổ lên ổn áp(PVE) và có khả năng đi PK(PVP) ở mức Khá!"
+  },
+  {
+   "name": "Nhà Nghèo Khai Hoang",
+   "tier": "T0.5",
+   "formation": "Trận Cơ Hình",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Bách Chiến Bất Bại",
+      "Hết Lòng Tương Trợ"
+     ],
+     "points": "Full Thống Soái",
+     "books": "《Tương Liên》 《Địch Dũng》 《Binh Giáo》",
+     "troop": "Kỵ Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Thái Văn Cơ",
+     "skills": [
+      "CP Tím hoặc Cam có hiệu ứng Hồi Máu",
+      "Gió Lành Trừ Bệnh"
+     ],
+     "points": "Cộng 30 Điểm Tốc Độ →Còn lại cộng Full Trí",
+     "books": "《Kim Thư》 《Bị Chiến》 《Tiên Dũng》",
+     "troop": "Cung Binh",
+     "priority": "Trí / Tốc (Tốc độ đi trước)"
+    },
+    {
+     "name": "Trương Lương",
+     "skills": [
+      "Bát Chiến",
+      "Trảm Tướng Đoạt Cờ"
+     ],
+     "points": "Full Võ Lực",
+     "books": "《Kim Thư》 《Thắng Chiến》 《Cửu Chiến》",
+     "troop": "Thuẫn Binh",
+     "priority": "Võ / Thống"
+    }
+   ],
+   "note": "Một hình dễ sở hữu nhất cho người chơi nông dân (F2P), độ khó hoàn thiện chỉ đứng sau đội \"Trác Thiệu Cơ\". Về giai đoạn sau, hầu hết người chơi sẽ không tăng công nghệ phe Quần Hùng, giúp đội hình này dễ dàng tận dụng nâng Khoa kỹ cho các Quốc Gia còn lại. Có kỹ năng gì thì tận dụng kỹ năng đó."
+  },
+  {
+   "name": "Uyên Carry Nhưng Nó Lạ Lắm",
+   "tier": "T0.5-0.8",
+   "formation": "Trận Nhạn Hình",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Uyên",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Uy Danh Hiển Hách"
+     ],
+     "points": "30 Võ còn lại Full Tốc",
+     "books": "《Thần Tốc》 《Địch Âm》 《Địch Phúc》",
+     "troop": "Kỵ Binh",
+     "priority": "Võ / Tốc"
+    },
+    {
+     "name": "Tào Nhân",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Vạch Đường Chỉ Lối"
+     ],
+     "points": "Full Thống",
+     "books": "《Kim Thư》 《Binh Lệnh》 《Đại Phá》",
+     "troop": "Thuẫn Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ],
+     "points": "Full Trí",
+     "books": "《Kim Thư Thượng》 《Tiên Dũng》 《Địch Dũng》",
+     "troop": "Thuẫn Binh",
+     "priority": "Trí / Thống"
+    }
+   ],
+   "note": "Đội hình ít người dùng nhưng rất mạnh, về giai đoạn sau (càng về cuối game) sức mạnh cực kỳ đáng sợ."
+  },
+  {
+   "name": "2 Tay 2 Em Thuyền Và TV.Cơ, Sướng Nhất Trác Béo",
+   "tier": "T0-T0.3",
+   "formation": "Trận Trùy Hình",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Hết Lòng Tương Trợ",
+      "Vững Như Bàn Thạch"
+     ],
+     "points": "Full Thống",
+     "books": "《Tương Liên》 《Địch Dũng》 《Binh Giáo》",
+     "troop": "Kỵ Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Thái Văn Cơ",
+     "skills": [
+      "Gió Lành Trừ Bệnh",
+      "Né Tránh Nhuệ Khí"
+     ],
+     "points": "30 Tốc còn lại Full Trí",
+     "books": "《Kim Thư》 《Bị Chiến》 《Tiên Dũng》",
+     "troop": "Cung Binh",
+     "priority": "Trí / Tốc"
+    },
+    {
+     "name": "Đổng Trác",
+     "skills": [
+      "Bát Chiến",
+      "Nước Dìm Bảy Quân"
+     ],
+     "points": "Tăng một ít Tốc còn lại Full Võ",
+     "books": "《Kim Thư》 《Cơ Động》 《Lệ Tâm》",
+     "troop": "Thuẫn Binh",
+     "priority": "Võ / Tốc"
+    }
+   ],
+   "note": "Đội hình siêu mạnh khá dễ sở hữu cho dân cày chay (F2P), cả cấu hình lẫn sức mạnh đều cao hơn đội \"Vua Khai Hoang 1.0\". Về giai đoạn sau, đa số người chơi sẽ không nâng công nghệ phe Quần Hùng, giúp đội này dễ dàng tận dụng sơ hở để nâng cấp Khoa Kỹ cho quốc gia khác."
+  },
+  {
+   "name": "Hồng Nhan Cung Mix",
+   "tier": "T0",
+   "formation": "Trận Phong Thi",
+   "heroes": [
+    {
+     "name": "Chân Cơ(Chân Lạc)",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Khinh Trang Chi Viện"
+     ],
+     "points": "Full Trí",
+     "books": "《Tiên Dũng》 《Binh Lệnh》 《Đại Phá》",
+     "troop": "Cung Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Bát Chiến",
+      "Chí Lớn Vượt Khó"
+     ],
+     "points": "Full Tốc Độ",
+     "books": "《Công Cẩn Tín》 《Cơ Động》 《Lệ Tâm》",
+     "troop": "Cung Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Không Thể Ngăn Chặn/Thiết Kỵ Càn Quét",
+      "Binh Quý Thần Tốc"
+     ],
+     "points": "Full Võ",
+     "books": "《Kim Thư》 《Mạn Chiến》 《Tật Đấu》",
+     "troop": "Cung Binh",
+     "priority": "Võ / Tốc"
+    }
+   ],
+   "note": "Đội hình có sao đỏ (Úp Hột) càng cao thì vận hành càng mượt mà. Thích hợp đem ra PK All In hoặc bắt lẻ mấy con hàng le ve khi môi trường chiến trường có nhiều đội hình xếp theo dạng 1 tướng hàng sau (Núp hàng sau hạn chế bị chọn làm mục tiêu)."
+  },
+  {
+   "name": "Thục Hán Kỵ Binh",
+   "tier": "T0-T0.3",
+   "formation": "Trận Ngư Lân",
+   "heroes": [
+    {
+     "name": "Triệu Vân(Đã được Buff)",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Không Thể Ngăn Chặn"
+     ],
+     "points": "Full Võ",
+     "books": "《Kim Thư》 《Kỹ Nghệ》 《Thắng Mẫn》",
+     "troop": "Kỵ Binh",
+     "priority": "Võ / Thống"
+    },
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ],
+     "points": "Full Trí",
+     "books": "《Nhân Nghĩa》 《Binh Lệnh》 《Tiên Dũng》",
+     "troop": "Thuẫn Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Từ Thứ",
+     "skills": [
+      "Thần Linh Giúp Sức",
+      "Văn Võ Song Toàn"
+     ],
+     "points": "Tăng một ít Tốc còn lại Full Trí",
+     "books": "《Kiêm Tư》 《Trượng Kiếm Hành》 《Văn Võ》",
+     "troop": "Kỵ Binh",
+     "priority": "Trí / Tốc"
+    }
+   ],
+   "note": "Tỷ lệ thắng lên tới 90% khi đối đầu với tất cả các đội hình Trí Lực (bao gồm cả đội Thiên Hạ Giáo). Sẽ có một số trận gặp Thiên Hạ Giáo bị tổn thất lính nhiều nhưng không thể bị sốc chết, các đội Trí Lực khác khi đánh xong hầu như không mất quân. Khi gặp Trung Nghĩa Cung tỷ lệ thắng khoảng 30% (tỉ lệ win-lose là 3/7).Sau khi cả Siêu và Vân được buff gần đây cả 2 đã ngang nhau về phân khúc sức mạnh tổng thể đội hình."
+  },
+  {
+   "name": "Ngũ Đại Mưu Thần Ở Vũ Trụ Song Song",
+   "tier": "T0",
+   "formation": "Trận Trùy Hình",
+   "heroes": [
+    {
+     "name": "Viên Thiệu",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Vạch Đường Chỉ Lối"
+     ],
+     "points": "",
+     "books": "Chia điểm theo hệ số cứ 1 điểm Thống thì cộng cho Trí 1 điểm",
+     "troop": "《Xuất Sư Biểu》 《Liệu Địch》 《Đoạt Kế》",
+     "priority": "Cung Binh"
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Không Thể Ngăn Chặn"
+     ],
+     "points": "Chia điểm theo hệ số cứ 1 điểm Tốc thì cộng cho Thống 2 điểm",
+     "books": "Cộng điểm: Full Trí",
+     "troop": "《Phục Hán》 《Cơ Động》 《Lệ Tâm》",
+     "priority": "Cung Binh"
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Gió Lành Trừ Bệnh"
+     ],
+     "points": "",
+     "books": "《Thế Gia》 《Mưu Chiến》 《Hợp Mưu》",
+     "troop": "Cung Binh",
+     "priority": "Thống / Tốc"
+    }
+   ],
+   "note": "Ưu Tiên: Trí / Thống Ưu Tiên: Trí / Thống Yêu cầu tổng thể đội hình (chiến pháp/binh thư) cực kỳ cao, đặc biệt nhất định phải chú ý cách cộng điểm Chỉ Số."
+  },
+  {
+   "name": "Vua Phá Giáp",
+   "tier": "T0",
+   "formation": "Trận Cơ Hình",
+   "heroes": [
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Lấy Tĩnh Chế Động / Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ],
+     "points": "Full Trí",
+     "books": "《Kim Thư》 《Tiên Dũng》 《Địch Dũng》",
+     "troop": "Thương Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Nước Dìm Bảy Quân",
+      "Vạch Đường Chỉ Lối"
+     ],
+     "points": "Full Tốc",
+     "books": "《Đông Quan Hán Ký》 《Cơ Động》 《Lệ Tâm》",
+     "troop": "Thương Binh",
+     "priority": "Thống / Tốc"
+    },
+    {
+     "name": "Mã Siêu(Đã được buff)",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Uy Danh Hiển Hách"
+     ],
+     "points": "Full Võ",
+     "books": "《Thiết Kỵ》 《Cửu Chiến》 《Thời Lợi》",
+     "troop": "Kỵ Binh",
+     "priority": "Võ / Tốc"
+    }
+   ],
+   "note": "Đây được xem là đội hình sử dụng Tôn Quyền kích hoạt 100% sức mạnh ở Mùa 1.  Vì Quyền có cơ hội nhận các hiệu ứng có lợi (như Liên Kích, Tất Trúng, Phá Trận, Tập Kích, Động Sát) và đồng thời Quyền cũng buff luôn cho team mình, sự kết hợp hoàn hảo này giúp những đòn đánh thường gây sát thương lan toả cho địch của Mã Siêu liên tục xuất ra và giảm Thống soái của địch liên tục( gần như sẽ vô hiệu hoá phòng ngự đối phương)."
+  },
+  {
+   "name": "Tất Cả Tại G.C.Lượng",
+   "tier": "T0",
+   "formation": "Trận Cơ Hình",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Chặn Đường Lương Địch"
+     ],
+     "points": "Full Trí",
+     "books": "《Hợp Mưu》 《Trinh Thị》 《Địch Dũng》",
+     "troop": "Thuẫn Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Liệu Sự Như Thần/Cuồng Phong Nổi Lên",
+      "Lửa Rực Đốt Doanh/Hỏa Vũ"
+     ],
+     "points": "Full Trí",
+     "books": "《Phục Hán》 《Cơ Động》 《Lệ Tâm》",
+     "troop": "Cung Binh",
+     "priority": "Trí / Thống"
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Nói Cười Diệt Địch"
+     ],
+     "points": "Full Trí",
+     "books": "《Kim Thư》 《Liệu Địch》 《Đoạt Kế》",
+     "troop": "Cung Binh",
+     "priority": "Trí / Thống"
+    }
+   ],
+   "note": "Đội hình T0 mới sau khi NPH BiliBili tạo ra thêm Mùa 1 Mới ‘’Con Đường Hoàng Kim’’. E ngại Triệu Vân và Quách Gia (Pháp Cung Nguỵ), ngoại trừ hai trường hợp này ra thì đối đầu với các đội hình khác đều chiếm thế thượng phong."
+  }
+ ],
+ "xlsx": [
+  {
+   "group": "Đỉnh Cao — Bậc 1 (Top Tier)",
+   "tier": "T0.5+",
+   "name": "Gia Cát Lượng Thiêu Đốt & Khống Chế (Bản Xifeng)",
+   "formation": "Trận Cánh Nhạn",
+   "heroes": "Gia Cát Lượng / Đại Kiều / Hoàng Cái",
+   "note": "Điểm yếu: Sợ đội Điêu Thuyền + Trương Lương, đội Triệu Vân, đội nhiều Khống Chế và đội Tôn Thượng Hương dồn sát thương.\nKèo trên: Tỷ lệ thắng 70/30 trước Cung Trung Nghĩa Thục; 60/40 trước Kỵ Bạch Môn Lã Bố.\nGhi chú: Vẫn là đội hình có trần sức mạnh cao nhất game. Khuyên dùng vào giai đoạn giữa mùa.",
+   "id": 1,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Hiền Tài Phò Tá\nNói Cười Diệt Địch",
+     "Bóc Lột Tàn Nhẫn\nChặn Đường Lương Địch",
+     "Thần Linh Giúp Sức\nVạch Đường Chỉ Lối"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "Đánh Bất Ngờ, Lửa Rực Đốt Doanh, Cuồng Phong Nổi Lên",
+     "Né Tránh Nhuệ Khí, Đúc Giáp Hạ Khiên, Chiến Pháp Hồi Phục",
+     "Liệu Sự Như Thần, Bó Tay Bất Lực, Một Kế Quyết Thắng, Mượn Gió Bẻ Măng"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Xuất Sư Biểu\nThời Lợi\nĐoạt Kế",
+     "Vàng: Tương Tư Văn Phú\nĐại Phá\nHợp Mưu",
+     "Quỷ Mưu\nCơ Động\nLệ Tâm"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Trí Lực / Thống Lĩnh",
+     "Thống Lĩnh / Chủ Động"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Trí Lực",
+     "Full Trí Lực",
+     "Full Tốc Độ"
+    ]
+   },
+   "heroNames": [
+    "Gia Cát Lượng",
+    "Đại Kiều",
+    "Hoàng Cái"
+   ]
+  },
+  {
+   "group": "Đỉnh Cao — Bậc 1 (Top Tier)",
+   "tier": "T0.5+",
+   "name": "Cung Trung Nghĩa Thục (Lưu Bị / Trương Phi / Hoàng Trung)",
+   "formation": "Trận Hình Nia",
+   "heroes": "Lưu Bị / Trương Phi / Hoàng Trung",
+   "note": "Điểm yếu: Chỉ có duy nhất một thiên địch lớn là Hổ Vệ Cản Địch (Tào Tháo / Hứa Chử / Điển Vi). Hơi bất lợi nhẹ trước Kỵ Điêu Thuyền + Trương Lương (hiện ít gặp).\nKèo trên: Khắc chế cứng các đội Lã Bố; hoàn toàn không sợ đội Khiên Điêu Thuyền + Trương Lương.\nGhi chú: Đội hình toàn diện từ khai hoang đầu mùa đến giao tranh PvP.",
+   "id": 2,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Né Tránh Nhuệ Khí\nChí Lớn Vượt Khó",
+     "Khinh Trang Chi Viện\nNước Dìm Bảy Quân",
+     "Không Thể Ngăn Chặn\nBinh Quý Thần Tốc"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "Đúc Giáp Hạ Khiên, Lấy Tĩnh Chế Động, Hết Lòng Tương Trợ",
+     "Một Kế Quyết Thắng, Tập Kích Bất Ngờ, Trảm Tướng Đoạt Cờ, Dựng Cờ Khởi Nghĩa",
+     "Quét Sạch Quân Thù, Tập Kích Đêm, Tập Kích Bất Ngờ"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Nhân Nghĩa Luận\nĐịch Dũng\nBinh Lệnh",
+     "Vàng: Tân Đình Hầu Đao Minh\nCơ Động\nLệ Tâm",
+     "Vàng: Cung Thuật\nTật Đấu\nTật Chiến"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Võ Lực / Chủ Động",
+     "Võ Lực / Chủ Động"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Trí Lực",
+     "Full Tốc Độ",
+     "+15 Tốc Độ, còn lại dồn Võ Lực"
+    ]
+   },
+   "heroNames": [
+    "Lưu Bị",
+    "Trương Phi",
+    "Hoàng Trung"
+   ]
+  },
+  {
+   "group": "Đỉnh Cao — Bậc 1 (Top Tier)",
+   "tier": "T0.5",
+   "name": "Kỵ Điêu Thuyền & Trương Lương (Điêu Thuyền / Trương Lương / Lưu Bị)",
+   "formation": "Trận Hình Nia",
+   "heroes": "Điêu Thuyền / Trương Lương / Lưu Bị",
+   "note": "Điểm yếu: Hơi bất lợi trước đội nhiều Khống Chế; thua đậm Kỵ Bạch Môn Lã Bố; bất lợi trước đội Thuần Đỡ Đòn/Hồi Phục.\nKèo trên: Gần như vô địch nếu né được các đội song kỵ. Tỷ lệ thắng 90/10 trước Gia Cát Lượng Thiêu Đốt; 70/30 trước Cung Trung Nghĩa Thục.",
+   "id": 3,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Bách Chiến Bất Bại\nHết Lòng Tương Trợ",
+     "Bát Chiến\nNước Dìm Bảy Quân",
+     "Né Tránh Nhuệ Khí\nMột Kế Quyết Thắng"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "Dồn Sức Chờ, Chiến Pháp Hồi Phục",
+     "Thế Chẻ Tre, Uy Danh Hiển Hách, Phục Binh Tứ Bề, Trảm Tướng Đoạt Cờ",
+     "(Nếu chỉ có chiến pháp tím thì nên bỏ qua đội này)"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Tương Liên\nGiữ Đất\nTiên Dũng",
+     "Quỷ Mưu\nCơ Động\nLệ Tâm",
+     "Vàng: Nhân Nghĩa Luận\nViện Đạo\nĐịch Dũng"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Võ Lực / Chủ Động",
+     "Trí Lực / Thống Lĩnh"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Thống Lĩnh",
+     "Full Võ Lực",
+     "Full Trí Lực"
+    ]
+   },
+   "heroNames": [
+    "Điêu Thuyền",
+    "Trương Lương",
+    "Lưu Bị"
+   ]
+  },
+  {
+   "group": "Đỉnh Cao — Bậc 1 (Top Tier)",
+   "tier": "T0.5",
+   "name": "Cung Điêu Thuyền & Chân Lạc (Điêu Thuyền / Chân Lạc / Tôn Thượng Hương)",
+   "formation": "Trận Vuông Tròn",
+   "heroes": "Điêu Thuyền / Chân Lạc / Tôn Thượng Hương",
+   "note": "Sức mạnh: Đạt mức T0.3 ở giai đoạn đầu mùa/mở server — nhược điểm duy nhất là trùng chiến pháp với các đội mạnh khác.\nGhi chú: Cần tuân thủ nghiêm ngặt chiến pháp và trận hình gợi ý. Đến cuối mùa có thể tách đội để chia chiến pháp cho nhiều đội cùng ra trận.",
+   "id": 4,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Bát Chiến\nChí Lớn Vượt Khó",
+     "Xả Thân Vì Nghĩa\nNé Tránh Nhuệ Khí",
+     "Không Thể Ngăn Chặn\nBinh Quý Thần Tốc"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "Lửa Rực Đốt Doanh, Cuồng Phong Nổi Lên, Đánh Bất Ngờ",
+     "Khinh Trang Chi Viện",
+     "Dũng Mãnh Vô Địch (Đổi sang Trận Cánh Nhạn)"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Họa Thủy\nĐịch Dũng\nChuẩn Bị Chiến",
+     "Tiên Dũng\nGiữ Đất\nĐại Phá",
+     "Tật Đấu\nĐột Đấu\nMạn Chiến"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Chủ Động",
+     "Trí Lực / Thống Lĩnh",
+     "Võ Lực / Chủ Động"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Tốc Độ (Bắt buộc Tốc Độ cao nhất đội)",
+     "Full Trí Lực",
+     "Tốc Độ cao hơn Chân Lạc (Chỉnh tốc vừa phải)"
+    ]
+   },
+   "heroNames": [
+    "Điêu Thuyền",
+    "Chân Lạc",
+    "Tôn Thượng Hương"
+   ]
+  },
+  {
+   "group": "Đỉnh Cao — Bậc 1 (Top Tier)",
+   "tier": "T0.5",
+   "name": "Kỵ Bạch Môn Lã Bố (Tào Tháo / Điêu Thuyền / Lã Bố) — Bản S1",
+   "formation": "Trận Vuông Tròn",
+   "heroes": "Tào Tháo / Điêu Thuyền / Lã Bố",
+   "note": "Điểm yếu: Đánh kèo trên hơi đuối — 40/60 trước Gia Cát Lượng Thiêu Đốt; 20/80 trước Cung Trung Nghĩa Thục.\nKèo trên: Áp đảo các đội bậc dưới; thắng tốt hệ Điêu Thuyền + Trương Lương và các đội dị/ngoại vi.",
+   "id": 5,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Mặc Giáp Cầm Binh\nXả Thân Vì Nghĩa",
+     "Bách Chiến Bất Bại\nHết Lòng Tương Trợ",
+     "Bắn Kích Viên Môn\nDũng Quán Tam Quân"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "Lấy Tĩnh Chế Động",
+     "Thanh Nang Cấp Cứu",
+     "Quét Sạch Quân Thù, Binh Quý Thần Tốc, Tập Kích Bất Ngờ"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Mạnh Đức Tân Thư quyển hạ\nBinh Lệnh\nĐại Phá",
+     "Vàng: Họa Thủy\nTiên Dũng\nĐịch Dũng",
+     "Vàng: Khiêu Chiến\nMạn Chiến\nMạn Đấu"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Trí Lực / Thống Lĩnh",
+     "Võ Lực / Chủ Động"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Trí Lực (Bắt buộc Thống Lĩnh cao nhất đội)",
+     "Full Trí Lực (Bắt buộc Trí Lực cao nhất đội)",
+     "Full Võ Lực"
+    ]
+   },
+   "heroNames": [
+    "Tào Tháo",
+    "Điêu Thuyền",
+    "Lã Bố"
+   ]
+  },
+  {
+   "group": "Ổn Định — Bậc 1 (Solid)",
+   "tier": "T0.5-",
+   "name": "Khiên Điêu Thuyền & Trương Lương (Điêu Thuyền / Thái Văn Cơ / Trương Lương)",
+   "formation": "Trận Hình Nia",
+   "heroes": "Điêu Thuyền / Thái Văn Cơ / Trương Lương",
+   "note": "Điểm mạnh: Đội hình quốc dân cực mạnh cho người chơi hệ cày chay / nạp ít.\nĐối đầu: Khắc chế tốt Gia Cát Lượng Thiêu Đốt; bất lợi trước các đội Truy Kích / Liên Kích dồn sát thương.",
+   "id": 6,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Bách Chiến Bất Bại\nHết Lòng Tương Trợ",
+     "Gió Lành Trừ Bệnh\nMột Kế Quyết Thắng",
+     "Thế Chẻ Tre\nBát Chiến"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "Dồn Sức Chờ, Chiến Pháp Hồi Phục",
+     "Chiến Pháp Hồi Phục, Đúc Giáp Hạ Khiên, Khinh Trang Chi Viện",
+     "Nước Dìm Bảy Quân"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Tương Liên\nĐịch Dũng\nTiên Dũng",
+     "Thao Lược Vàng\nBinh Giáo\nViện Đạo",
+     "Quỷ Mưu\nCơ Động\nLệ Tâm"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Trí Lực / Chủ Động",
+     "Võ Lực / Chủ Động"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Thống Lĩnh",
+     "+30 Tốc Độ, còn lại dồn Trí Lực",
+     "Full Võ Lực"
+    ]
+   },
+   "heroNames": [
+    "Điêu Thuyền",
+    "Thái Văn Cơ",
+    "Trương Lương"
+   ]
+  },
+  {
+   "group": "Ổn Định — Bậc 1 (Solid)",
+   "tier": "T0.5-",
+   "name": "Kỵ Lưu Bị & Triệu Vân (Lưu Bị / Triệu Vân / Điêu Thuyền) — Bản S1",
+   "formation": "Trận Mũi Dùi",
+   "heroes": "Lưu Bị / Triệu Vân / Điêu Thuyền",
+   "note": "Điểm mạnh: Gần như bất bại trong các kèo solo 1v1.\nĐiểm yếu: Hơi bất lợi nhẹ trước Cung Trung Nghĩa Thục (ngay cả Triệu Vân cũng ngại kèo này). Chi phí build cao, hao binh lớn và khó xếp chung với các đội top khác do trùng chiến pháp.",
+   "id": 7,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Né Tránh Nhuệ Khí\nBách Chiến Bất Bại",
+     "Không Thể Ngăn Chặn\nUy Danh Hiển Hách",
+     "Thanh Nang Cấp Cứu\nKhinh Trang Chi Viện"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "Lấy Tĩnh Chế Động",
+     "Bát Chiến, Phục Binh Tứ Bề",
+     "Gió Lành Trừ Bệnh"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Nhân Nghĩa Luận\nĐịch Dũng\nBinh Lệnh",
+     "Vàng: Thần Dũng\nThắng Mẫn\nKỹ Nghệ",
+     "Vàng: Tương Liên\nTiên Dũng\nThụ Thế"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Võ Lực / Thống Lĩnh",
+     "Trí Lực / Thống Lĩnh"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Trí Lực",
+     "Full Võ Lực",
+     "Full Thống Lĩnh"
+    ]
+   },
+   "heroNames": [
+    "Lưu Bị",
+    "Triệu Vân",
+    "Điêu Thuyền"
+   ]
+  },
+  {
+   "group": "Ổn Định — Bậc 1 (Solid)",
+   "tier": "T0.5-",
+   "name": "Ngô Quốc Thiêu Đốt & Khống Chế (Chu Du / Tôn Quyền / Tiểu Kiều)",
+   "formation": "Trận Cánh Nhạn",
+   "heroes": "Chu Du / Tôn Quyền / Tiểu Kiều",
+   "note": "Điểm mạnh: Thần bài xếp đa đội — đội hạng 4 bền bỉ qua mọi mùa giải mà không hề tranh giành chiến pháp chủ lực với các đội chính.\nĐối đầu: Chủ yếu sợ các đội Truy Kích; đánh ngang cơ hoặc thắng hầu hết các đội còn lại.",
+   "id": 8,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Lửa Rực Đốt Doanh\nCuồng Phong Nổi Lên",
+     "Nước Dìm Bảy Quân\nKỳ Môn Độn Giáp",
+     "Liệu Sự Như Thần\nKhuất Phục Quân Thù"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "Phá Đê Diệt Địch, Đánh Bất Ngờ, Sét Đánh Trên Đầu, Lập Kế",
+     "Chiến pháp Khống Chế / Trạng thái Dị Thường bất kỳ",
+     "Chiến pháp Khống Chế / Trạng thái Dị Thường bất kỳ"
+    ],
+    "Thao Lược (Art of War)": [
+     "Thao Lược Vàng\nThời Lợi\nĐoạt Kế",
+     "Vàng: Đông Quan Hán Ký\nCơ Động\nTiên Cơ",
+     "Vàng: Thư Công Cẩn\nCơ Động\nLệ Tâm"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Trí Lực / Chủ Động",
+     "Trí Lực / Chủ Động"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Trí Lực",
+     "Full Tốc Độ",
+     "Full Tốc Độ"
+    ]
+   },
+   "heroNames": [
+    "Chu Du",
+    "Tôn Quyền",
+    "Tiểu Kiều"
+   ]
+  },
+  {
+   "group": "Ổn Định — Bậc 1 (Solid)",
+   "tier": "T0.5-",
+   "name": "Thiêu Đốt Tào Tháo & Tuân Úc (Tào Tháo / Tuân Úc / Chu Du)",
+   "formation": "Trận Hình Nia",
+   "heroes": "Tào Tháo / Tuân Úc / Chu Du",
+   "note": "Tổng quan: Sức mạnh tầm trung, chủ yếu dùng để khắc chế Gia Cát Lượng Thiêu Đốt và bắt nạt các đội yếu.\nĐiểm yếu: Thua Kỵ Bạch Môn Lã Bố, hệ Điêu Thuyền + Trương Lương và Cung Trung Nghĩa Thục — đáng tiếc đây lại là những đội phổ biến nhất meta.",
+   "id": 9,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Né Tránh Nhuệ Khí\nChặn Đường Lương Địch",
+     "Lửa Rực Đốt Doanh\nCuồng Phong Nổi Lên",
+     "Hiền Tài Phò Tá\nNói Cười Diệt Địch"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "Lấy Tĩnh Chế Động",
+     "Hỏa Vũ",
+     "Đánh Bất Ngờ"
+    ],
+    "Thao Lược (Art of War)": [
+     "Khí Lâm\nHỗ Thế\nBinh Lệnh",
+     "Vàng: Phục Hán\nTrinh Thị\nLệ Tâm",
+     "Thao Lược Vàng\nThời Lợi\nĐoạt Kế"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Trí Lực / Chủ Động",
+     "Trí Lực / Thống Lĩnh"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Trí Lực",
+     "Trí Lực cao thứ 2 đội, chia nửa điểm sang Tốc Độ",
+     "Full Trí Lực (Trí Lực cao nhất đội)"
+    ]
+   },
+   "heroNames": [
+    "Tào Tháo",
+    "Tuân Úc",
+    "Chu Du"
+   ]
+  },
+  {
+   "group": "Ổn Định — Bậc 1 (Solid)",
+   "tier": "T0.5-",
+   "name": "Cung Tiểu Kiều & Chân Lạc (Tiểu Kiều / Chân Lạc / Tôn Thượng Hương)",
+   "formation": "Trận Vuông Tròn",
+   "heroes": "Tiểu Kiều / Chân Lạc / Tôn Thượng Hương",
+   "note": "Ghi chú: Có cùng mức đánh giá sức mạnh với biến thể Từ Thịnh / Chân Lạc / Tôn Thượng Hương nên không tách thành đội riêng.",
+   "id": 10,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Bát Chiến\nChí Lớn Vượt Khó",
+     "Khinh Trang Chi Viện / Xả Thân Vì Nghĩa\nNé Tránh Nhuệ Khí",
+     "Không Thể Ngăn Chặn\nBinh Quý Thần Tốc"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "Liệu Sự Như Thần, Bó Tay Bất Lực",
+     "Cuồng Phong Nổi Lên, Thu Quân Nghỉ Ngơi",
+     "Dũng Mãnh Vô Địch, Quét Sạch Quân Thù"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Thư Công Cẩn\nCơ Động\nLệ Tâm",
+     "Tiên Dũng\nBinh Lệnh\nĐại Phá",
+     "Tật Đấu\nTật Chiến / Đột Đấu\nThao Lược Vàng / Mạn Chiến"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Chủ Động",
+     "Trí Lực / Thống Lĩnh",
+     "Võ Lực / Chủ Động"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Tốc Độ",
+     "Full Trí Lực",
+     "Tốc Độ cao hơn Chân Lạc (+15 Tốc Độ), còn lại dồn Võ Lực"
+    ]
+   },
+   "heroNames": [
+    "Tiểu Kiều",
+    "Chân Lạc",
+    "Tôn Thượng Hương"
+   ]
+  },
+  {
+   "group": "Bậc 2 (Tier 2)",
+   "tier": "T0.5-",
+   "name": "Cung Mưu Sĩ Ngụy Quốc (Tào Tháo / Tuân Úc / Quách Gia)",
+   "formation": "Trận Hình Nia",
+   "heroes": "Tào Tháo / Tuân Úc / Quách Gia",
+   "note": "Tổng quan: Đội hình mang tính tâm linh/may rủi. Có những lúc tướng nhất quyết không chịu tung chiến pháp chủ động, nhưng một khi đã nổ kỹ năng thì sức mạnh vẫn chuẩn Bậc 1.",
+   "id": 11,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Đúc Giáp Hạ Khiên\nDồn Sức Chờ",
+     "Thanh Nang Cấp Cứu\nLiệu Sự Như Thần",
+     "Văn Võ Song Toàn\nĐánh Bất Ngờ"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "—",
+     "—",
+     "—"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Mạnh Đức Tân Thư quyển thượng\nHợp Mưu\nBinh Lệnh",
+     "Vàng: Phục Hán\nCơ Động\nLệ Tâm",
+     "Quỷ Mưu\nCơ Động\nLệ Tâm"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Trí Lực / Chủ Động",
+     "Trí Lực / Chủ Động"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Trí Lực (Trí Lực thấp nhất đội)",
+     "Trí Lực cao thứ 2 đội, chia nửa điểm sang Tốc Độ",
+     "Full Trí Lực"
+    ]
+   },
+   "heroNames": [
+    "Tào Tháo",
+    "Tuân Úc",
+    "Quách Gia"
+   ]
+  },
+  {
+   "group": "Bậc 2 (Tier 2)",
+   "tier": "T0.5-",
+   "name": "Cung Nhị Kiều & Chu Du (Đại Kiều / Tiểu Kiều / Chu Du)",
+   "formation": "Trận Hình Nia",
+   "heroes": "Đại Kiều / Tiểu Kiều / Chu Du",
+   "note": "Tổng quan: Nhiều người chê đội hình này yếu đi là vì đa số đều dùng bản hạ cấp chắp vá chiến pháp. Còn những người có đủ chiến pháp chuẩn tối đa thì thường dùng để xếp các đội meta mạnh hơn.",
+   "id": 12,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Bóc Lột Tàn Nhẫn\nChặn Đường Lương Địch",
+     "Liệu Sự Như Thần\nKỳ Môn Độn Giáp",
+     "Lửa Rực Đốt Doanh\nCuồng Phong Nổi Lên"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "—",
+     "—",
+     "—"
+    ],
+    "Thao Lược (Art of War)": [
+     "Binh Tình\nTiên Dũng\nHợp Mưu",
+     "Vàng: Thư Công Cẩn\nCơ Động\nLệ Tâm",
+     "Thao Lược Vàng\nThời Lợi\nĐoạt Kế"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Trí Lực / Chủ Động",
+     "Trí Lực / Thống Lĩnh"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Trí Lực",
+     "Full Tốc Độ",
+     "Full Trí Lực"
+    ]
+   },
+   "heroNames": [
+    "Đại Kiều",
+    "Tiểu Kiều",
+    "Chu Du"
+   ]
+  },
+  {
+   "group": "Bậc 2 (Tier 2)",
+   "tier": "T0.5-",
+   "name": "Cung Thiêu Đốt Ngô Kinh Điển (Đại Kiều / Lỗ Túc / Chu Du)",
+   "formation": "Trận Hình Nia",
+   "heroes": "Đại Kiều / Lỗ Túc / Chu Du",
+   "note": "Tổng quan: Đội hình kinh điển từ 3 năm trước. Đánh với các đội Truy Kích hiệu quả hơn bản Nhị Kiều, nhưng gặp đội Pháp Sư thì yếu hơn một chút.",
+   "id": 13,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Bóc Lột Tàn Nhẫn\nĐúc Giáp Hạ Khiên",
+     "Liệu Sự Như Thần\nKỳ Môn Độn Giáp",
+     "Lửa Rực Đốt Doanh\nCuồng Phong Nổi Lên"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "—",
+     "—",
+     "—"
+    ],
+    "Thao Lược (Art of War)": [
+     "Binh Tình\nTiên Dũng\nHợp Mưu",
+     "Vàng: Trị Quốc Luận\nCơ Động\nLệ Tâm",
+     "Liệu Địch\nThời Lợi\nĐoạt Kế"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Trí Lực / Chủ Động",
+     "Trí Lực / Thống Lĩnh"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Trí Lực",
+     "Full Tốc Độ",
+     "Full Trí Lực"
+    ]
+   },
+   "heroNames": [
+    "Đại Kiều",
+    "Lỗ Túc",
+    "Chu Du"
+   ]
+  },
+  {
+   "group": "Bậc 2 (Tier 2)",
+   "tier": "T0.8+",
+   "name": "Thương Thục Quốc (Gia Cát Lượng / Triệu Vân / Lưu Bị hoặc Hoàng Nguyệt Anh)",
+   "formation": "Trận Mũi Dùi",
+   "heroes": "Gia Cát Lượng / Triệu Vân / Lưu Bị / Hoàng Nguyệt Anh",
+   "note": "Tổng quan: Bị Kỵ Lưu Bị + Triệu Vân + Điêu Thuyền áp đảo toàn diện. Về bản chất, Gia Cát Lượng trong bộ khung này không hiệu quả bằng Điêu Thuyền.",
+   "id": 14,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Cuồng Phong Nổi Lên\nVăn Trị Võ Công / Hiền Tài Phò Tá",
+     "Uy Danh Hiển Hách\nKhông Thể Ngăn Chặn / Gió Cuốn Mây Tàn",
+     "Né Tránh Nhuệ Khí\nVạch Đường Chỉ Lối"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "—",
+     "—",
+     "—"
+    ],
+    "Thao Lược (Art of War)": [
+     "Đoạt Kế\nLiệu Địch\nVàng: Xuất Sư Biểu",
+     "Vàng: Thần Dũng\nThắng Mẫn\nKỹ Nghệ",
+     "Viện Đạo / Binh Giáo\nHợp Mưu\nVàng: Nhân Nghĩa Luận"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Võ Lực / Thống Lĩnh",
+     "Trí Lực / Thống Lĩnh"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Trí Lực",
+     "Full Võ Lực",
+     "Full Trí Lực"
+    ]
+   },
+   "heroNames": [
+    "Gia Cát Lượng",
+    "Triệu Vân",
+    "Lưu Bị / Hoàng Nguyệt Anh"
+   ]
+  },
+  {
+   "group": "Bậc 2 (Tier 2)",
+   "tier": "T0.8+",
+   "name": "Đào Viên Kết Nghĩa (Lưu Bị / Quan Vũ / Trương Phi)",
+   "formation": "Trận Hình Nia",
+   "heroes": "Lưu Bị / Quan Vũ / Trương Phi",
+   "note": "Tổng quan: Bộ ba Đào Viên đích thực. Lưu ý Trương Phi không dùng Thao Lược Vàng trong đội hình này.",
+   "id": 15,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Né Tránh Nhuệ Khí\nThanh Nang Cấp Cứu / Gió Lành Trừ Bệnh",
+     "Bát Chiến\nNước Dìm Bảy Quân",
+     "Uy Danh Hiển Hách\nTrảm Tướng Đoạt Cờ"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "—",
+     "—",
+     "—"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Nhân Nghĩa Luận\nĐịch Dũng\nChuẩn Bị Chiến",
+     "Vàng: Vương Dự\nCơ Động\nLệ Tâm",
+     "Quỷ Mưu\nCơ Động\nLệ Tâm"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Võ Lực / Chủ Động",
+     "Võ Lực / Chủ Động"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Trí Lực",
+     "Tốc Độ 1 (+35 Tốc Độ), còn lại dồn Võ Lực",
+     "Tốc Độ 2 (+35 Tốc Độ), còn lại dồn Võ Lực"
+    ]
+   },
+   "heroNames": [
+    "Lưu Bị",
+    "Quan Vũ",
+    "Trương Phi"
+   ]
+  },
+  {
+   "group": "Bậc 3 — Nhóm T1",
+   "tier": "T0.8",
+   "name": "Kỵ Du Hiệp Thục Quốc (Từ Thứ / Triệu Vân / Hoàng Nguyệt Anh)",
+   "formation": "Trận Mũi Dùi",
+   "heroes": "Từ Thứ / Triệu Vân / Hoàng Nguyệt Anh",
+   "note": "Đội hình tiêu chuẩn nhóm T1.",
+   "id": 16,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Thần Linh Giúp Sức\nVăn Võ Song Toàn",
+     "Không Thể Ngăn Chặn\nUy Danh Hiển Hách",
+     "Né Tránh Nhuệ Khí\nVạch Đường Chỉ Lối"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "—",
+     "—",
+     "—"
+    ],
+    "Thao Lược (Art of War)": [
+     "Kiêm Tư\nVàng: Trượng Kiếm Hành\nVăn Võ",
+     "Vàng: Thần Dũng\nThắng Mẫn\nCửu Chiến",
+     "Vàng: Cơ Quan Thuật\nHợp Mưu\nTiên Dũng"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Võ Lực / Trí Lực",
+     "Võ Lực / Thống Lĩnh",
+     "Trí Lực / Thống Lĩnh"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Trí Lực",
+     "Full Võ Lực",
+     "Full Trí Lực"
+    ]
+   },
+   "heroNames": [
+    "Từ Thứ",
+    "Triệu Vân",
+    "Hoàng Nguyệt Anh"
+   ]
+  },
+  {
+   "group": "Bậc 3 — Nhóm T1",
+   "tier": "T0.8",
+   "name": "Thiết Kỵ Tây Lương Cổ Điển (Điêu Thuyền / Đổng Trác / Bàng Đức)",
+   "formation": "Trận Hình Nia",
+   "heroes": "Điêu Thuyền / Đổng Trác / Bàng Đức",
+   "note": "Đội hình tiêu chuẩn nhóm T1.",
+   "id": 17,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Đúc Giáp Hạ Khiên\nHết Lòng Tương Trợ",
+     "Lập Kế\nBát Chiến",
+     "Không Thể Ngăn Chặn\nUy Danh Hiển Hách"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "—",
+     "—",
+     "—"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Tương Liên\nĐịch Dũng\nTiên Dũng",
+     "Luyện Sĩ\nThời Lợi\nLệ Tâm",
+     "Vàng: Thảo Ký\nThắng Chiến\nThời Lợi"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Thống Lĩnh / Chủ Động",
+     "Võ Lực / Thống Lĩnh"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Thống Lĩnh",
+     "Full Tốc Độ",
+     "+230 Tốc Độ, còn lại dồn Võ Lực"
+    ]
+   },
+   "heroNames": [
+    "Điêu Thuyền",
+    "Đổng Trác",
+    "Bàng Đức"
+   ]
+  },
+  {
+   "group": "Bậc 3 — Nhóm T1",
+   "tier": "T1",
+   "name": "Tam Bảo Khăn Vàng (Trương Lương / Trương Bảo / Trương Giác)",
+   "formation": "Trận Hình Nia",
+   "heroes": "Trương Lương / Trương Bảo / Trương Giác",
+   "note": "Đội hình tiêu chuẩn nhóm T1.",
+   "id": 18,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Lập Kế / Bát Chiến\nNước Dìm Bảy Quân",
+     "Lửa Rực Đốt Doanh\nLiệu Sự Như Thần",
+     "Sét Đánh Trên Đầu / Một Kế Quyết Thắng\nKỳ Môn Độn Giáp"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "—",
+     "—",
+     "—"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Thái Bình Đạo Pháp\nCơ Động\nLệ Tâm",
+     "Quỷ Mưu\nCơ Động\nLệ Tâm",
+     "Tiên Cơ\nCơ Động\nVạn Toàn"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Thống Lĩnh / Chủ Động",
+     "Trí Lực / Chủ Động",
+     "Trí Lực / Chủ Động"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Tốc Độ",
+     "Full Tốc Độ",
+     "Full Trí Lực"
+    ]
+   },
+   "heroNames": [
+    "Trương Lương",
+    "Trương Bảo",
+    "Trương Giác"
+   ]
+  },
+  {
+   "group": "Bậc 3 — Nhóm T1",
+   "tier": "T1",
+   "name": "Bộ Khung Tôn Quyền & Tiểu Kiều (Pháp Sư Bất Kỳ / Tôn Quyền / Tiểu Kiều)",
+   "formation": "Trận Cánh Nhạn",
+   "heroes": "Pháp Sư Bất Kỳ / Tôn Quyền / Tiểu Kiều",
+   "note": "Đội hình tiêu chuẩn nhóm T1.",
+   "id": 19,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Sét Đánh Trên Đầu\nKỳ Môn Độn Giáp",
+     "Nước Dìm Bảy Quân\nDùng Mưu Ly Gián / Bát Chiến",
+     "Lửa Rực Đốt Doanh\nLiệu Sự Như Thần"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "—",
+     "—",
+     "—"
+    ],
+    "Thao Lược (Art of War)": [
+     "Tiên Cơ\nCơ Động\nVạn Toàn",
+     "Vàng: Đông Quan Hán Ký\nCơ Động\nTiên Cơ",
+     "Vàng: Thư Công Cẩn\nCơ Động\nLệ Tâm"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Chủ Động",
+     "Trí Lực / Chủ Động",
+     "Trí Lực / Chủ Động"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Trí Lực",
+     "Full Tốc Độ",
+     "Full Tốc Độ"
+    ]
+   },
+   "heroNames": [
+    "Pháp Sư Bất Kỳ",
+    "Tôn Quyền",
+    "Tiểu Kiều"
+   ]
+  },
+  {
+   "group": "Bậc 3 — Nhóm T1",
+   "tier": "T1",
+   "name": "Cung Ngũ Hổ Tướng (Triệu Vân / Trương Phi / Hoàng Trung)",
+   "formation": "Trận Vảy Cá",
+   "heroes": "Triệu Vân / Trương Phi / Hoàng Trung",
+   "note": "Đội hình tiêu chuẩn nhóm T1.",
+   "id": 20,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Không Thể Ngăn Chặn\nTrảm Tướng Đoạt Cờ",
+     "Chí Lớn Vượt Khó\nNé Tránh Nhuệ Khí / Bóc Lột Tàn Nhẫn",
+     "Dũng Quán Tam Quân\nBinh Quý Thần Tốc"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "—",
+     "—",
+     "—"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Thần Dũng\nThắng Mẫn\nCửu Chiến",
+     "Vàng: Tân Đình Hầu Đao Minh\nCơ Động\nLệ Tâm",
+     "Vàng: Cung Thuật\nCửu Chiến\nMạn Chiến"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Võ Lực / Thống Lĩnh",
+     "Võ Lực / Chủ Động",
+     "Võ Lực / Chủ Động"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Võ Lực",
+     "Full Tốc Độ",
+     "Full Võ Lực"
+    ]
+   },
+   "heroNames": [
+    "Triệu Vân",
+    "Trương Phi",
+    "Hoàng Trung"
+   ]
+  },
+  {
+   "group": "Bậc 3 — Nhóm T1",
+   "tier": "T1",
+   "name": "Tam Tướng Tấn Công Ngô Quốc (Đại Kiều / Tôn Sách / Thái Sử Từ)",
+   "formation": "Trận Hình Nia",
+   "heroes": "Đại Kiều / Tôn Sách / Thái Sử Từ",
+   "note": "Đội hình tiêu chuẩn nhóm T1.",
+   "id": 21,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Né Tránh Nhuệ Khí\nChí Lớn Vượt Khó",
+     "Thế Chẻ Tre\nUy Danh Hiển Hách",
+     "Binh Quý Thần Tốc\nQuét Sạch Quân Thù"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "—",
+     "—",
+     "—"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Tương Tư Văn Phú\nĐịch Dũng\nTiên Dũng",
+     "Cơ Động\nLệ Tâm\nQuỷ Mưu",
+     "Vàng: Tích Lực\nMạn Chiến\nMạn Đấu"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Võ Lực / Chủ Động",
+     "Võ Lực / Chủ Động"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Trí Lực",
+     "Full Võ Lực",
+     "Full Võ Lực"
+    ]
+   },
+   "heroNames": [
+    "Đại Kiều",
+    "Tôn Sách",
+    "Thái Sử Từ"
+   ]
+  },
+  {
+   "group": "Bậc 3 — Nhóm T1",
+   "tier": "T1",
+   "name": "Ngụy Quốc Khống Chế & Dồn Sát Thương (Hạ Hầu Đôn / Đặng Ngải / Quách Gia)",
+   "formation": "Trận Hình Nia",
+   "heroes": "Hạ Hầu Đôn / Đặng Ngải / Quách Gia",
+   "note": "Đội hình tiêu chuẩn nhóm T1.",
+   "id": 22,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Dồn Sức Chờ\nNhìn Người Chọn Thế",
+     "Thanh Nang Cấp Cứu\nDùng Mưu Ly Gián",
+     "Đánh Bất Ngờ\nVăn Võ Song Toàn"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "—",
+     "—",
+     "—"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Uy Nhiếp\nGiữ Đất\nPhân Trị",
+     "Vàng: Tế Hà Luận\nBinh Lệnh\nĐịch Dũng",
+     "Quỷ Mưu\nCơ Động\nLệ Tâm"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Trí Lực / Thống Lĩnh",
+     "Trí Lực / Thống Lĩnh"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Thống Lĩnh",
+     "Full Trí Lực",
+     "Full Trí Lực"
+    ]
+   },
+   "heroNames": [
+    "Hạ Hầu Đôn",
+    "Đặng Ngải",
+    "Quách Gia"
+   ]
+  },
+  {
+   "group": "Bậc 3 — Nhóm T1",
+   "tier": "T1",
+   "name": "Từ Thịnh, Từ Thứ & Viên Thiệu (Từ Thịnh / Từ Thứ / Viên Thiệu)",
+   "formation": "Trận Hình Nia",
+   "heroes": "Từ Thịnh / Từ Thứ / Viên Thiệu",
+   "note": "Đội hình tiêu chuẩn nhóm T1.",
+   "id": 23,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Đúc Giáp Hạ Khiên\nNé Tránh Nhuệ Khí",
+     "Không Thể Ngăn Chặn / Văn Trị Võ Công\nVăn Võ Song Toàn",
+     "Thanh Nang Cấp Cứu\nVạch Đường Chỉ Lối / Phá Đê Diệt Địch"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "—",
+     "—",
+     "—"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Nghi Thành\nLuyện Sĩ\nBinh Lệnh",
+     "Kiêm Tư\nVàng: Trượng Kiếm Hành\nVăn Võ",
+     "Vàng: Thế Gia\nHợp Mưu\nTiên Dũng"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Trí Lực / Thống Lĩnh",
+     "Võ Lực / Trí Lực",
+     "Trí Lực / Thống Lĩnh"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Thống Lĩnh",
+     "Full Trí Lực",
+     "Full Trí Lực"
+    ]
+   },
+   "heroNames": [
+    "Từ Thịnh",
+    "Từ Thứ",
+    "Viên Thiệu"
+   ]
+  },
+  {
+   "group": "Bậc 3 — Nhóm T1",
+   "tier": "T1",
+   "name": "Tam Tướng Họ Tôn Ngô Quốc (Tôn Kiên / Tôn Quyền / Tôn Sách)",
+   "formation": "Trận Hình Nia",
+   "heroes": "Tôn Kiên / Tôn Quyền / Tôn Sách",
+   "note": "Đội hình tiêu chuẩn nhóm T1.",
+   "id": 24,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Vững Như Bàn Thạch\nBóc Lột Tàn Nhẫn",
+     "Liệu Sự Như Thần\nNước Dìm Bảy Quân",
+     "Thế Chẻ Tre\nUy Danh Hiển Hách"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "—",
+     "—",
+     "—"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Võ Liệt\nBinh Tình\nGiữ Đất",
+     "Cơ Động\nLệ Tâm\nTiên Cơ",
+     "Quỷ Mưu\nCơ Động\nLệ Tâm"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Võ Lực / Thống Lĩnh",
+     "Thống Lĩnh / Chủ Động",
+     "Võ Lực / Thống Lĩnh"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Tốc Độ",
+     "Full Tốc Độ",
+     "Full Võ Lực"
+    ]
+   },
+   "heroNames": [
+    "Tôn Kiên",
+    "Tôn Quyền",
+    "Tôn Sách"
+   ]
+  },
+  {
+   "group": "Bậc 3 — Nhóm T1",
+   "tier": "T1",
+   "name": "Cung Đôn Hoàng (Hạ Hầu Đôn / Đặng Ngải / Hoàng Trung)",
+   "formation": "Trận Hình Nia",
+   "heroes": "Hạ Hầu Đôn / Đặng Ngải / Hoàng Trung",
+   "note": "Đội hình tiêu chuẩn nhóm T1.",
+   "id": 25,
+   "rows": {
+    "Chiến Pháp (Tactics)": [
+     "Vững Như Bàn Thạch\nHết Lòng Tương Trợ",
+     "Chí Lớn Vượt Khó\nDồn Sức Chờ",
+     "Không Thể Ngăn Chặn\nBinh Quý Thần Tốc"
+    ],
+    "Chiến Pháp Thay Thế": [
+     "—",
+     "—",
+     "—"
+    ],
+    "Thao Lược (Art of War)": [
+     "Vàng: Uy Nhiếp\nGiữ Đất\nPhân Trị",
+     "Vàng: Tế Hà Luận\nTiên Dũng\nĐịch Dũng",
+     "Vàng: Cung Thuật\nMạn Chiến\nMạn Đấu"
+    ],
+    "Thuộc Tính Trang Bị": [
+     "Võ Lực / Thống Lĩnh",
+     "Trí Lực / Thống Lĩnh",
+     "Võ Lực / Chủ Động"
+    ],
+    "Cộng Điểm Thuộc Tính": [
+     "Full Thống Lĩnh",
+     "Full Trí Lực",
+     "Full Võ Lực"
+    ]
+   },
+   "heroNames": [
+    "Hạ Hầu Đôn",
+    "Đặng Ngải",
+    "Hoàng Trung"
+   ]
+  }
+ ],
+ "lubo": [
+  {
+   "id": "LU-0001",
+   "region": "Bản Việt",
+   "purpose": "PvP",
+   "source": "Lubo đề xuất",
+   "tier": null,
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Tôn Kiên",
+     "skills": [
+      "Phá Trận Giải Vây",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Gió Lành Trừ Bệnh"
+     ]
+    },
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Đột Kích Ngàn Dặm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0002",
+   "region": "Bản Việt",
+   "purpose": "PvP",
+   "source": "Lubo đề xuất",
+   "tier": null,
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Trâu Thị",
+     "skills": [
+      "Bách Chiến Bất Bại",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Hoa Đà",
+     "skills": [
+      "Thanh Nang Cấp Cứu",
+      "Uống Rượu Ca Hát"
+     ]
+    },
+    {
+     "name": "Lữ Bố",
+     "skills": [
+      "Bắn Kích Viên Môn",
+      "Dũng Quán Tam Quân"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0003",
+   "region": "Bản Việt",
+   "purpose": "PvP",
+   "source": "Lubo đề xuất",
+   "tier": null,
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Vu Cấm",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Từ Hoảng",
+     "skills": [
+      "Bát Chiến",
+      "Thừa Cơ Xâm Nhập"
+     ]
+    },
+    {
+     "name": "Trương Cáp",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Thế Chẻ Tre"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0004",
+   "region": "Bản Việt",
+   "purpose": "PvP",
+   "source": "Lubo đề xuất",
+   "tier": null,
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Chặn Đường Lương Địch",
+      "Nhìn Người Chọn Thế"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Lập Kế",
+      "Liệu Sự Như Thần"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Đánh Bất Ngờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0005",
+   "region": "Bản Việt",
+   "purpose": "PvP",
+   "source": "Lubo đề xuất",
+   "tier": null,
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Thái Văn Cơ",
+     "skills": [
+      "Như Tắm Gió Xuân",
+      "Bó Tay Bất Lực"
+     ]
+    },
+    {
+     "name": "Lý Nho",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Phá Đê Diệt Địch"
+     ]
+    },
+    {
+     "name": "Trương Giác",
+     "skills": [
+      "Thần Linh Giúp Sức",
+      "Một Kế Quyết Thắng"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0994",
+   "region": "Bản Việt",
+   "purpose": "Dùng chung",
+   "source": "Hướng dẫn chính thức",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Chặn Đường Lương Địch"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Truy Đuổi Không Ngừng"
+     ]
+    },
+    {
+     "name": "Hoàng Cái",
+     "skills": [
+      "Vạch Đường Chỉ Lối",
+      "Thần Linh Giúp Sức"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0995",
+   "region": "Bản Việt",
+   "purpose": "Dùng chung",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Xả Thân Vì Nghĩa"
+     ]
+    },
+    {
+     "name": "Điển Vi",
+     "skills": [
+      "Dũng Cảm Vô Song",
+      "Dũng Quán Tam Quân"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Thanh Nang Cấp Cứu",
+      "Bách Chiến Bất Bại"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0996",
+   "region": "Bản Việt",
+   "purpose": "Dùng chung",
+   "source": "Hướng dẫn chính thức",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Hoàng Trung",
+     "skills": [
+      "Tập Kích Bất Ngờ",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Uy Danh Hiển Hách"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0997",
+   "region": "Bản Việt",
+   "purpose": "Dùng chung",
+   "source": "Hướng dẫn chính thức",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Chặn Đường Lương Địch"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Nói Cười Diệt Địch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0998",
+   "region": "Bản Việt",
+   "purpose": "Dùng chung",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Trương Lương",
+     "skills": [
+      "Bát Chiến",
+      "Vững Như Bàn Thạch"
+     ]
+    },
+    {
+     "name": "Trương Giác",
+     "skills": [
+      "Thần Linh Giúp Sức",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Trương Bảo",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Quan Sát Tinh Tường"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0999",
+   "region": "Bản Việt",
+   "purpose": "Dùng chung",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Dùng Mưu Chiến Thắng"
+     ]
+    },
+    {
+     "name": "Hoàng Nguyệt Anh",
+     "skills": [
+      "Vạch Đường Chỉ Lối",
+      "Quan Sát Tinh Tường"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-1000",
+   "region": "Bản Việt",
+   "purpose": "Dùng chung",
+   "source": "Hướng dẫn chính thức",
+   "tier": "T0",
+   "formation": "Trận Hàng Ngang",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Gió Lành Trừ Bệnh",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Từ Thứ",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Vạch Đường Chỉ Lối",
+      "Thế Chẻ Tre"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0006",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Gió Lành Trừ Bệnh",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Trương Cáp",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Trình Dục",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Đánh Bất Ngờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0007",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Binh Quý Thần Tốc",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Xả Thân Vì Nghĩa",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Chí Lớn Vượt Khó",
+      "Bát Chiến"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0008",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Điển Vi",
+     "skills": [
+      "Dũng Cảm Vô Song",
+      "Dũng Quán Tam Quân"
+     ]
+    },
+    {
+     "name": "Hứa Chử",
+     "skills": [
+      "Tập Kích Bất Ngờ",
+      "Khinh Trang Chi Viện"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0009",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hoàng Cái",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Khuất Phục Quân Thù"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Lửa Rực Đốt Doanh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0010",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Bách Chiến Bất Bại"
+     ]
+    },
+    {
+     "name": "Bàng Đức",
+     "skills": [
+      "Bát Chiến",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Lữ Bố",
+     "skills": [
+      "Bắn Kích Viên Môn",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0011",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Xả Thân Vì Nghĩa"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Chí Lớn Vượt Khó"
+     ]
+    },
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Thiết Kỵ Càn Quét",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0012",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Vững Như Bàn Thạch"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Trương Cáp",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Nước Dìm Bảy Quân"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0013",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Tôn Kiên",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Bát Chiến"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Lửa Rực Đốt Doanh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0014",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Thế Chẻ Tre"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Uống Rượu Ca Hát",
+      "Nói Cười Diệt Địch"
+     ]
+    },
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0015",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Vu Cấm",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Từ Hoảng",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    },
+    {
+     "name": "Trương Cáp",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Thế Chẻ Tre"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0016",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Hoàng Nguyệt Anh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Vạch Đường Chỉ Lối"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Lửa Rực Đốt Doanh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0017",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Xả Thân Vì Nghĩa",
+      "Mặc Giáp Cầm Binh"
+     ]
+    },
+    {
+     "name": "Đổng Trác",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Lữ Bố",
+     "skills": [
+      "Bắn Kích Viên Môn",
+      "Dũng Quán Tam Quân"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0018",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Như Tắm Gió Xuân"
+     ]
+    },
+    {
+     "name": "Đinh Phụng",
+     "skills": [
+      "Chiến Dưỡng Chiến",
+      "Dạ Tập"
+     ]
+    },
+    {
+     "name": "Hàn Đương",
+     "skills": [
+      "Đột Kích Giữa Trận",
+      "Phá Đội Hình Địch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0019",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Gió Lành Trừ Bệnh"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Vạch Đường Chỉ Lối",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Từ Thứ",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Không Thể Ngăn Chặn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0020",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Vững Như Bàn Thạch"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Sét Đánh Trên Đầu",
+      "Đánh Bất Ngờ"
+     ]
+    },
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Phá Đê Diệt Địch",
+      "Dồn Sức Chờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0021",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Đổng Trác",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Binh Quý Thần Tốc",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Xả Thân Vì Nghĩa",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0022",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Chặn Đường Lương Địch"
+     ]
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Nói Cười Diệt Địch"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Liệu Sự Như Thần"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0023",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Quan Vũ",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Bát Chiến",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0024",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Bách Chiến Bất Bại",
+      "Mặc Giáp Cầm Binh"
+     ]
+    },
+    {
+     "name": "Điển Vi",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Dũng Cảm Vô Song"
+     ]
+    },
+    {
+     "name": "Hoàng Nguyệt Anh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Xả Thân Vì Nghĩa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0025",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Bát Chiến",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Nói Cười Diệt Địch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0026",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Điển Vi",
+     "skills": [
+      "Dũng Cảm Vô Song",
+      "Dũng Quán Tam Quân"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Xả Thân Vì Nghĩa",
+      "Bách Chiến Bất Bại"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0027",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Thanh Nang Cấp Cứu",
+      "Liệu Sự Như Thần"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Nói Cười Diệt Địch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0028",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lỗ Túc",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Thần Linh Giúp Sức"
+     ]
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Lửa Rực Đốt Doanh"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Kỳ Môn Độn Giáp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0029",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Đánh Bất Ngờ"
+     ]
+    },
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Thu Quân Nghỉ Ngơi",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0030",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Đổng Trác",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Xả Thân Vì Nghĩa",
+      "Mặc Giáp Cầm Binh"
+     ]
+    },
+    {
+     "name": "Lữ Bố",
+     "skills": [
+      "Bắn Kích Viên Môn",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0031",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Đánh Bất Ngờ",
+      "Sét Đánh Trên Đầu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0032",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Vu Cấm",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Bàng Đức",
+     "skills": [
+      "Bát Chiến",
+      "Tập Kích Thần Tốc"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Uống Rượu Ca Hát",
+      "Đánh Bất Ngờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0033",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Xả Thân Vì Nghĩa"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Nói Cười Diệt Địch"
+     ]
+    },
+    {
+     "name": "Hoàng Trung",
+     "skills": [
+      "Binh Quý Thần Tốc",
+      "Không Thể Ngăn Chặn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0034",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Dồn Sức Chờ"
+     ]
+    },
+    {
+     "name": "Điển Vi",
+     "skills": [
+      "Dũng Cảm Vô Song",
+      "Dũng Quán Tam Quân"
+     ]
+    },
+    {
+     "name": "Hứa Chử",
+     "skills": [
+      "Thừa Cơ Xâm Nhập",
+      "Khinh Trang Chi Viện"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0035",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Chí Lớn Vượt Khó"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Đánh Bất Ngờ"
+     ]
+    },
+    {
+     "name": "Cam Ninh",
+     "skills": [
+      "Dũng Cảm Vô Song",
+      "Dũng Quán Tam Quân"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0036",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Lữ Mông",
+     "skills": [
+      "Mưu Đánh Kho Lương",
+      "Chặn Đường Lương Địch"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Nói Cười Diệt Địch"
+     ]
+    },
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Dồn Sức Chờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0037",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Xả Thân Vì Nghĩa",
+      "Bách Chiến Bất Bại"
+     ]
+    },
+    {
+     "name": "Điển Vi",
+     "skills": [
+      "Dũng Cảm Vô Song",
+      "Dũng Quán Tam Quân"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Thanh Nang Cấp Cứu",
+      "Mặc Giáp Cầm Binh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0038",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Viên Thiệu",
+     "skills": [
+      "Vạch Đường Chỉ Lối",
+      "Bách Chiến Bất Bại"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0039",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Nước Dìm Bảy Quân",
+      "Vạch Đường Chỉ Lối"
+     ]
+    },
+    {
+     "name": "Từ Thứ",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Không Thể Ngăn Chặn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0040",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Mượn Gió Bẻ Măng",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Lập Kế",
+      "Liệu Sự Như Thần"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0041",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Hạ Hầu Uyên",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Gió Lành Trừ Bệnh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0042",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Chặn Đường Lương Địch"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Lửa Rực Đốt Doanh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0043",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Hạ Hầu Uyên",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0044",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Hướng dẫn chính thức",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Từ Thứ",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Văn Trị Võ Công"
+     ]
+    },
+    {
+     "name": "Viên Thiệu",
+     "skills": [
+      "Vạch Đường Chỉ Lối",
+      "Mặc Giáp Cầm Binh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0045",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Quan Vũ",
+     "skills": [
+      "Bát Chiến",
+      "Nước Dìm Bảy Quân"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0046",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Xả Thân Vì Nghĩa"
+     ]
+    },
+    {
+     "name": "Điển Vi",
+     "skills": [
+      "Dũng Quán Tam Quân",
+      "Dũng Cảm Vô Song"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Bách Chiến Bất Bại",
+      "Dồn Sức Chờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0047",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Khuất Phục Quân Thù"
+     ]
+    },
+    {
+     "name": "Đinh Phụng",
+     "skills": [
+      "Đột Kích Giữa Trận",
+      "Phá Đội Hình Địch"
+     ]
+    },
+    {
+     "name": "Thái Văn Cơ",
+     "skills": [
+      "Uống Rượu Ca Hát",
+      "Nói Cười Diệt Địch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0048",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Hàng Ngang",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Vườn Không Nhà Trống"
+     ]
+    },
+    {
+     "name": "Lô Thực",
+     "skills": [
+      "Thu Quân Nghỉ Ngơi",
+      "Nói Cười Diệt Địch"
+     ]
+    },
+    {
+     "name": "Đinh Phụng",
+     "skills": [
+      "Đột Kích Giữa Trận",
+      "Phá Đội Hình Địch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0049",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Bách Chiến Bất Bại",
+      "Xả Thân Vì Nghĩa"
+     ]
+    },
+    {
+     "name": "Lữ Bố",
+     "skills": [
+      "Dũng Quán Tam Quân",
+      "Dũng Cảm Vô Song"
+     ]
+    },
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Quan Sát Tinh Tường",
+      "Mặc Giáp Cầm Binh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0050",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Trình Dục",
+     "skills": [
+      "Thần Linh Giúp Sức",
+      "Đánh Bất Ngờ"
+     ]
+    },
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Thu Quân Nghỉ Ngơi",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0051",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": "T0",
+   "formation": "Trận Vảy Cá",
+   "heroes": [
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Gió Cuốn Mây Tàn",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Hiền Tài Phò Tá"
+     ]
+    },
+    {
+     "name": "Hoàng Nguyệt Anh",
+     "skills": [
+      "Thanh Nang Cấp Cứu",
+      "Vạch Đường Chỉ Lối"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0052",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Xả Thân Vì Nghĩa"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Chí Lớn Vượt Khó",
+      "Cuồng Phong Nổi Lên"
+     ]
+    },
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Binh Quý Thần Tốc",
+      "Không Thể Ngăn Chặn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0053",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Nước Dìm Bảy Quân",
+      "Vững Như Bàn Thạch"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Liệu Sự Như Thần"
+     ]
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Kỳ Môn Độn Giáp",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0054",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Đánh Bất Ngờ"
+     ]
+    },
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Thu Quân Nghỉ Ngơi",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0055",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Cuồng Phong Nổi Lên"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Nước Dìm Bảy Quân",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Lập Kế"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0056",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": "T0",
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Bách Chiến Bất Bại",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Lữ Bố",
+     "skills": [
+      "Dũng Quán Tam Quân",
+      "Dũng Cảm Vô Song"
+     ]
+    },
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Xả Thân Vì Nghĩa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0057",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Tôn Kiên",
+     "skills": [
+      "Bát Chiến",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Uống Rượu Ca Hát",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Nước Dìm Bảy Quân"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0058",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Nói Cười Diệt Địch",
+      "Đánh Bất Ngờ"
+     ]
+    },
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0059",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T1",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Đổng Trác",
+     "skills": [
+      "Lập Kế",
+      "Bát Chiến"
+     ]
+    },
+    {
+     "name": "Bàng Đức",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Uy Danh Hiển Hách"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0060",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Hướng dẫn chính thức",
+   "tier": "T1",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Nói Cười Diệt Địch",
+      "Dùng Mưu Chiến Thắng"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Phá Đê Diệt Địch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0061",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": "T1",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Tôn Kiên",
+     "skills": [
+      "Bát Chiến",
+      "Vững Như Bàn Thạch"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Thế Chẻ Tre"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0062",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T1",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Hạ Hầu Uyên",
+     "skills": [
+      "Phá Trận Giải Vây",
+      "Phá Quân Đánh Địch"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Nhìn Người Chọn Thế",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0063",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T1",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Trảm Tướng Đoạt Cờ",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Quan Vũ",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Văn Võ Song Toàn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0064",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T1",
+   "formation": "Trận Vảy Cá",
+   "heroes": [
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Vạch Đường Chỉ Lối"
+     ]
+    },
+    {
+     "name": "Từ Thứ",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Thần Linh Giúp Sức"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0065",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": "T1",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Đổng Trác",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Bóc Lột Tàn Nhẫn"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Đánh Bất Ngờ"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Chặn Đường Lương Địch",
+      "Quan Sát Tinh Tường"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0066",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vảy Cá",
+   "heroes": [
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Vạch Đường Chỉ Lối"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Cuồng Phong Nổi Lên"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0067",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Chí Lớn Vượt Khó",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Tập Kích Bất Ngờ",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Hoàng Trung",
+     "skills": [
+      "Binh Quý Thần Tốc",
+      "Không Thể Ngăn Chặn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0068",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Cuồng Phong Nổi Lên"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Một Kế Quyết Thắng",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Lập Kế",
+      "Bó Tay Bất Lực"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0069",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thứ",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Văn Võ Song Toàn"
+     ]
+    },
+    {
+     "name": "Viên Thiệu",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Vạch Đường Chỉ Lối"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0070",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Vu Cấm",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Từ Hoảng",
+     "skills": [
+      "Phá Trận Giải Vây",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Trương Cáp",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Uy Danh Hiển Hách"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0071",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Bách Chiến Bất Bại",
+      "Khuất Phục Quân Thù"
+     ]
+    },
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Dựng Cờ Khởi Nghĩa"
+     ]
+    },
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Dáng Vẻ Dũng Mãnh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0072",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Mã Siêu",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Viên Thiệu",
+     "skills": [
+      "Vạch Đường Chỉ Lối",
+      "Mặc Giáp Cầm Binh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0073",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Viên Thiệu",
+     "skills": [
+      "Vạch Đường Chỉ Lối",
+      "Bách Chiến Bất Bại"
+     ]
+    },
+    {
+     "name": "Từ Thứ",
+     "skills": [
+      "Văn Trị Võ Công",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Thanh Nang Cấp Cứu",
+      "Dồn Sức Chờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0074",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Khinh Trang Chi Viện",
+      "Bách Chiến Bất Bại"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0075",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Chu Thương",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Quan Vũ",
+     "skills": [
+      "Tập Kích Thần Tốc",
+      "Dựng Cờ Khởi Nghĩa"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0076",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Phá Đê Diệt Địch",
+      "Sét Đánh Trên Đầu"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0077",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Trình Phổ",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Vững Như Bàn Thạch"
+     ]
+    },
+    {
+     "name": "Viên Thiệu",
+     "skills": [
+      "Vạch Đường Chỉ Lối",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Từ Thứ",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Văn Trị Võ Công"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0078",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Hết Lòng Tương Trợ",
+      "Vững Như Bàn Thạch"
+     ]
+    },
+    {
+     "name": "Thái Văn Cơ",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Bách Chiến Bất Bại"
+     ]
+    },
+    {
+     "name": "Trương Lương",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Uy Danh Hiển Hách"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0079",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Gió Lành Trừ Bệnh",
+      "Dồn Sức Chờ"
+     ]
+    },
+    {
+     "name": "Quan Vũ",
+     "skills": [
+      "Bát Chiến",
+      "Nước Dìm Bảy Quân"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0080",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Một Kế Quyết Thắng",
+      "Sét Đánh Trên Đầu"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Phá Đê Diệt Địch"
+     ]
+    },
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0081",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Khinh Trang Chi Viện"
+     ]
+    },
+    {
+     "name": "Mã Siêu",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Viên Thiệu",
+     "skills": [
+      "Vạch Đường Chỉ Lối",
+      "Mặc Giáp Cầm Binh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0082",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Thanh Nang Cấp Cứu",
+      "Dồn Sức Chờ"
+     ]
+    },
+    {
+     "name": "Hứa Chử",
+     "skills": [
+      "Quét Sạch Quân Thù",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0083",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Gió Lành Trừ Bệnh",
+      "Bóc Lột Tàn Nhẫn"
+     ]
+    },
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Bát Chiến",
+      "Uy Danh Hiển Hách"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0084",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Mặc Giáp Cầm Binh"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Lửa Rực Đốt Doanh"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Quan Sát Tinh Tường"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0085",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Lấy Tĩnh Chế Động"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Đánh Bất Ngờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0086",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Quan Vũ",
+     "skills": [
+      "Bát Chiến",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Gió Lành Trừ Bệnh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0087",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Lấy Tĩnh Chế Động",
+      "Mặc Giáp Cầm Binh"
+     ]
+    },
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Khinh Trang Chi Viện",
+      "Bách Chiến Bất Bại"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0088",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Quan Sát Tinh Tường"
+     ]
+    },
+    {
+     "name": "Điển Vi",
+     "skills": [
+      "Dũng Cảm Vô Song",
+      "Dũng Quán Tam Quân"
+     ]
+    },
+    {
+     "name": "Hoàng Nguyệt Anh",
+     "skills": [
+      "Bách Chiến Bất Bại",
+      "Xả Thân Vì Nghĩa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0089",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Đánh Bất Ngờ"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Nhìn Người Chọn Thế",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0090",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Đánh Bất Ngờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0091",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Chặn Đường Lương Địch"
+     ]
+    },
+    {
+     "name": "Lỗ Túc",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Lửa Rực Đốt Doanh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0092",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Hết Lòng Tương Trợ",
+      "Bách Chiến Bất Bại"
+     ]
+    },
+    {
+     "name": "Thái Văn Cơ",
+     "skills": [
+      "Lập Kế",
+      "Liệu Sự Như Thần"
+     ]
+    },
+    {
+     "name": "Trương Lương",
+     "skills": [
+      "Bát Chiến",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0093",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Thanh Nang Cấp Cứu",
+      "Nói Cười Diệt Địch"
+     ]
+    },
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Thế Chẻ Tre"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0094",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Trương Lương",
+     "skills": [
+      "Nước Dìm Bảy Quân",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    },
+    {
+     "name": "Trương Bảo",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Phá Đê Diệt Địch"
+     ]
+    },
+    {
+     "name": "Trương Giác",
+     "skills": [
+      "Một Kế Quyết Thắng",
+      "Kỳ Môn Độn Giáp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0095",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Bát Chiến",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Thái Sử Từ",
+     "skills": [
+      "Quét Sạch Quân Thù",
+      "Tập Kích Bất Ngờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0096",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Nói Cười Diệt Địch"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Bát Chiến",
+      "Liệu Sự Như Thần"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Khuất Phục Quân Thù",
+      "Kỳ Môn Độn Giáp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0097",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Trương Lương",
+     "skills": [
+      "Bát Chiến",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    },
+    {
+     "name": "Trương Bảo",
+     "skills": [
+      "Quan Sát Tinh Tường",
+      "Phá Đê Diệt Địch"
+     ]
+    },
+    {
+     "name": "Trương Giác",
+     "skills": [
+      "Thần Linh Giúp Sức",
+      "Sét Đánh Trên Đầu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0098",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Dồn Sức Chờ"
+     ]
+    },
+    {
+     "name": "Quan Vũ",
+     "skills": [
+      "Bát Chiến",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Uy Danh Hiển Hách"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0099",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Uống Rượu Ca Hát"
+     ]
+    },
+    {
+     "name": "Hàn Đương",
+     "skills": [
+      "Đột Kích Giữa Trận",
+      "Phá Đội Hình Địch"
+     ]
+    },
+    {
+     "name": "Dương Tu",
+     "skills": [
+      "Đuổi Giặc Cùng Đường",
+      "Kế Hay Liên Tiếp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0100",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Tôn Kiên",
+     "skills": [
+      "Hết Lòng Tương Trợ",
+      "Mặc Giáp Cầm Binh"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Nước Dìm Bảy Quân",
+      "Liệu Sự Như Thần"
+     ]
+    },
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0101",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Hàng Ngang",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Chí Lớn Vượt Khó",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Hàn Đương",
+     "skills": [
+      "Khinh Trang Chi Viện",
+      "Tập Kích Bất Ngờ"
+     ]
+    },
+    {
+     "name": "Thái Sử Từ",
+     "skills": [
+      "Quét Sạch Quân Thù",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0102",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Chí Lớn Vượt Khó",
+      "Cuồng Phong Nổi Lên"
+     ]
+    },
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0103",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T1",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Hết Lòng Tương Trợ",
+      "Vững Như Bàn Thạch"
+     ]
+    },
+    {
+     "name": "Bàng Đức",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Đổng Trác",
+     "skills": [
+      "Bát Chiến",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0104",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Nói Cười Diệt Địch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0105",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Chí Lớn Vượt Khó",
+      "Vững Như Bàn Thạch"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Hoàng Trung",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0106",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T1",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Bàng Đức",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Đổng Trác",
+     "skills": [
+      "Bát Chiến",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0107",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    },
+    {
+     "name": "Hoàng Trung",
+     "skills": [
+      "Đột Kích Ngàn Dặm",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0108",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Thái Sử Từ",
+     "skills": [
+      "Binh Quý Thần Tốc",
+      "Quét Sạch Quân Thù"
+     ]
+    },
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Thế Chẻ Tre"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0109",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Bát Chiến",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Quan Vũ",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Nước Dìm Bảy Quân"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0110",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    },
+    {
+     "name": "Quan Vũ",
+     "skills": [
+      "Bát Chiến",
+      "Nước Dìm Bảy Quân"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0111",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vảy Cá",
+   "heroes": [
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Gió Cuốn Mây Tàn",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Liệu Sự Như Thần"
+     ]
+    },
+    {
+     "name": "Hoàng Nguyệt Anh",
+     "skills": [
+      "Vạch Đường Chỉ Lối",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0112",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Vảy Cá",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Bách Chiến Bất Bại",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0113",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Quan Vũ",
+     "skills": [
+      "Nước Dìm Bảy Quân",
+      "Thế Chẻ Tre"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Phá Trận Giải Vây",
+      "Uy Danh Hiển Hách"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0114",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vảy Cá",
+   "heroes": [
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Vạch Đường Chỉ Lối"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Cuồng Phong Nổi Lên"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0115",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Trương Lương",
+     "skills": [
+      "Gió Cuốn Mây Tàn",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Trương Bảo",
+     "skills": [
+      "Đánh Bất Ngờ",
+      "Liệu Sự Như Thần"
+     ]
+    },
+    {
+     "name": "Trương Giác",
+     "skills": [
+      "Kỳ Môn Độn Giáp",
+      "Thần Linh Giúp Sức"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0116",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Lữ Mông",
+     "skills": [
+      "Mưu Đánh Kho Lương",
+      "Chặn Đường Lương Địch"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Kỳ Môn Độn Giáp",
+      "Nước Dìm Bảy Quân"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0117",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Lấy Tĩnh Chế Động",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Đánh Bất Ngờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0118",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Xả Thân Vì Nghĩa",
+      "Cuồng Phong Nổi Lên"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Chí Lớn Vượt Khó",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Binh Quý Thần Tốc",
+      "Không Thể Ngăn Chặn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0119",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lữ Mông",
+     "skills": [
+      "Kỳ Môn Độn Giáp",
+      "Bó Tay Bất Lực"
+     ]
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Chặn Đường Lương Địch"
+     ]
+    },
+    {
+     "name": "Lỗ Túc",
+     "skills": [
+      "Khuất Phục Quân Thù",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0120",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Khuất Phục Quân Thù"
+     ]
+    },
+    {
+     "name": "Trình Dục",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Quan Sát Tinh Tường"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Kỳ Môn Độn Giáp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0121",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vảy Cá",
+   "heroes": [
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Lấy Tĩnh Chế Động",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Văn Trị Võ Công"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0122",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Thái Văn Cơ",
+     "skills": [
+      "Uống Rượu Ca Hát",
+      "Phá Đê Diệt Địch"
+     ]
+    },
+    {
+     "name": "Trương Cáp",
+     "skills": [
+      "Khuất Phục Quân Thù",
+      "Tập Kích Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0123",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Uống Rượu Ca Hát",
+      "Phá Đê Diệt Địch"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0124",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": "T1",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Đổng Trác",
+     "skills": [
+      "Lập Kế",
+      "Bát Chiến"
+     ]
+    },
+    {
+     "name": "Bàng Đức",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Uy Danh Hiển Hách"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0125",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lỗ Túc",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Khuất Phục Quân Thù"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Lữ Mông",
+     "skills": [
+      "Chặn Đường Lương Địch",
+      "Mưu Đánh Kho Lương"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0126",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Trương Lương",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Trương Bảo",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Quan Sát Tinh Tường"
+     ]
+    },
+    {
+     "name": "Trương Giác",
+     "skills": [
+      "Một Kế Quyết Thắng",
+      "Kỳ Môn Độn Giáp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0127",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Chí Lớn Vượt Khó",
+      "Bát Chiến"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Khinh Trang Chi Viện",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0128",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Xả Thân Vì Nghĩa"
+     ]
+    },
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Lữ Bố",
+     "skills": [
+      "Bắn Kích Viên Môn",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0129",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vảy Cá",
+   "heroes": [
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Dùng Mưu Chiến Thắng"
+     ]
+    },
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Vạch Đường Chỉ Lối"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0130",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Bát Chiến"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Cuồng Phong Nổi Lên"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0131",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Vạch Đường Chỉ Lối",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Từ Thứ",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Không Thể Ngăn Chặn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0132",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Chu Thương",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Quan Vũ",
+     "skills": [
+      "Bát Chiến",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Quan Bình",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Phục Binh Tứ Bề"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0133",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Chí Lớn Vượt Khó",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Thái Sử Từ",
+     "skills": [
+      "Quét Sạch Quân Thù",
+      "Tập Kích Bất Ngờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0134",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Trương Lương",
+     "skills": [
+      "Bát Chiến",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Trương Bảo",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Liệu Sự Như Thần"
+     ]
+    },
+    {
+     "name": "Trương Giác",
+     "skills": [
+      "Sét Đánh Trên Đầu",
+      "Kỳ Môn Độn Giáp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0135",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Hạ Hầu Uyên",
+     "skills": [
+      "Phá Trận Giải Vây",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Nhìn Người Chọn Thế"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0136",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T1",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Vững Như Bàn Thạch"
+     ]
+    },
+    {
+     "name": "Bàng Đức",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Đổng Trác",
+     "skills": [
+      "Lập Kế",
+      "Bát Chiến"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0137",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Quan Vũ",
+     "skills": [
+      "Bát Chiến",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0138",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Binh Quý Thần Tốc",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Xả Thân Vì Nghĩa",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Chí Lớn Vượt Khó",
+      "Bát Chiến"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0139",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Thanh Nang Cấp Cứu",
+      "Mặc Giáp Cầm Binh"
+     ]
+    },
+    {
+     "name": "Điển Vi",
+     "skills": [
+      "Dũng Quán Tam Quân",
+      "Dũng Cảm Vô Song"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Bách Chiến Bất Bại",
+      "Quan Sát Tinh Tường"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0140",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": "T0",
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Chí Lớn Vượt Khó",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Tập Kích Bất Ngờ",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Hoàng Trung",
+     "skills": [
+      "Binh Quý Thần Tốc",
+      "Đột Kích Ngàn Dặm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0141",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Cuồng Phong Nổi Lên"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Gió Lành Trừ Bệnh"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Kỳ Môn Độn Giáp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0142",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Cuồng Phong Nổi Lên"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Nước Dìm Bảy Quân",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Lập Kế",
+      "Một Kế Quyết Thắng"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0143",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Nói Cười Diệt Địch"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Bát Chiến",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Kỳ Môn Độn Giáp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0144",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Cuồng Phong Nổi Lên"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Lập Kế",
+      "Kỳ Môn Độn Giáp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0145",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Nói Cười Diệt Địch"
+     ]
+    },
+    {
+     "name": "Hoàng Cái",
+     "skills": [
+      "Thần Linh Giúp Sức",
+      "Vạch Đường Chỉ Lối"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0146",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Chí Lớn Vượt Khó",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Hiền Tài Phò Tá"
+     ]
+    },
+    {
+     "name": "Hoàng Trung",
+     "skills": [
+      "Binh Quý Thần Tốc",
+      "Đột Kích Ngàn Dặm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0147",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Vu Cấm",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Dùng Mưu Ly Gián",
+      "Đánh Bất Ngờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0148",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Uống Rượu Ca Hát",
+      "Nói Cười Diệt Địch"
+     ]
+    },
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Bát Chiến",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0149",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Bách Chiến Bất Bại",
+      "Mặc Giáp Cầm Binh"
+     ]
+    },
+    {
+     "name": "Điển Vi",
+     "skills": [
+      "Dũng Cảm Vô Song",
+      "Dũng Quán Tam Quân"
+     ]
+    },
+    {
+     "name": "Hoàng Nguyệt Anh",
+     "skills": [
+      "Lấy Tĩnh Chế Động",
+      "Xả Thân Vì Nghĩa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0150",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Chí Lớn Vượt Khó",
+      "Cuồng Phong Nổi Lên"
+     ]
+    },
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Thiết Kỵ Càn Quét",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0151",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Đánh Bất Ngờ"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0152",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Tôn Kiên",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Chí Lớn Vượt Khó"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Khinh Trang Chi Viện",
+      "Tập Kích Bất Ngờ"
+     ]
+    },
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Thiết Kỵ Càn Quét",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0153",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Lấy Tĩnh Chế Động",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Gió Lành Trừ Bệnh"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Đánh Bất Ngờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0154",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Khinh Trang Chi Viện"
+     ]
+    },
+    {
+     "name": "Mã Siêu",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Viên Thiệu",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Chí Lớn Vượt Khó"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0155",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Hạ Hầu Uyên",
+     "skills": [
+      "Phá Trận Giải Vây",
+      "Phá Quân Đánh Địch"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Nhìn Người Chọn Thế",
+      "Gió Lành Trừ Bệnh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0156",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hoàng Phủ Tung",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Chí Lớn Vượt Khó"
+     ]
+    },
+    {
+     "name": "Hàn Đương",
+     "skills": [
+      "Khinh Trang Chi Viện",
+      "Phá Đội Hình Địch"
+     ]
+    },
+    {
+     "name": "Lữ Bố",
+     "skills": [
+      "Bắn Kích Viên Môn",
+      "Dũng Quán Tam Quân"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0157",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Chí Lớn Vượt Khó"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Tập Kích Bất Ngờ",
+      "Khinh Trang Chi Viện"
+     ]
+    },
+    {
+     "name": "Hoàng Trung",
+     "skills": [
+      "Binh Quý Thần Tốc",
+      "Không Thể Ngăn Chặn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0158",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Trương Cáp",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Bát Chiến",
+      "Uy Danh Hiển Hách"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0159",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Sét Đánh Trên Đầu"
+     ]
+    },
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Thiết Kỵ Càn Quét",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0160",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lỗ Túc",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Liệu Sự Như Thần"
+     ]
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Chặn Đường Lương Địch"
+     ]
+    },
+    {
+     "name": "Lữ Mông",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Cuồng Phong Nổi Lên"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0161",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Vườn Không Nhà Trống"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Nói Cười Diệt Địch"
+     ]
+    },
+    {
+     "name": "Đinh Phụng",
+     "skills": [
+      "Đột Kích Giữa Trận",
+      "Phá Đội Hình Địch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0162",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": "T0",
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Nói Cười Diệt Địch"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Chặn Đường Lương Địch"
+     ]
+    },
+    {
+     "name": "Hoàng Cái",
+     "skills": [
+      "Vạch Đường Chỉ Lối",
+      "Thần Linh Giúp Sức"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0163",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Điển Vi",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Dũng Cảm Vô Song"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Dồn Sức Chờ",
+      "Quan Sát Tinh Tường"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0164",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Tôn Kiên",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Vững Như Bàn Thạch"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Bát Chiến",
+      "Uy Danh Hiển Hách"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0165",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lỗ Túc",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Đánh Bất Ngờ"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Nước Dìm Bảy Quân",
+      "Kỳ Môn Độn Giáp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0166",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Tôn Kiên",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Vườn Không Nhà Trống"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Lập Kế",
+      "Liệu Sự Như Thần"
+     ]
+    },
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Thế Chẻ Tre"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0167",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Hướng dẫn chính thức",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Chí Lớn Vượt Khó"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Khinh Trang Chi Viện",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Hoàng Trung",
+     "skills": [
+      "Binh Quý Thần Tốc",
+      "Không Thể Ngăn Chặn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0168",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Vững Như Bàn Thạch"
+     ]
+    },
+    {
+     "name": "Lữ Bố",
+     "skills": [
+      "Bắn Kích Viên Môn",
+      "Dũng Quán Tam Quân"
+     ]
+    },
+    {
+     "name": "Thái Văn Cơ",
+     "skills": [
+      "Gió Lành Trừ Bệnh",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0169",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Bát Chiến",
+      "Trảm Tướng Đoạt Cờ"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Lấy Tĩnh Chế Động",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0170",
+   "region": "Bản Trung",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Trương Giác",
+     "skills": [
+      "Sét Đánh Trên Đầu",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Nước Dìm Bảy Quân",
+      "Bát Chiến"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Liệu Sự Như Thần"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0171",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Sét Đánh Trên Đầu"
+     ]
+    },
+    {
+     "name": "Hạ Hầu Uyên",
+     "skills": [
+      "Binh Quý Thần Tốc",
+      "Đột Kích Ngàn Dặm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0172",
+   "region": "Bản Trung",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T1",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Đổng Trác",
+     "skills": [
+      "Bát Chiến",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Hết Lòng Tương Trợ",
+      "Vững Như Bàn Thạch"
+     ]
+    },
+    {
+     "name": "Bàng Đức",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Không Thể Ngăn Chặn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0173",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Vu Cấm",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Vững Như Bàn Thạch"
+     ]
+    },
+    {
+     "name": "Trương Cáp",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Trình Dục",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Đánh Bất Ngờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0174",
+   "region": "Bản Trung",
+   "purpose": "Khai hoang",
+   "source": "Hướng dẫn chính thức",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Sét Đánh Trên Đầu"
+     ]
+    },
+    {
+     "name": "Hoàng Trung",
+     "skills": [
+      "Thiết Kỵ Càn Quét",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0894",
+   "region": "Chưa rõ",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Chí Lớn Vượt Khó"
+     ]
+    },
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Lữ Bố",
+     "skills": [
+      "Bắn Kích Viên Môn",
+      "Quét Sạch Quân Thù"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0895",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Mượn Gió Bẻ Măng",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Lửa Rực Đốt Doanh",
+      "Cuồng Phong Nổi Lên"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0896",
+   "region": "Chưa rõ",
+   "purpose": "Khai hoang",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Quan Vũ",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Bát Chiến",
+      "Khuất Phục Quân Thù"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0897",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Trương Lương",
+     "skills": [
+      "Bát Chiến",
+      "Vững Như Bàn Thạch"
+     ]
+    },
+    {
+     "name": "Trương Giác",
+     "skills": [
+      "Thần Linh Giúp Sức",
+      "Kỳ Môn Độn Giáp"
+     ]
+    },
+    {
+     "name": "Trương Bảo",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Quan Sát Tinh Tường"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0898",
+   "region": "Chưa rõ",
+   "purpose": "Khai hoang",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Khuất Phục Quân Thù"
+     ]
+    },
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Bát Chiến",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Liệu Sự Như Thần"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0899",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hạ Hầu Đôn",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Bách Chiến Bất Bại"
+     ]
+    },
+    {
+     "name": "Đặng Ngải",
+     "skills": [
+      "Thanh Nang Cấp Cứu",
+      "Tập Kích Thần Tốc"
+     ]
+    },
+    {
+     "name": "Quan Vũ",
+     "skills": [
+      "Bát Chiến",
+      "Nước Dìm Bảy Quân"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0900",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": "T0",
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Cuồng Phong Nổi Lên",
+      "Lửa Rực Đốt Doanh"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Chặn Đường Lương Địch",
+      "Bóc Lột Tàn Nhẫn"
+     ]
+    },
+    {
+     "name": "Hoàng Cái",
+     "skills": [
+      "Thần Linh Giúp Sức",
+      "Vạch Đường Chỉ Lối"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0901",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Dồn Sức Chờ"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Thanh Nang Cấp Cứu",
+      "Liệu Sự Như Thần"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Đánh Bất Ngờ",
+      "Lửa Rực Đốt Doanh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0902",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Khinh Trang Chi Viện",
+      "Mưu Đánh Kho Lương"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Chí Lớn Vượt Khó",
+      "Bát Chiến"
+     ]
+    },
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Thiết Kỵ Càn Quét",
+      "Không Thể Ngăn Chặn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0903",
+   "region": "Chưa rõ",
+   "purpose": "Khai hoang",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Hoàng Cái",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Khuất Phục Quân Thù"
+     ]
+    },
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Đánh Bất Ngờ"
+     ]
+    },
+    {
+     "name": "Tôn Quyền",
+     "skills": [
+      "Thanh Nang Cấp Cứu",
+      "Liệu Sự Như Thần"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0904",
+   "region": "Chưa rõ",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": "T1",
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Bàng Đức",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Đổng Trác",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Lập Kế"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0905",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Nhìn Người Chọn Thế"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Đánh Bất Ngờ"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Phá Đê Diệt Địch",
+      "Gió Lành Trừ Bệnh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0906",
+   "region": "Chưa rõ",
+   "purpose": "Khai hoang",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Chí Lớn Vượt Khó"
+     ]
+    },
+    {
+     "name": "Tôn Sách",
+     "skills": [
+      "Bát Chiến",
+      "Nước Dìm Bảy Quân"
+     ]
+    },
+    {
+     "name": "Thái Sử Từ",
+     "skills": [
+      "Khinh Trang Chi Viện",
+      "Quét Sạch Quân Thù"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0907",
+   "region": "Chưa rõ",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Lấy Tĩnh Chế Động",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Thanh Nang Cấp Cứu",
+      "Cuồng Phong Nổi Lên"
+     ]
+    },
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Đánh Bất Ngờ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0908",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Xếp hạng cộng đồng",
+   "tier": "T1",
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Uống Rượu Ca Hát"
+     ]
+    },
+    {
+     "name": "Đổng Trác",
+     "skills": [
+      "Bát Chiến",
+      "Lập Kế"
+     ]
+    },
+    {
+     "name": "Bàng Đức",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Uy Danh Hiển Hách"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0909",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Xếp hạng cộng đồng",
+   "tier": "T1",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Chặn Đường Lương Địch"
+     ]
+    },
+    {
+     "name": "Đổng Trác",
+     "skills": [
+      "Lập Kế",
+      "Bát Chiến"
+     ]
+    },
+    {
+     "name": "Bàng Đức",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Không Thể Ngăn Chặn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0910",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Lấy Tĩnh Chế Động",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Viên Thiệu",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Vạch Đường Chỉ Lối"
+     ]
+    },
+    {
+     "name": "Mã Siêu",
+     "skills": [
+      "Thế Chẻ Tre",
+      "Không Thể Ngăn Chặn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0911",
+   "region": "Chưa rõ",
+   "purpose": "Dùng chung",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Quách Gia",
+     "skills": [
+      "Văn Võ Song Toàn",
+      "Đánh Bất Ngờ"
+     ]
+    },
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Đúc Giáp Hạ Khiên",
+      "Dồn Sức Chờ"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Thanh Nang Cấp Cứu",
+      "Liệu Sự Như Thần"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0912",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Tào Tháo",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Xả Thân Vì Nghĩa"
+     ]
+    },
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Vững Như Bàn Thạch",
+      "Hết Lòng Tương Trợ"
+     ]
+    },
+    {
+     "name": "Lữ Bố",
+     "skills": [
+      "Binh Quý Thần Tốc",
+      "Quét Sạch Quân Thù"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0913",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Xếp hạng cộng đồng",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Chí Lớn Vượt Khó"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Bát Chiến",
+      "Khinh Trang Chi Viện"
+     ]
+    },
+    {
+     "name": "Hoàng Trung",
+     "skills": [
+      "Binh Quý Thần Tốc",
+      "Không Thể Ngăn Chặn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0914",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Từ Thịnh",
+     "skills": [
+      "Khinh Trang Chi Viện",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Chân Lạc",
+     "skills": [
+      "Chí Lớn Vượt Khó",
+      "Né Tránh Nhuệ Khí"
+     ]
+    },
+    {
+     "name": "Tôn Thượng Hương",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0915",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Xếp hạng cộng đồng",
+   "tier": "T0",
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Gió Lành Trừ Bệnh"
+     ]
+    },
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Uy Danh Hiển Hách"
+     ]
+    },
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Mặc Giáp Cầm Binh",
+      "Bách Chiến Bất Bại"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0916",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Xếp hạng cộng đồng",
+   "tier": "T0",
+   "formation": "Trận Cánh Nhạn",
+   "heroes": [
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Nói Cười Diệt Địch",
+      "Hiền Tài Phò Tá"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bó Tay Bất Lực",
+      "Bóc Lột Tàn Nhẫn"
+     ]
+    },
+    {
+     "name": "Hoàng Cái",
+     "skills": [
+      "Vườn Không Nhà Trống",
+      "Thần Linh Giúp Sức"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0917",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Xếp hạng cộng đồng",
+   "tier": "T0",
+   "formation": "Trận Cánh Cung",
+   "heroes": [
+    {
+     "name": "Chu Du",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Nói Cười Diệt Địch"
+     ]
+    },
+    {
+     "name": "Đại Kiều",
+     "skills": [
+      "Bóc Lột Tàn Nhẫn",
+      "Chặn Đường Lương Địch"
+     ]
+    },
+    {
+     "name": "Tiểu Kiều",
+     "skills": [
+      "Liệu Sự Như Thần",
+      "Kỳ Môn Độn Giáp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0918",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Xếp hạng cộng đồng",
+   "tier": "T0",
+   "formation": null,
+   "heroes": [
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Chí Lớn Vượt Khó"
+     ]
+    },
+    {
+     "name": "Trương Phi",
+     "skills": [
+      "Khinh Trang Chi Viện",
+      "Thiết Kỵ Càn Quét"
+     ]
+    },
+    {
+     "name": "Hoàng Trung",
+     "skills": [
+      "Không Thể Ngăn Chặn",
+      "Binh Quý Thần Tốc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0919",
+   "region": "Chưa rõ",
+   "purpose": "Dùng chung",
+   "source": "Xếp hạng cộng đồng",
+   "tier": "T0",
+   "formation": "Trận Vuông Tròn",
+   "heroes": [
+    {
+     "name": "Triệu Vân",
+     "skills": [
+      "Uy Danh Hiển Hách",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Lưu Bị",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ]
+    },
+    {
+     "name": "Điêu Thuyền",
+     "skills": [
+      "Bách Chiến Bất Bại",
+      "Mặc Giáp Cầm Binh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0920",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Vảy Cá",
+   "heroes": [
+    {
+     "name": "Trương Lương",
+     "skills": [
+      "Nước Dìm Bảy Quân",
+      "Hỏa Vũ"
+     ]
+    },
+    {
+     "name": "Trương Giác",
+     "skills": [
+      "Một Kế Quyết Thắng",
+      "Sét Đánh Trên Đầu"
+     ]
+    },
+    {
+     "name": "Trương Bảo",
+     "skills": [
+      "Phá Đê Diệt Địch",
+      "Bó Tay Bất Lực"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LU-0921",
+   "region": "Chưa rõ",
+   "purpose": "PvP",
+   "source": "Người chơi",
+   "tier": null,
+   "formation": "Trận Mũi Dùi",
+   "heroes": [
+    {
+     "name": "Viên Thiệu",
+     "skills": [
+      "Vạch Đường Chỉ Lối",
+      "Đúc Giáp Hạ Khiên"
+     ]
+    },
+    {
+     "name": "Gia Cát Lượng",
+     "skills": [
+      "Hiền Tài Phò Tá",
+      "Không Thể Ngăn Chặn"
+     ]
+    },
+    {
+     "name": "Tuân Úc",
+     "skills": [
+      "Né Tránh Nhuệ Khí",
+      "Thanh Nang Cấp Cứu"
+     ]
+    }
+   ]
+  }
+ ]
+}

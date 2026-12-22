@@ -1,0 +1,209 @@
+LU-0001|V|P|L|-|-|Tôn Kiên:Phá Trận Giải Vây;Trảm Tướng Đoạt Cờ|Tôn Quyền:Mặc Giáp Cầm Binh;Gió Lành Trừ Bệnh|Tôn Thượng Hương:Không Thể Ngăn Chặn;Đột Kích Ngàn Dặm
+LU-0002|V|P|L|-|-|Trâu Thị:Bách Chiến Bất Bại;Đúc Giáp Hạ Khiên|Hoa Đà:Thanh Nang Cấp Cứu;Uống Rượu Ca Hát|Lữ Bố:Bắn Kích Viên Môn;Dũng Quán Tam Quân
+LU-0003|V|P|L|-|-|Vu Cấm:Né Tránh Nhuệ Khí;Hết Lòng Tương Trợ|Từ Hoảng:Bát Chiến;Thừa Cơ Xâm Nhập|Trương Cáp:Uy Danh Hiển Hách;Thế Chẻ Tre
+LU-0004|V|P|L|-|-|Đặng Ngải:Chặn Đường Lương Địch;Nhìn Người Chọn Thế|Tuân Úc:Lập Kế;Liệu Sự Như Thần|Quách Gia:Văn Võ Song Toàn;Đánh Bất Ngờ
+LU-0005|V|P|L|-|-|Thái Văn Cơ:Như Tắm Gió Xuân;Bó Tay Bất Lực|Lý Nho:Cuồng Phong Nổi Lên;Phá Đê Diệt Địch|Trương Giác:Thần Linh Giúp Sức;Một Kế Quyết Thắng
+LU-0994|V|C|O|T0|Trận Cánh Cung|Đại Kiều:Bóc Lột Tàn Nhẫn;Chặn Đường Lương Địch|Gia Cát Lượng:Hiền Tài Phò Tá;Truy Đuổi Không Ngừng|Hoàng Cái:Vạch Đường Chỉ Lối;Thần Linh Giúp Sức
+LU-0995|V|C|O|-|Trận Mũi Dùi|Tào Tháo:Mặc Giáp Cầm Binh;Xả Thân Vì Nghĩa|Điển Vi:Dũng Cảm Vô Song;Dũng Quán Tam Quân|Chân Lạc:Thanh Nang Cấp Cứu;Bách Chiến Bất Bại
+LU-0996|V|C|O|T0|Trận Cánh Cung|Lưu Bị:Né Tránh Nhuệ Khí;Thanh Nang Cấp Cứu|Hoàng Trung:Tập Kích Bất Ngờ;Không Thể Ngăn Chặn|Trương Phi:Thế Chẻ Tre;Uy Danh Hiển Hách
+LU-0997|V|C|O|T0|Trận Cánh Cung|Đại Kiều:Bóc Lột Tàn Nhẫn;Chặn Đường Lương Địch|Tiểu Kiều:Liệu Sự Như Thần;Kỳ Môn Độn Giáp|Chu Du:Lửa Rực Đốt Doanh;Nói Cười Diệt Địch
+LU-0998|V|C|O|-|Trận Cánh Cung|Trương Lương:Bát Chiến;Vững Như Bàn Thạch|Trương Giác:Thần Linh Giúp Sức;Kỳ Môn Độn Giáp|Trương Bảo:Liệu Sự Như Thần;Quan Sát Tinh Tường
+LU-0999|V|C|O|-|Trận Cánh Cung|Triệu Vân:Uy Danh Hiển Hách;Hết Lòng Tương Trợ|Gia Cát Lượng:Hiền Tài Phò Tá;Dùng Mưu Chiến Thắng|Hoàng Nguyệt Anh:Vạch Đường Chỉ Lối;Quan Sát Tinh Tường
+LU-1000|V|C|O|T0|Trận Hàng Ngang|Lưu Bị:Gió Lành Trừ Bệnh;Né Tránh Nhuệ Khí|Từ Thứ:Văn Võ Song Toàn;Không Thể Ngăn Chặn|Trương Phi:Vạch Đường Chỉ Lối;Thế Chẻ Tre
+LU-0006|T|K|O|-|Trận Cánh Cung|Tào Tháo:Gió Lành Trừ Bệnh;Đúc Giáp Hạ Khiên|Trương Cáp:Uy Danh Hiển Hách;Không Thể Ngăn Chặn|Trình Dục:Liệu Sự Như Thần;Đánh Bất Ngờ
+LU-0007|T|P|N|-|Trận Cánh Nhạn|Tôn Thượng Hương:Binh Quý Thần Tốc;Không Thể Ngăn Chặn|Chân Lạc:Xả Thân Vì Nghĩa;Né Tránh Nhuệ Khí|Điêu Thuyền:Chí Lớn Vượt Khó;Bát Chiến
+LU-0008|T|P|O|-|Trận Mũi Dùi|Tào Tháo:Mặc Giáp Cầm Binh;Thanh Nang Cấp Cứu|Điển Vi:Dũng Cảm Vô Song;Dũng Quán Tam Quân|Hứa Chử:Tập Kích Bất Ngờ;Khinh Trang Chi Viện
+LU-0009|T|K|O|-|Trận Cánh Cung|Hoàng Cái:Vững Như Bàn Thạch;Khuất Phục Quân Thù|Tôn Quyền:Liệu Sự Như Thần;Thanh Nang Cấp Cứu|Chu Du:Hiền Tài Phò Tá;Lửa Rực Đốt Doanh
+LU-0010|T|P|O|-|Trận Vuông Tròn|Điêu Thuyền:Vững Như Bàn Thạch;Bách Chiến Bất Bại|Bàng Đức:Bát Chiến;Uy Danh Hiển Hách|Lữ Bố:Bắn Kích Viên Môn;Binh Quý Thần Tốc
+LU-0011|T|P|N|-|Trận Vuông Tròn|Từ Thịnh:Mặc Giáp Cầm Binh;Xả Thân Vì Nghĩa|Chân Lạc:Cuồng Phong Nổi Lên;Chí Lớn Vượt Khó|Tôn Thượng Hương:Thiết Kỵ Càn Quét;Binh Quý Thần Tốc
+LU-0012|T|P|N|-|Trận Cánh Cung|Hạ Hầu Đôn:Bóc Lột Tàn Nhẫn;Vững Như Bàn Thạch|Đặng Ngải:Dồn Sức Chờ;Thanh Nang Cấp Cứu|Trương Cáp:Thế Chẻ Tre;Nước Dìm Bảy Quân
+LU-0013|T|C|N|-|Trận Cánh Cung|Tôn Kiên:Né Tránh Nhuệ Khí;Bát Chiến|Tiểu Kiều:Liệu Sự Như Thần;Kỳ Môn Độn Giáp|Chu Du:Cuồng Phong Nổi Lên;Lửa Rực Đốt Doanh
+LU-0014|T|K|O|-|Trận Cánh Nhạn|Tôn Sách:Uy Danh Hiển Hách;Thế Chẻ Tre|Đại Kiều:Uống Rượu Ca Hát;Nói Cười Diệt Địch|Từ Thịnh:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên
+LU-0015|T|P|N|-|Trận Cánh Cung|Vu Cấm:Bóc Lột Tàn Nhẫn;Đúc Giáp Hạ Khiên|Từ Hoảng:Uy Danh Hiển Hách;Trảm Tướng Đoạt Cờ|Trương Cáp:Không Thể Ngăn Chặn;Thế Chẻ Tre
+LU-0016|T|P|N|-|-|Triệu Vân:Uy Danh Hiển Hách;Không Thể Ngăn Chặn|Hoàng Nguyệt Anh:Né Tránh Nhuệ Khí;Vạch Đường Chỉ Lối|Gia Cát Lượng:Hiền Tài Phò Tá;Lửa Rực Đốt Doanh
+LU-0017|T|P|O|-|Trận Vuông Tròn|Điêu Thuyền:Xả Thân Vì Nghĩa;Mặc Giáp Cầm Binh|Đổng Trác:Bóc Lột Tàn Nhẫn;Hết Lòng Tương Trợ|Lữ Bố:Bắn Kích Viên Môn;Dũng Quán Tam Quân
+LU-0018|T|K|N|-|Trận Cánh Cung|Từ Thịnh:Né Tránh Nhuệ Khí;Như Tắm Gió Xuân|Đinh Phụng:Chiến Dưỡng Chiến;Dạ Tập|Hàn Đương:Đột Kích Giữa Trận;Phá Đội Hình Địch
+LU-0019|T|P|N|T0|Trận Cánh Cung|Lưu Bị:Né Tránh Nhuệ Khí;Gió Lành Trừ Bệnh|Trương Phi:Vạch Đường Chỉ Lối;Nước Dìm Bảy Quân|Từ Thứ:Văn Võ Song Toàn;Không Thể Ngăn Chặn
+LU-0020|T|P|O|-|Trận Cánh Cung|Hạ Hầu Đôn:Bóc Lột Tàn Nhẫn;Vững Như Bàn Thạch|Quách Gia:Sét Đánh Trên Đầu;Đánh Bất Ngờ|Tào Tháo:Phá Đê Diệt Địch;Dồn Sức Chờ
+LU-0021|T|P|N|-|Trận Cánh Cung|Đổng Trác:Bóc Lột Tàn Nhẫn;Hết Lòng Tương Trợ|Tôn Thượng Hương:Binh Quý Thần Tốc;Không Thể Ngăn Chặn|Chân Lạc:Xả Thân Vì Nghĩa;Đúc Giáp Hạ Khiên
+LU-0022|T|P|N|T0|Trận Cánh Cung|Đại Kiều:Bóc Lột Tàn Nhẫn;Chặn Đường Lương Địch|Chu Du:Hiền Tài Phò Tá;Nói Cười Diệt Địch|Tiểu Kiều:Lửa Rực Đốt Doanh;Liệu Sự Như Thần
+LU-0023|T|P|N|-|Trận Cánh Cung|Lưu Bị:Né Tránh Nhuệ Khí;Hết Lòng Tương Trợ|Quan Vũ:Uy Danh Hiển Hách;Nước Dìm Bảy Quân|Trương Phi:Bát Chiến;Trảm Tướng Đoạt Cờ
+LU-0024|T|P|N|-|Trận Mũi Dùi|Tào Tháo:Bách Chiến Bất Bại;Mặc Giáp Cầm Binh|Điển Vi:Không Thể Ngăn Chặn;Dũng Cảm Vô Song|Hoàng Nguyệt Anh:Né Tránh Nhuệ Khí;Xả Thân Vì Nghĩa
+LU-0025|T|P|N|-|Trận Cánh Nhạn|Tôn Sách:Bát Chiến;Uy Danh Hiển Hách|Từ Thịnh:Dồn Sức Chờ;Đúc Giáp Hạ Khiên|Đại Kiều:Né Tránh Nhuệ Khí;Nói Cười Diệt Địch
+LU-0026|T|P|O|-|Trận Mũi Dùi|Tào Tháo:Mặc Giáp Cầm Binh;Thanh Nang Cấp Cứu|Điển Vi:Dũng Cảm Vô Song;Dũng Quán Tam Quân|Chân Lạc:Xả Thân Vì Nghĩa;Bách Chiến Bất Bại
+LU-0027|T|P|N|-|Trận Cánh Cung|Hạ Hầu Đôn:Bóc Lột Tàn Nhẫn;Hết Lòng Tương Trợ|Tuân Úc:Thanh Nang Cấp Cứu;Liệu Sự Như Thần|Gia Cát Lượng:Hiền Tài Phò Tá;Nói Cười Diệt Địch
+LU-0028|T|P|N|-|Trận Cánh Cung|Lỗ Túc:Bóc Lột Tàn Nhẫn;Thần Linh Giúp Sức|Chu Du:Cuồng Phong Nổi Lên;Lửa Rực Đốt Doanh|Tiểu Kiều:Liệu Sự Như Thần;Kỳ Môn Độn Giáp
+LU-0029|T|P|N|-|Trận Cánh Nhạn|Quách Gia:Văn Võ Song Toàn;Đánh Bất Ngờ|Tào Tháo:Dồn Sức Chờ;Né Tránh Nhuệ Khí|Tuân Úc:Thu Quân Nghỉ Ngơi;Thanh Nang Cấp Cứu
+LU-0030|T|P|N|-|Trận Vuông Tròn|Đổng Trác:Bóc Lột Tàn Nhẫn;Hết Lòng Tương Trợ|Điêu Thuyền:Xả Thân Vì Nghĩa;Mặc Giáp Cầm Binh|Lữ Bố:Bắn Kích Viên Môn;Binh Quý Thần Tốc
+LU-0031|T|P|O|-|Trận Cánh Cung|Hạ Hầu Đôn:Bóc Lột Tàn Nhẫn;Hết Lòng Tương Trợ|Tuân Úc:Né Tránh Nhuệ Khí;Thanh Nang Cấp Cứu|Quách Gia:Đánh Bất Ngờ;Sét Đánh Trên Đầu
+LU-0032|T|K|O|-|Trận Cánh Cung|Vu Cấm:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên|Bàng Đức:Bát Chiến;Tập Kích Thần Tốc|Đặng Ngải:Uống Rượu Ca Hát;Đánh Bất Ngờ
+LU-0033|T|P|O|-|Trận Vuông Tròn|Đại Kiều:Bóc Lột Tàn Nhẫn;Xả Thân Vì Nghĩa|Gia Cát Lượng:Cuồng Phong Nổi Lên;Nói Cười Diệt Địch|Hoàng Trung:Binh Quý Thần Tốc;Không Thể Ngăn Chặn
+LU-0034|T|P|O|-|Trận Mũi Dùi|Tào Tháo:Mặc Giáp Cầm Binh;Dồn Sức Chờ|Điển Vi:Dũng Cảm Vô Song;Dũng Quán Tam Quân|Hứa Chử:Thừa Cơ Xâm Nhập;Khinh Trang Chi Viện
+LU-0035|T|P|O|-|Trận Vuông Tròn|Điêu Thuyền:Đúc Giáp Hạ Khiên;Chí Lớn Vượt Khó|Đại Kiều:Bóc Lột Tàn Nhẫn;Đánh Bất Ngờ|Cam Ninh:Dũng Cảm Vô Song;Dũng Quán Tam Quân
+LU-0036|T|P|O|-|Trận Cánh Nhạn|Lữ Mông:Mưu Đánh Kho Lương;Chặn Đường Lương Địch|Đại Kiều:Bóc Lột Tàn Nhẫn;Nói Cười Diệt Địch|Từ Thịnh:Né Tránh Nhuệ Khí;Dồn Sức Chờ
+LU-0037|T|P|O|-|Trận Mũi Dùi|Tào Tháo:Xả Thân Vì Nghĩa;Bách Chiến Bất Bại|Điển Vi:Dũng Cảm Vô Song;Dũng Quán Tam Quân|Chân Lạc:Thanh Nang Cấp Cứu;Mặc Giáp Cầm Binh
+LU-0038|T|P|N|-|Trận Mũi Dùi|Viên Thiệu:Vạch Đường Chỉ Lối;Bách Chiến Bất Bại|Gia Cát Lượng:Hiền Tài Phò Tá;Không Thể Ngăn Chặn|Tuân Úc:Né Tránh Nhuệ Khí;Thanh Nang Cấp Cứu
+LU-0039|T|P|N|T0|Trận Cánh Cung|Lưu Bị:Né Tránh Nhuệ Khí;Thanh Nang Cấp Cứu|Trương Phi:Nước Dìm Bảy Quân;Vạch Đường Chỉ Lối|Từ Thứ:Văn Võ Song Toàn;Không Thể Ngăn Chặn
+LU-0040|T|P|N|-|Trận Cánh Nhạn|Chu Du:Lửa Rực Đốt Doanh;Kỳ Môn Độn Giáp|Tôn Quyền:Mượn Gió Bẻ Măng;Nước Dìm Bảy Quân|Tiểu Kiều:Lập Kế;Liệu Sự Như Thần
+LU-0041|T|P|N|-|Trận Cánh Cung|Hạ Hầu Đôn:Vững Như Bàn Thạch;Hết Lòng Tương Trợ|Hạ Hầu Uyên:Thế Chẻ Tre;Uy Danh Hiển Hách|Đặng Ngải:Dồn Sức Chờ;Gió Lành Trừ Bệnh
+LU-0042|T|P|N|T0|Trận Cánh Cung|Đại Kiều:Bóc Lột Tàn Nhẫn;Chặn Đường Lương Địch|Tiểu Kiều:Liệu Sự Như Thần;Kỳ Môn Độn Giáp|Chu Du:Cuồng Phong Nổi Lên;Lửa Rực Đốt Doanh
+LU-0043|T|P|N|T0|Trận Cánh Cung|Hạ Hầu Đôn:Bóc Lột Tàn Nhẫn;Hết Lòng Tương Trợ|Hạ Hầu Uyên:Thế Chẻ Tre;Uy Danh Hiển Hách|Đặng Ngải:Dồn Sức Chờ;Thanh Nang Cấp Cứu
+LU-0044|T|K|O|T0|Trận Cánh Cung|Từ Thịnh:Đúc Giáp Hạ Khiên;Né Tránh Nhuệ Khí|Từ Thứ:Văn Võ Song Toàn;Văn Trị Võ Công|Viên Thiệu:Vạch Đường Chỉ Lối;Mặc Giáp Cầm Binh
+LU-0045|T|P|N|T0|Trận Cánh Cung|Hạ Hầu Đôn:Vững Như Bàn Thạch;Hết Lòng Tương Trợ|Đặng Ngải:Dồn Sức Chờ;Thanh Nang Cấp Cứu|Quan Vũ:Bát Chiến;Nước Dìm Bảy Quân
+LU-0046|T|C|N|T0|Trận Mũi Dùi|Tào Tháo:Mặc Giáp Cầm Binh;Xả Thân Vì Nghĩa|Điển Vi:Dũng Quán Tam Quân;Dũng Cảm Vô Song|Đặng Ngải:Bách Chiến Bất Bại;Dồn Sức Chờ
+LU-0047|T|C|N|T0|Trận Cánh Cung|Từ Thịnh:Né Tránh Nhuệ Khí;Khuất Phục Quân Thù|Đinh Phụng:Đột Kích Giữa Trận;Phá Đội Hình Địch|Thái Văn Cơ:Uống Rượu Ca Hát;Nói Cười Diệt Địch
+LU-0048|T|K|N|T0|Trận Hàng Ngang|Từ Thịnh:Đúc Giáp Hạ Khiên;Vườn Không Nhà Trống|Lô Thực:Thu Quân Nghỉ Ngơi;Nói Cười Diệt Địch|Đinh Phụng:Đột Kích Giữa Trận;Phá Đội Hình Địch
+LU-0049|T|P|N|T0|Trận Mũi Dùi|Điêu Thuyền:Bách Chiến Bất Bại;Xả Thân Vì Nghĩa|Lữ Bố:Dũng Quán Tam Quân;Dũng Cảm Vô Song|Tào Tháo:Quan Sát Tinh Tường;Mặc Giáp Cầm Binh
+LU-0050|T|P|N|T0|Trận Cánh Nhạn|Trình Dục:Thần Linh Giúp Sức;Đánh Bất Ngờ|Tào Tháo:Dồn Sức Chờ;Né Tránh Nhuệ Khí|Tuân Úc:Thu Quân Nghỉ Ngơi;Thanh Nang Cấp Cứu
+LU-0051|T|P|O|T0|Trận Vảy Cá|Triệu Vân:Gió Cuốn Mây Tàn;Uy Danh Hiển Hách|Gia Cát Lượng:Cuồng Phong Nổi Lên;Hiền Tài Phò Tá|Hoàng Nguyệt Anh:Thanh Nang Cấp Cứu;Vạch Đường Chỉ Lối
+LU-0052|T|P|N|T0|Trận Vuông Tròn|Từ Thịnh:Né Tránh Nhuệ Khí;Xả Thân Vì Nghĩa|Chân Lạc:Chí Lớn Vượt Khó;Cuồng Phong Nổi Lên|Tôn Thượng Hương:Binh Quý Thần Tốc;Không Thể Ngăn Chặn
+LU-0053|T|K|N|T0|-|Tôn Quyền:Nước Dìm Bảy Quân;Vững Như Bàn Thạch|Tiểu Kiều:Lửa Rực Đốt Doanh;Liệu Sự Như Thần|Chu Du:Kỳ Môn Độn Giáp;Thanh Nang Cấp Cứu
+LU-0054|T|P|N|T0|Trận Cánh Nhạn|Quách Gia:Văn Võ Song Toàn;Đánh Bất Ngờ|Tào Tháo:Dồn Sức Chờ;Đúc Giáp Hạ Khiên|Tuân Úc:Thu Quân Nghỉ Ngơi;Thanh Nang Cấp Cứu
+LU-0055|T|P|N|T0|Trận Cánh Nhạn|Chu Du:Lửa Rực Đốt Doanh;Cuồng Phong Nổi Lên|Tôn Quyền:Nước Dìm Bảy Quân;Kỳ Môn Độn Giáp|Tiểu Kiều:Liệu Sự Như Thần;Lập Kế
+LU-0056|T|P|O|T0|Trận Mũi Dùi|Điêu Thuyền:Bách Chiến Bất Bại;Thanh Nang Cấp Cứu|Lữ Bố:Dũng Quán Tam Quân;Dũng Cảm Vô Song|Tào Tháo:Mặc Giáp Cầm Binh;Xả Thân Vì Nghĩa
+LU-0057|T|P|N|T0|Trận Cánh Cung|Tôn Kiên:Bát Chiến;Hết Lòng Tương Trợ|Tôn Quyền:Uống Rượu Ca Hát;Thanh Nang Cấp Cứu|Tôn Sách:Thế Chẻ Tre;Nước Dìm Bảy Quân
+LU-0058|T|P|O|T0|Trận Cánh Cung|Từ Thịnh:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên|Đại Kiều:Nói Cười Diệt Địch;Đánh Bất Ngờ|Tôn Sách:Uy Danh Hiển Hách;Trảm Tướng Đoạt Cờ
+LU-0059|T|P|N|T1|Trận Cánh Cung|Điêu Thuyền:Vững Như Bàn Thạch;Hết Lòng Tương Trợ|Đổng Trác:Lập Kế;Bát Chiến|Bàng Đức:Không Thể Ngăn Chặn;Uy Danh Hiển Hách
+LU-0060|T|K|O|T1|Trận Cánh Cung|Triệu Vân:Uy Danh Hiển Hách;Không Thể Ngăn Chặn|Gia Cát Lượng:Nói Cười Diệt Địch;Dùng Mưu Chiến Thắng|Đại Kiều:Mặc Giáp Cầm Binh;Phá Đê Diệt Địch
+LU-0061|T|P|O|T1|Trận Cánh Cung|Tôn Kiên:Bát Chiến;Vững Như Bàn Thạch|Tôn Quyền:Liệu Sự Như Thần;Nước Dìm Bảy Quân|Tôn Sách:Uy Danh Hiển Hách;Thế Chẻ Tre
+LU-0062|T|P|N|T1|Trận Cánh Cung|Hạ Hầu Đôn:Bóc Lột Tàn Nhẫn;Hết Lòng Tương Trợ|Hạ Hầu Uyên:Phá Trận Giải Vây;Phá Quân Đánh Địch|Đặng Ngải:Nhìn Người Chọn Thế;Thanh Nang Cấp Cứu
+LU-0063|T|P|N|T1|Trận Cánh Cung|Lưu Bị:Né Tránh Nhuệ Khí;Thanh Nang Cấp Cứu|Trương Phi:Trảm Tướng Đoạt Cờ;Nước Dìm Bảy Quân|Quan Vũ:Uy Danh Hiển Hách;Văn Võ Song Toàn
+LU-0064|T|P|N|T1|Trận Vảy Cá|Triệu Vân:Không Thể Ngăn Chặn;Uy Danh Hiển Hách|Lưu Bị:Né Tránh Nhuệ Khí;Vạch Đường Chỉ Lối|Từ Thứ:Văn Võ Song Toàn;Thần Linh Giúp Sức
+LU-0065|T|P|O|T1|Trận Cánh Cung|Đổng Trác:Vững Như Bàn Thạch;Bóc Lột Tàn Nhẫn|Quách Gia:Lửa Rực Đốt Doanh;Đánh Bất Ngờ|Chân Lạc:Chặn Đường Lương Địch;Quan Sát Tinh Tường
+LU-0066|T|P|N|-|Trận Vảy Cá|Triệu Vân:Không Thể Ngăn Chặn;Uy Danh Hiển Hách|Lưu Bị:Né Tránh Nhuệ Khí;Vạch Đường Chỉ Lối|Gia Cát Lượng:Hiền Tài Phò Tá;Cuồng Phong Nổi Lên
+LU-0067|T|P|N|T0|Trận Cánh Cung|Lưu Bị:Chí Lớn Vượt Khó;Né Tránh Nhuệ Khí|Trương Phi:Tập Kích Bất Ngờ;Nước Dìm Bảy Quân|Hoàng Trung:Binh Quý Thần Tốc;Không Thể Ngăn Chặn
+LU-0068|T|P|N|-|Trận Cánh Nhạn|Chu Du:Lửa Rực Đốt Doanh;Cuồng Phong Nổi Lên|Tôn Quyền:Một Kế Quyết Thắng;Kỳ Môn Độn Giáp|Tiểu Kiều:Lập Kế;Bó Tay Bất Lực
+LU-0069|T|P|N|-|Trận Cánh Cung|Từ Thứ:Không Thể Ngăn Chặn;Văn Võ Song Toàn|Viên Thiệu:Đúc Giáp Hạ Khiên;Vạch Đường Chỉ Lối|Chân Lạc:Né Tránh Nhuệ Khí;Thanh Nang Cấp Cứu
+LU-0070|T|P|O|-|Trận Cánh Cung|Vu Cấm:Bóc Lột Tàn Nhẫn;Hết Lòng Tương Trợ|Từ Hoảng:Phá Trận Giải Vây;Nước Dìm Bảy Quân|Trương Cáp:Không Thể Ngăn Chặn;Uy Danh Hiển Hách
+LU-0071|T|P|O|-|Trận Vuông Tròn|Chân Lạc:Bách Chiến Bất Bại;Khuất Phục Quân Thù|Từ Thịnh:Né Tránh Nhuệ Khí;Dựng Cờ Khởi Nghĩa|Tôn Thượng Hương:Không Thể Ngăn Chặn;Dáng Vẻ Dũng Mãnh
+LU-0072|T|P|N|-|Trận Cánh Cung|Tào Tháo:Né Tránh Nhuệ Khí;Thanh Nang Cấp Cứu|Mã Siêu:Thế Chẻ Tre;Không Thể Ngăn Chặn|Viên Thiệu:Vạch Đường Chỉ Lối;Mặc Giáp Cầm Binh
+LU-0073|T|P|O|-|Trận Cánh Cung|Viên Thiệu:Vạch Đường Chỉ Lối;Bách Chiến Bất Bại|Từ Thứ:Văn Trị Võ Công;Không Thể Ngăn Chặn|Tào Tháo:Thanh Nang Cấp Cứu;Dồn Sức Chờ
+LU-0074|T|P|N|T0|Trận Mũi Dùi|Lưu Bị:Né Tránh Nhuệ Khí;Thanh Nang Cấp Cứu|Triệu Vân:Không Thể Ngăn Chặn;Uy Danh Hiển Hách|Điêu Thuyền:Khinh Trang Chi Viện;Bách Chiến Bất Bại
+LU-0075|T|K|O|-|Trận Cánh Cung|Chu Thương:Né Tránh Nhuệ Khí;Hết Lòng Tương Trợ|Quan Vũ:Tập Kích Thần Tốc;Dựng Cờ Khởi Nghĩa|Trương Phi:Uy Danh Hiển Hách;Trảm Tướng Đoạt Cờ
+LU-0076|T|P|N|-|Trận Cánh Cung|Hạ Hầu Đôn:Bóc Lột Tàn Nhẫn;Hết Lòng Tương Trợ|Quách Gia:Phá Đê Diệt Địch;Sét Đánh Trên Đầu|Đặng Ngải:Dồn Sức Chờ;Thanh Nang Cấp Cứu
+LU-0077|T|P|O|-|Trận Cánh Cung|Trình Phổ:Mặc Giáp Cầm Binh;Vững Như Bàn Thạch|Viên Thiệu:Vạch Đường Chỉ Lối;Đúc Giáp Hạ Khiên|Từ Thứ:Văn Võ Song Toàn;Văn Trị Võ Công
+LU-0078|T|P|N|-|Trận Cánh Cung|Điêu Thuyền:Hết Lòng Tương Trợ;Vững Như Bàn Thạch|Thái Văn Cơ:Đúc Giáp Hạ Khiên;Bách Chiến Bất Bại|Trương Lương:Thế Chẻ Tre;Uy Danh Hiển Hách
+LU-0079|T|P|N|-|Trận Cánh Cung|Hạ Hầu Đôn:Bóc Lột Tàn Nhẫn;Hết Lòng Tương Trợ|Đặng Ngải:Gió Lành Trừ Bệnh;Dồn Sức Chờ|Quan Vũ:Bát Chiến;Nước Dìm Bảy Quân
+LU-0080|T|K|O|-|Trận Cánh Nhạn|Quách Gia:Một Kế Quyết Thắng;Sét Đánh Trên Đầu|Đại Kiều:Bóc Lột Tàn Nhẫn;Phá Đê Diệt Địch|Từ Thịnh:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên
+LU-0081|T|P|N|-|Trận Cánh Cung|Từ Thịnh:Đúc Giáp Hạ Khiên;Khinh Trang Chi Viện|Mã Siêu:Thế Chẻ Tre;Không Thể Ngăn Chặn|Viên Thiệu:Vạch Đường Chỉ Lối;Mặc Giáp Cầm Binh
+LU-0082|T|P|N|-|Trận Cánh Cung|Hạ Hầu Đôn:Vững Như Bàn Thạch;Hết Lòng Tương Trợ|Đặng Ngải:Thanh Nang Cấp Cứu;Dồn Sức Chờ|Hứa Chử:Quét Sạch Quân Thù;Binh Quý Thần Tốc
+LU-0083|T|C|N|-|Trận Cánh Cung|Từ Thịnh:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên|Đại Kiều:Gió Lành Trừ Bệnh;Bóc Lột Tàn Nhẫn|Tôn Sách:Bát Chiến;Uy Danh Hiển Hách
+LU-0084|T|P|O|-|Trận Cánh Cung|Hạ Hầu Đôn:Bóc Lột Tàn Nhẫn;Mặc Giáp Cầm Binh|Gia Cát Lượng:Cuồng Phong Nổi Lên;Lửa Rực Đốt Doanh|Đặng Ngải:Dồn Sức Chờ;Quan Sát Tinh Tường
+LU-0085|T|P|N|-|Trận Cánh Nhạn|Tào Tháo:Dồn Sức Chờ;Lấy Tĩnh Chế Động|Tuân Úc:Liệu Sự Như Thần;Thanh Nang Cấp Cứu|Quách Gia:Văn Võ Song Toàn;Đánh Bất Ngờ
+LU-0086|T|P|N|-|Trận Cánh Cung|Hạ Hầu Đôn:Vững Như Bàn Thạch;Hết Lòng Tương Trợ|Quan Vũ:Bát Chiến;Nước Dìm Bảy Quân|Đặng Ngải:Dồn Sức Chờ;Gió Lành Trừ Bệnh
+LU-0087|T|P|N|T0|Trận Mũi Dùi|Lưu Bị:Lấy Tĩnh Chế Động;Mặc Giáp Cầm Binh|Triệu Vân:Không Thể Ngăn Chặn;Uy Danh Hiển Hách|Điêu Thuyền:Khinh Trang Chi Viện;Bách Chiến Bất Bại
+LU-0088|T|P|N|-|Trận Mũi Dùi|Tào Tháo:Mặc Giáp Cầm Binh;Quan Sát Tinh Tường|Điển Vi:Dũng Cảm Vô Song;Dũng Quán Tam Quân|Hoàng Nguyệt Anh:Bách Chiến Bất Bại;Xả Thân Vì Nghĩa
+LU-0089|T|P|N|-|Trận Cánh Cung|Hạ Hầu Đôn:Bóc Lột Tàn Nhẫn;Hết Lòng Tương Trợ|Quách Gia:Văn Võ Song Toàn;Đánh Bất Ngờ|Đặng Ngải:Nhìn Người Chọn Thế;Thanh Nang Cấp Cứu
+LU-0090|T|P|N|-|Trận Cánh Nhạn|Tào Tháo:Đúc Giáp Hạ Khiên;Né Tránh Nhuệ Khí|Tuân Úc:Liệu Sự Như Thần;Thanh Nang Cấp Cứu|Quách Gia:Văn Võ Song Toàn;Đánh Bất Ngờ
+LU-0091|T|P|O|-|Trận Cánh Cung|Đại Kiều:Bóc Lột Tàn Nhẫn;Chặn Đường Lương Địch|Lỗ Túc:Liệu Sự Như Thần;Kỳ Môn Độn Giáp|Chu Du:Cuồng Phong Nổi Lên;Lửa Rực Đốt Doanh
+LU-0092|T|P|N|-|Trận Cánh Cung|Điêu Thuyền:Hết Lòng Tương Trợ;Bách Chiến Bất Bại|Thái Văn Cơ:Lập Kế;Liệu Sự Như Thần|Trương Lương:Bát Chiến;Trảm Tướng Đoạt Cờ
+LU-0093|T|C|N|-|Trận Cánh Cung|Từ Thịnh:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên|Đại Kiều:Thanh Nang Cấp Cứu;Nói Cười Diệt Địch|Tôn Sách:Uy Danh Hiển Hách;Thế Chẻ Tre
+LU-0094|T|K|O|-|Trận Cánh Cung|Trương Lương:Nước Dìm Bảy Quân;Trảm Tướng Đoạt Cờ|Trương Bảo:Liệu Sự Như Thần;Phá Đê Diệt Địch|Trương Giác:Một Kế Quyết Thắng;Kỳ Môn Độn Giáp
+LU-0095|T|K|N|-|-|Đại Kiều:Mặc Giáp Cầm Binh;Né Tránh Nhuệ Khí|Tôn Sách:Bát Chiến;Uy Danh Hiển Hách|Thái Sử Từ:Quét Sạch Quân Thù;Tập Kích Bất Ngờ
+LU-0096|T|P|O|-|Trận Cánh Nhạn|Chu Du:Lửa Rực Đốt Doanh;Nói Cười Diệt Địch|Tôn Quyền:Bát Chiến;Liệu Sự Như Thần|Tiểu Kiều:Khuất Phục Quân Thù;Kỳ Môn Độn Giáp
+LU-0097|T|P|N|-|Trận Cánh Cung|Trương Lương:Bát Chiến;Trảm Tướng Đoạt Cờ|Trương Bảo:Quan Sát Tinh Tường;Phá Đê Diệt Địch|Trương Giác:Thần Linh Giúp Sức;Sét Đánh Trên Đầu
+LU-0098|T|C|N|-|Trận Cánh Cung|Lưu Bị:Né Tránh Nhuệ Khí;Dồn Sức Chờ|Quan Vũ:Bát Chiến;Nước Dìm Bảy Quân|Trương Phi:Thế Chẻ Tre;Uy Danh Hiển Hách
+LU-0099|T|K|N|-|Trận Cánh Cung|Từ Thịnh:Đúc Giáp Hạ Khiên;Uống Rượu Ca Hát|Hàn Đương:Đột Kích Giữa Trận;Phá Đội Hình Địch|Dương Tu:Đuổi Giặc Cùng Đường;Kế Hay Liên Tiếp
+LU-0100|T|C|N|-|Trận Cánh Cung|Tôn Kiên:Hết Lòng Tương Trợ;Mặc Giáp Cầm Binh|Tôn Quyền:Nước Dìm Bảy Quân;Liệu Sự Như Thần|Tôn Sách:Thế Chẻ Tre;Trảm Tướng Đoạt Cờ
+LU-0101|T|C|N|-|Trận Hàng Ngang|Từ Thịnh:Chí Lớn Vượt Khó;Đúc Giáp Hạ Khiên|Hàn Đương:Khinh Trang Chi Viện;Tập Kích Bất Ngờ|Thái Sử Từ:Quét Sạch Quân Thù;Binh Quý Thần Tốc
+LU-0102|T|P|N|-|Trận Vuông Tròn|Từ Thịnh:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên|Chân Lạc:Chí Lớn Vượt Khó;Cuồng Phong Nổi Lên|Tôn Thượng Hương:Không Thể Ngăn Chặn;Binh Quý Thần Tốc
+LU-0103|T|P|N|T1|Trận Cánh Cung|Điêu Thuyền:Hết Lòng Tương Trợ;Vững Như Bàn Thạch|Bàng Đức:Không Thể Ngăn Chặn;Uy Danh Hiển Hách|Đổng Trác:Bát Chiến;Trảm Tướng Đoạt Cờ
+LU-0104|T|C|N|T0|Trận Cánh Cung|Đại Kiều:Bóc Lột Tàn Nhẫn;Đúc Giáp Hạ Khiên|Tiểu Kiều:Liệu Sự Như Thần;Kỳ Môn Độn Giáp|Chu Du:Cuồng Phong Nổi Lên;Nói Cười Diệt Địch
+LU-0105|T|P|O|-|Trận Vuông Tròn|Hạ Hầu Đôn:Chí Lớn Vượt Khó;Vững Như Bàn Thạch|Đặng Ngải:Dồn Sức Chờ;Thanh Nang Cấp Cứu|Hoàng Trung:Không Thể Ngăn Chặn;Binh Quý Thần Tốc
+LU-0106|T|P|N|T1|Trận Cánh Cung|Điêu Thuyền:Vững Như Bàn Thạch;Hết Lòng Tương Trợ|Bàng Đức:Thế Chẻ Tre;Uy Danh Hiển Hách|Đổng Trác:Bát Chiến;Trảm Tướng Đoạt Cờ
+LU-0107|T|P|O|-|Trận Cánh Cung|Từ Thịnh:Dồn Sức Chờ;Né Tránh Nhuệ Khí|Trương Phi:Uy Danh Hiển Hách;Trảm Tướng Đoạt Cờ|Hoàng Trung:Đột Kích Ngàn Dặm;Binh Quý Thần Tốc
+LU-0108|T|C|N|-|Trận Cánh Cung|Đại Kiều:Bóc Lột Tàn Nhẫn;Né Tránh Nhuệ Khí|Thái Sử Từ:Binh Quý Thần Tốc;Quét Sạch Quân Thù|Tôn Sách:Uy Danh Hiển Hách;Thế Chẻ Tre
+LU-0109|T|K|N|-|Trận Cánh Cung|Lưu Bị:Né Tránh Nhuệ Khí;Thanh Nang Cấp Cứu|Trương Phi:Bát Chiến;Uy Danh Hiển Hách|Quan Vũ:Thế Chẻ Tre;Nước Dìm Bảy Quân
+LU-0110|T|P|N|-|Trận Cánh Cung|Lưu Bị:Né Tránh Nhuệ Khí;Thanh Nang Cấp Cứu|Trương Phi:Uy Danh Hiển Hách;Trảm Tướng Đoạt Cờ|Quan Vũ:Bát Chiến;Nước Dìm Bảy Quân
+LU-0111|T|P|N|-|Trận Vảy Cá|Triệu Vân:Gió Cuốn Mây Tàn;Uy Danh Hiển Hách|Gia Cát Lượng:Cuồng Phong Nổi Lên;Liệu Sự Như Thần|Hoàng Nguyệt Anh:Vạch Đường Chỉ Lối;Thanh Nang Cấp Cứu
+LU-0112|T|P|N|T0|Trận Vảy Cá|Lưu Bị:Né Tránh Nhuệ Khí;Thanh Nang Cấp Cứu|Triệu Vân:Không Thể Ngăn Chặn;Uy Danh Hiển Hách|Điêu Thuyền:Bách Chiến Bất Bại;Đúc Giáp Hạ Khiên
+LU-0113|T|P|O|-|Trận Cánh Cung|Lưu Bị:Dồn Sức Chờ;Né Tránh Nhuệ Khí|Quan Vũ:Nước Dìm Bảy Quân;Thế Chẻ Tre|Trương Phi:Phá Trận Giải Vây;Uy Danh Hiển Hách
+LU-0114|T|P|N|-|Trận Vảy Cá|Triệu Vân:Không Thể Ngăn Chặn;Uy Danh Hiển Hách|Lưu Bị:Né Tránh Nhuệ Khí;Vạch Đường Chỉ Lối|Gia Cát Lượng:Lửa Rực Đốt Doanh;Cuồng Phong Nổi Lên
+LU-0115|T|P|O|-|Trận Cánh Cung|Trương Lương:Gió Cuốn Mây Tàn;Nước Dìm Bảy Quân|Trương Bảo:Đánh Bất Ngờ;Liệu Sự Như Thần|Trương Giác:Kỳ Môn Độn Giáp;Thần Linh Giúp Sức
+LU-0116|T|P|O|-|Trận Cánh Cung|Đại Kiều:Bóc Lột Tàn Nhẫn;Né Tránh Nhuệ Khí|Lữ Mông:Mưu Đánh Kho Lương;Chặn Đường Lương Địch|Tôn Quyền:Kỳ Môn Độn Giáp;Nước Dìm Bảy Quân
+LU-0117|T|P|N|-|Trận Cánh Nhạn|Tào Tháo:Lấy Tĩnh Chế Động;Đúc Giáp Hạ Khiên|Tuân Úc:Liệu Sự Như Thần;Thanh Nang Cấp Cứu|Quách Gia:Văn Võ Song Toàn;Đánh Bất Ngờ
+LU-0118|T|P|N|-|Trận Vuông Tròn|Từ Thịnh:Xả Thân Vì Nghĩa;Cuồng Phong Nổi Lên|Chân Lạc:Chí Lớn Vượt Khó;Né Tránh Nhuệ Khí|Tôn Thượng Hương:Binh Quý Thần Tốc;Không Thể Ngăn Chặn
+LU-0119|T|P|O|-|Trận Cánh Cung|Lữ Mông:Kỳ Môn Độn Giáp;Bó Tay Bất Lực|Chu Du:Lửa Rực Đốt Doanh;Chặn Đường Lương Địch|Lỗ Túc:Khuất Phục Quân Thù;Thanh Nang Cấp Cứu
+LU-0120|T|P|O|-|Trận Cánh Cung|Hạ Hầu Đôn:Vững Như Bàn Thạch;Khuất Phục Quân Thù|Trình Dục:Liệu Sự Như Thần;Quan Sát Tinh Tường|Quách Gia:Lửa Rực Đốt Doanh;Kỳ Môn Độn Giáp
+LU-0121|T|P|N|-|Trận Vảy Cá|Triệu Vân:Không Thể Ngăn Chặn;Uy Danh Hiển Hách|Lưu Bị:Lấy Tĩnh Chế Động;Đúc Giáp Hạ Khiên|Gia Cát Lượng:Hiền Tài Phò Tá;Văn Trị Võ Công
+LU-0122|T|K|O|-|Trận Cánh Cung|Từ Thịnh:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên|Thái Văn Cơ:Uống Rượu Ca Hát;Phá Đê Diệt Địch|Trương Cáp:Khuất Phục Quân Thù;Tập Kích Thần Tốc
+LU-0123|T|K|O|-|Trận Cánh Cung|Từ Thịnh:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên|Đại Kiều:Uống Rượu Ca Hát;Phá Đê Diệt Địch|Trương Phi:Uy Danh Hiển Hách;Trảm Tướng Đoạt Cờ
+LU-0124|T|C|N|T1|Trận Cánh Cung|Điêu Thuyền:Đúc Giáp Hạ Khiên;Hết Lòng Tương Trợ|Đổng Trác:Lập Kế;Bát Chiến|Bàng Đức:Không Thể Ngăn Chặn;Uy Danh Hiển Hách
+LU-0125|T|P|O|-|Trận Cánh Cung|Lỗ Túc:Lửa Rực Đốt Doanh;Khuất Phục Quân Thù|Tôn Quyền:Liệu Sự Như Thần;Kỳ Môn Độn Giáp|Lữ Mông:Chặn Đường Lương Địch;Mưu Đánh Kho Lương
+LU-0126|T|C|N|-|Trận Cánh Cung|Trương Lương:Vững Như Bàn Thạch;Nước Dìm Bảy Quân|Trương Bảo:Liệu Sự Như Thần;Quan Sát Tinh Tường|Trương Giác:Một Kế Quyết Thắng;Kỳ Môn Độn Giáp
+LU-0127|T|P|N|-|Trận Vuông Tròn|Tiểu Kiều:Chí Lớn Vượt Khó;Bát Chiến|Chân Lạc:Khinh Trang Chi Viện;Né Tránh Nhuệ Khí|Tôn Thượng Hương:Không Thể Ngăn Chặn;Binh Quý Thần Tốc
+LU-0128|T|P|N|-|Trận Vuông Tròn|Tào Tháo:Mặc Giáp Cầm Binh;Xả Thân Vì Nghĩa|Điêu Thuyền:Vững Như Bàn Thạch;Hết Lòng Tương Trợ|Lữ Bố:Bắn Kích Viên Môn;Binh Quý Thần Tốc
+LU-0129|T|P|N|-|Trận Vảy Cá|Triệu Vân:Uy Danh Hiển Hách;Không Thể Ngăn Chặn|Gia Cát Lượng:Cuồng Phong Nổi Lên;Dùng Mưu Chiến Thắng|Lưu Bị:Né Tránh Nhuệ Khí;Vạch Đường Chỉ Lối
+LU-0130|T|P|N|-|Trận Cánh Cung|Tôn Quyền:Vững Như Bàn Thạch;Bát Chiến|Tiểu Kiều:Liệu Sự Như Thần;Kỳ Môn Độn Giáp|Chu Du:Lửa Rực Đốt Doanh;Cuồng Phong Nổi Lên
+LU-0131|T|P|O|T0|Trận Cánh Cung|Lưu Bị:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên|Trương Phi:Vạch Đường Chỉ Lối;Nước Dìm Bảy Quân|Từ Thứ:Văn Võ Song Toàn;Không Thể Ngăn Chặn
+LU-0132|T|P|O|-|Trận Cánh Cung|Chu Thương:Mặc Giáp Cầm Binh;Hết Lòng Tương Trợ|Quan Vũ:Bát Chiến;Uy Danh Hiển Hách|Quan Bình:Thế Chẻ Tre;Phục Binh Tứ Bề
+LU-0133|T|P|N|-|Trận Cánh Cung|Đại Kiều:Chí Lớn Vượt Khó;Né Tránh Nhuệ Khí|Tôn Sách:Thế Chẻ Tre;Uy Danh Hiển Hách|Thái Sử Từ:Quét Sạch Quân Thù;Tập Kích Bất Ngờ
+LU-0134|T|P|N|-|Trận Cánh Cung|Trương Lương:Bát Chiến;Nước Dìm Bảy Quân|Trương Bảo:Lửa Rực Đốt Doanh;Liệu Sự Như Thần|Trương Giác:Sét Đánh Trên Đầu;Kỳ Môn Độn Giáp
+LU-0135|T|P|O|-|Trận Cánh Cung|Hạ Hầu Đôn:Vững Như Bàn Thạch;Hết Lòng Tương Trợ|Hạ Hầu Uyên:Phá Trận Giải Vây;Trảm Tướng Đoạt Cờ|Đặng Ngải:Dồn Sức Chờ;Nhìn Người Chọn Thế
+LU-0136|T|P|N|T1|Trận Cánh Cung|Điêu Thuyền:Né Tránh Nhuệ Khí;Vững Như Bàn Thạch|Bàng Đức:Không Thể Ngăn Chặn;Uy Danh Hiển Hách|Đổng Trác:Lập Kế;Bát Chiến
+LU-0137|T|P|N|-|Trận Cánh Cung|Hạ Hầu Đôn:Bóc Lột Tàn Nhẫn;Hết Lòng Tương Trợ|Quan Vũ:Bát Chiến;Nước Dìm Bảy Quân|Đặng Ngải:Dồn Sức Chờ;Thanh Nang Cấp Cứu
+LU-0138|T|P|N|-|Trận Cánh Nhạn|Tôn Thượng Hương:Binh Quý Thần Tốc;Không Thể Ngăn Chặn|Chân Lạc:Xả Thân Vì Nghĩa;Né Tránh Nhuệ Khí|Tiểu Kiều:Chí Lớn Vượt Khó;Bát Chiến
+LU-0139|T|P|N|-|Trận Mũi Dùi|Tào Tháo:Thanh Nang Cấp Cứu;Mặc Giáp Cầm Binh|Điển Vi:Dũng Quán Tam Quân;Dũng Cảm Vô Song|Đặng Ngải:Bách Chiến Bất Bại;Quan Sát Tinh Tường
+LU-0140|T|P|O|T0|-|Lưu Bị:Chí Lớn Vượt Khó;Né Tránh Nhuệ Khí|Trương Phi:Tập Kích Bất Ngờ;Nước Dìm Bảy Quân|Hoàng Trung:Binh Quý Thần Tốc;Đột Kích Ngàn Dặm
+LU-0141|T|P|O|-|Trận Cánh Cung|Tào Tháo:Né Tránh Nhuệ Khí;Cuồng Phong Nổi Lên|Chân Lạc:Liệu Sự Như Thần;Gió Lành Trừ Bệnh|Quách Gia:Lửa Rực Đốt Doanh;Kỳ Môn Độn Giáp
+LU-0142|T|P|N|-|Trận Cánh Nhạn|Chu Du:Lửa Rực Đốt Doanh;Cuồng Phong Nổi Lên|Tôn Quyền:Nước Dìm Bảy Quân;Kỳ Môn Độn Giáp|Tiểu Kiều:Lập Kế;Một Kế Quyết Thắng
+LU-0143|T|P|N|-|Trận Cánh Nhạn|Chu Du:Lửa Rực Đốt Doanh;Nói Cười Diệt Địch|Tôn Quyền:Bát Chiến;Nước Dìm Bảy Quân|Tiểu Kiều:Liệu Sự Như Thần;Kỳ Môn Độn Giáp
+LU-0144|T|P|N|-|Trận Cánh Nhạn|Chu Du:Lửa Rực Đốt Doanh;Cuồng Phong Nổi Lên|Tôn Quyền:Liệu Sự Như Thần;Nước Dìm Bảy Quân|Tiểu Kiều:Lập Kế;Kỳ Môn Độn Giáp
+LU-0145|T|P|N|T0|Trận Cánh Nhạn|Gia Cát Lượng:Hiền Tài Phò Tá;Nói Cười Diệt Địch|Hoàng Cái:Thần Linh Giúp Sức;Vạch Đường Chỉ Lối|Đại Kiều:Né Tránh Nhuệ Khí;Thanh Nang Cấp Cứu
+LU-0146|T|P|O|-|Trận Vuông Tròn|Lưu Bị:Chí Lớn Vượt Khó;Né Tránh Nhuệ Khí|Gia Cát Lượng:Cuồng Phong Nổi Lên;Hiền Tài Phò Tá|Hoàng Trung:Binh Quý Thần Tốc;Đột Kích Ngàn Dặm
+LU-0147|T|P|O|-|Trận Cánh Cung|Vu Cấm:Vững Như Bàn Thạch;Hết Lòng Tương Trợ|Chân Lạc:Dồn Sức Chờ;Thanh Nang Cấp Cứu|Quách Gia:Dùng Mưu Ly Gián;Đánh Bất Ngờ
+LU-0148|T|C|N|-|Trận Cánh Cung|Từ Thịnh:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên|Đại Kiều:Uống Rượu Ca Hát;Nói Cười Diệt Địch|Tôn Sách:Bát Chiến;Trảm Tướng Đoạt Cờ
+LU-0149|T|P|O|-|Trận Mũi Dùi|Tào Tháo:Bách Chiến Bất Bại;Mặc Giáp Cầm Binh|Điển Vi:Dũng Cảm Vô Song;Dũng Quán Tam Quân|Hoàng Nguyệt Anh:Lấy Tĩnh Chế Động;Xả Thân Vì Nghĩa
+LU-0150|T|P|N|-|Trận Vuông Tròn|Từ Thịnh:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên|Chân Lạc:Chí Lớn Vượt Khó;Cuồng Phong Nổi Lên|Tôn Thượng Hương:Thiết Kỵ Càn Quét;Binh Quý Thần Tốc
+LU-0151|T|P|N|-|Trận Cánh Cung|Tào Tháo:Dồn Sức Chờ;Né Tránh Nhuệ Khí|Quách Gia:Văn Võ Song Toàn;Đánh Bất Ngờ|Tuân Úc:Liệu Sự Như Thần;Thanh Nang Cấp Cứu
+LU-0152|T|C|N|-|Trận Cánh Cung|Tôn Kiên:Né Tránh Nhuệ Khí;Chí Lớn Vượt Khó|Tôn Quyền:Khinh Trang Chi Viện;Tập Kích Bất Ngờ|Tôn Thượng Hương:Thiết Kỵ Càn Quét;Binh Quý Thần Tốc
+LU-0153|T|P|N|-|Trận Cánh Cung|Hạ Hầu Đôn:Lấy Tĩnh Chế Động;Hết Lòng Tương Trợ|Tuân Úc:Đúc Giáp Hạ Khiên;Gió Lành Trừ Bệnh|Quách Gia:Văn Võ Song Toàn;Đánh Bất Ngờ
+LU-0154|T|P|N|-|Trận Cánh Cung|Từ Thịnh:Đúc Giáp Hạ Khiên;Khinh Trang Chi Viện|Mã Siêu:Thế Chẻ Tre;Không Thể Ngăn Chặn|Viên Thiệu:Mặc Giáp Cầm Binh;Chí Lớn Vượt Khó
+LU-0155|T|P|N|-|Trận Cánh Cung|Hạ Hầu Đôn:Bóc Lột Tàn Nhẫn;Hết Lòng Tương Trợ|Hạ Hầu Uyên:Phá Trận Giải Vây;Phá Quân Đánh Địch|Đặng Ngải:Nhìn Người Chọn Thế;Gió Lành Trừ Bệnh
+LU-0156|T|P|O|-|Trận Cánh Cung|Hoàng Phủ Tung:Mặc Giáp Cầm Binh;Chí Lớn Vượt Khó|Hàn Đương:Khinh Trang Chi Viện;Phá Đội Hình Địch|Lữ Bố:Bắn Kích Viên Môn;Dũng Quán Tam Quân
+LU-0157|T|P|N|T0|Trận Cánh Cung|Lưu Bị:Né Tránh Nhuệ Khí;Chí Lớn Vượt Khó|Trương Phi:Tập Kích Bất Ngờ;Khinh Trang Chi Viện|Hoàng Trung:Binh Quý Thần Tốc;Không Thể Ngăn Chặn
+LU-0158|T|P|N|-|Trận Cánh Cung|Từ Thịnh:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên|Trương Cáp:Không Thể Ngăn Chặn;Nước Dìm Bảy Quân|Tôn Sách:Bát Chiến;Uy Danh Hiển Hách
+LU-0159|T|K|O|-|Trận Cánh Cung|Từ Thịnh:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên|Đại Kiều:Bóc Lột Tàn Nhẫn;Sét Đánh Trên Đầu|Tôn Thượng Hương:Thiết Kỵ Càn Quét;Binh Quý Thần Tốc
+LU-0160|T|P|O|-|Trận Cánh Cung|Lỗ Túc:Bóc Lột Tàn Nhẫn;Liệu Sự Như Thần|Chu Du:Hiền Tài Phò Tá;Chặn Đường Lương Địch|Lữ Mông:Lửa Rực Đốt Doanh;Cuồng Phong Nổi Lên
+LU-0161|T|C|N|-|Trận Cánh Cung|Từ Thịnh:Đúc Giáp Hạ Khiên;Vườn Không Nhà Trống|Đại Kiều:Né Tránh Nhuệ Khí;Nói Cười Diệt Địch|Đinh Phụng:Đột Kích Giữa Trận;Phá Đội Hình Địch
+LU-0162|T|P|O|T0|Trận Cánh Nhạn|Gia Cát Lượng:Hiền Tài Phò Tá;Nói Cười Diệt Địch|Đại Kiều:Bóc Lột Tàn Nhẫn;Chặn Đường Lương Địch|Hoàng Cái:Vạch Đường Chỉ Lối;Thần Linh Giúp Sức
+LU-0163|T|P|O|-|Trận Mũi Dùi|Tào Tháo:Mặc Giáp Cầm Binh;Thanh Nang Cấp Cứu|Điển Vi:Vững Như Bàn Thạch;Dũng Cảm Vô Song|Đặng Ngải:Dồn Sức Chờ;Quan Sát Tinh Tường
+LU-0164|T|P|N|-|Trận Cánh Cung|Tôn Kiên:Né Tránh Nhuệ Khí;Vững Như Bàn Thạch|Tôn Quyền:Liệu Sự Như Thần;Kỳ Môn Độn Giáp|Tôn Sách:Bát Chiến;Uy Danh Hiển Hách
+LU-0165|T|P|O|-|Trận Cánh Cung|Lỗ Túc:Liệu Sự Như Thần;Thanh Nang Cấp Cứu|Chu Du:Cuồng Phong Nổi Lên;Đánh Bất Ngờ|Tôn Quyền:Nước Dìm Bảy Quân;Kỳ Môn Độn Giáp
+LU-0166|T|C|N|-|Trận Cánh Cung|Tôn Kiên:Né Tránh Nhuệ Khí;Vườn Không Nhà Trống|Tôn Quyền:Lập Kế;Liệu Sự Như Thần|Tôn Sách:Uy Danh Hiển Hách;Thế Chẻ Tre
+LU-0167|T|P|O|T0|Trận Cánh Cung|Lưu Bị:Né Tránh Nhuệ Khí;Chí Lớn Vượt Khó|Trương Phi:Khinh Trang Chi Viện;Nước Dìm Bảy Quân|Hoàng Trung:Binh Quý Thần Tốc;Không Thể Ngăn Chặn
+LU-0168|T|P|N|-|Trận Vuông Tròn|Điêu Thuyền:Mặc Giáp Cầm Binh;Vững Như Bàn Thạch|Lữ Bố:Bắn Kích Viên Môn;Dũng Quán Tam Quân|Thái Văn Cơ:Gió Lành Trừ Bệnh;Thanh Nang Cấp Cứu
+LU-0169|T|C|N|-|Trận Cánh Nhạn|Tôn Sách:Bát Chiến;Trảm Tướng Đoạt Cờ|Đại Kiều:Bóc Lột Tàn Nhẫn;Né Tránh Nhuệ Khí|Từ Thịnh:Lấy Tĩnh Chế Động;Đúc Giáp Hạ Khiên
+LU-0170|T|C|N|-|Trận Cánh Nhạn|Trương Giác:Sét Đánh Trên Đầu;Kỳ Môn Độn Giáp|Tôn Quyền:Nước Dìm Bảy Quân;Bát Chiến|Tiểu Kiều:Lửa Rực Đốt Doanh;Liệu Sự Như Thần
+LU-0171|T|K|O|-|Trận Vuông Tròn|Từ Thịnh:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên|Đại Kiều:Bóc Lột Tàn Nhẫn;Sét Đánh Trên Đầu|Hạ Hầu Uyên:Binh Quý Thần Tốc;Đột Kích Ngàn Dặm
+LU-0172|T|P|N|T1|Trận Cánh Cung|Đổng Trác:Bát Chiến;Nước Dìm Bảy Quân|Điêu Thuyền:Hết Lòng Tương Trợ;Vững Như Bàn Thạch|Bàng Đức:Uy Danh Hiển Hách;Không Thể Ngăn Chặn
+LU-0173|T|K|O|-|Trận Cánh Cung|Vu Cấm:Bóc Lột Tàn Nhẫn;Vững Như Bàn Thạch|Trương Cáp:Uy Danh Hiển Hách;Không Thể Ngăn Chặn|Trình Dục:Liệu Sự Như Thần;Đánh Bất Ngờ
+LU-0174|T|K|O|-|Trận Cánh Cung|Từ Thịnh:Né Tránh Nhuệ Khí;Đúc Giáp Hạ Khiên|Đại Kiều:Bóc Lột Tàn Nhẫn;Sét Đánh Trên Đầu|Hoàng Trung:Thiết Kỵ Càn Quét;Binh Quý Thần Tốc
+LU-0894|?|C|N|-|Trận Vuông Tròn|Tào Tháo:Mặc Giáp Cầm Binh;Chí Lớn Vượt Khó|Điêu Thuyền:Vững Như Bàn Thạch;Hết Lòng Tương Trợ|Lữ Bố:Bắn Kích Viên Môn;Quét Sạch Quân Thù
+LU-0895|?|P|N|-|-|Tôn Quyền:Mượn Gió Bẻ Măng;Nước Dìm Bảy Quân|Tiểu Kiều:Liệu Sự Như Thần;Kỳ Môn Độn Giáp|Chu Du:Lửa Rực Đốt Doanh;Cuồng Phong Nổi Lên
+LU-0896|?|K|N|-|-|Lưu Bị:Né Tránh Nhuệ Khí;Thanh Nang Cấp Cứu|Quan Vũ:Uy Danh Hiển Hách;Nước Dìm Bảy Quân|Trương Phi:Bát Chiến;Khuất Phục Quân Thù
+LU-0897|?|P|N|-|Trận Cánh Cung|Trương Lương:Bát Chiến;Vững Như Bàn Thạch|Trương Giác:Thần Linh Giúp Sức;Kỳ Môn Độn Giáp|Trương Bảo:Liệu Sự Như Thần;Quan Sát Tinh Tường
+LU-0898|?|K|N|-|Trận Cánh Cung|Từ Thịnh:Né Tránh Nhuệ Khí;Khuất Phục Quân Thù|Tôn Sách:Bát Chiến;Nước Dìm Bảy Quân|Đại Kiều:Bóc Lột Tàn Nhẫn;Liệu Sự Như Thần
+LU-0899|?|P|N|-|Trận Cánh Cung|Hạ Hầu Đôn:Vững Như Bàn Thạch;Bách Chiến Bất Bại|Đặng Ngải:Thanh Nang Cấp Cứu;Tập Kích Thần Tốc|Quan Vũ:Bát Chiến;Nước Dìm Bảy Quân
+LU-0900|?|P|N|T0|Trận Cánh Nhạn|Gia Cát Lượng:Cuồng Phong Nổi Lên;Lửa Rực Đốt Doanh|Đại Kiều:Chặn Đường Lương Địch;Bóc Lột Tàn Nhẫn|Hoàng Cái:Thần Linh Giúp Sức;Vạch Đường Chỉ Lối
+LU-0901|?|P|N|-|Trận Cánh Cung|Tào Tháo:Né Tránh Nhuệ Khí;Dồn Sức Chờ|Tuân Úc:Thanh Nang Cấp Cứu;Liệu Sự Như Thần|Quách Gia:Đánh Bất Ngờ;Lửa Rực Đốt Doanh
+LU-0902|?|P|N|-|Trận Vuông Tròn|Chân Lạc:Khinh Trang Chi Viện;Mưu Đánh Kho Lương|Tiểu Kiều:Chí Lớn Vượt Khó;Bát Chiến|Tôn Thượng Hương:Thiết Kỵ Càn Quét;Không Thể Ngăn Chặn
+LU-0903|?|K|N|-|Trận Cánh Cung|Hoàng Cái:Vững Như Bàn Thạch;Khuất Phục Quân Thù|Chu Du:Hiền Tài Phò Tá;Đánh Bất Ngờ|Tôn Quyền:Thanh Nang Cấp Cứu;Liệu Sự Như Thần
+LU-0904|?|C|N|T1|Trận Vuông Tròn|Bàng Đức:Thế Chẻ Tre;Không Thể Ngăn Chặn|Điêu Thuyền:Vững Như Bàn Thạch;Hết Lòng Tương Trợ|Đổng Trác:Bóc Lột Tàn Nhẫn;Lập Kế
+LU-0905|?|P|N|-|-|Tào Tháo:Đúc Giáp Hạ Khiên;Nhìn Người Chọn Thế|Quách Gia:Văn Võ Song Toàn;Đánh Bất Ngờ|Tuân Úc:Phá Đê Diệt Địch;Gió Lành Trừ Bệnh
+LU-0906|?|K|N|-|Trận Cánh Cung|Đại Kiều:Né Tránh Nhuệ Khí;Chí Lớn Vượt Khó|Tôn Sách:Bát Chiến;Nước Dìm Bảy Quân|Thái Sử Từ:Khinh Trang Chi Viện;Quét Sạch Quân Thù
+LU-0907|?|C|N|-|-|Tào Tháo:Lấy Tĩnh Chế Động;Hết Lòng Tương Trợ|Tuân Úc:Thanh Nang Cấp Cứu;Cuồng Phong Nổi Lên|Quách Gia:Văn Võ Song Toàn;Đánh Bất Ngờ
+LU-0908|?|P|X|T1|-|Điêu Thuyền:Vững Như Bàn Thạch;Uống Rượu Ca Hát|Đổng Trác:Bát Chiến;Lập Kế|Bàng Đức:Thế Chẻ Tre;Uy Danh Hiển Hách
+LU-0909|?|P|X|T1|Trận Cánh Cung|Điêu Thuyền:Né Tránh Nhuệ Khí;Chặn Đường Lương Địch|Đổng Trác:Lập Kế;Bát Chiến|Bàng Đức:Uy Danh Hiển Hách;Không Thể Ngăn Chặn
+LU-0910|?|P|N|-|Trận Cánh Cung|Tào Tháo:Lấy Tĩnh Chế Động;Thanh Nang Cấp Cứu|Viên Thiệu:Mặc Giáp Cầm Binh;Vạch Đường Chỉ Lối|Mã Siêu:Thế Chẻ Tre;Không Thể Ngăn Chặn
+LU-0911|?|C|N|-|-|Quách Gia:Văn Võ Song Toàn;Đánh Bất Ngờ|Tào Tháo:Đúc Giáp Hạ Khiên;Dồn Sức Chờ|Tuân Úc:Thanh Nang Cấp Cứu;Liệu Sự Như Thần
+LU-0912|?|P|N|-|Trận Vuông Tròn|Tào Tháo:Mặc Giáp Cầm Binh;Xả Thân Vì Nghĩa|Điêu Thuyền:Vững Như Bàn Thạch;Hết Lòng Tương Trợ|Lữ Bố:Binh Quý Thần Tốc;Quét Sạch Quân Thù
+LU-0913|?|P|X|T0|Trận Cánh Cung|Lưu Bị:Né Tránh Nhuệ Khí;Chí Lớn Vượt Khó|Trương Phi:Bát Chiến;Khinh Trang Chi Viện|Hoàng Trung:Binh Quý Thần Tốc;Không Thể Ngăn Chặn
+LU-0914|?|P|N|-|Trận Vuông Tròn|Từ Thịnh:Khinh Trang Chi Viện;Đúc Giáp Hạ Khiên|Chân Lạc:Chí Lớn Vượt Khó;Né Tránh Nhuệ Khí|Tôn Thượng Hương:Không Thể Ngăn Chặn;Binh Quý Thần Tốc
+LU-0915|?|P|X|T0|Trận Mũi Dùi|Lưu Bị:Né Tránh Nhuệ Khí;Gió Lành Trừ Bệnh|Triệu Vân:Không Thể Ngăn Chặn;Uy Danh Hiển Hách|Điêu Thuyền:Mặc Giáp Cầm Binh;Bách Chiến Bất Bại
+LU-0916|?|P|X|T0|Trận Cánh Nhạn|Gia Cát Lượng:Nói Cười Diệt Địch;Hiền Tài Phò Tá|Đại Kiều:Bó Tay Bất Lực;Bóc Lột Tàn Nhẫn|Hoàng Cái:Vườn Không Nhà Trống;Thần Linh Giúp Sức
+LU-0917|?|P|X|T0|Trận Cánh Cung|Chu Du:Hiền Tài Phò Tá;Nói Cười Diệt Địch|Đại Kiều:Bóc Lột Tàn Nhẫn;Chặn Đường Lương Địch|Tiểu Kiều:Liệu Sự Như Thần;Kỳ Môn Độn Giáp
+LU-0918|?|P|X|T0|-|Lưu Bị:Né Tránh Nhuệ Khí;Chí Lớn Vượt Khó|Trương Phi:Khinh Trang Chi Viện;Thiết Kỵ Càn Quét|Hoàng Trung:Không Thể Ngăn Chặn;Binh Quý Thần Tốc
+LU-0919|?|C|X|T0|Trận Vuông Tròn|Triệu Vân:Uy Danh Hiển Hách;Không Thể Ngăn Chặn|Lưu Bị:Né Tránh Nhuệ Khí;Thanh Nang Cấp Cứu|Điêu Thuyền:Bách Chiến Bất Bại;Mặc Giáp Cầm Binh
+LU-0920|?|P|N|-|Trận Vảy Cá|Trương Lương:Nước Dìm Bảy Quân;Hỏa Vũ|Trương Giác:Một Kế Quyết Thắng;Sét Đánh Trên Đầu|Trương Bảo:Phá Đê Diệt Địch;Bó Tay Bất Lực
+LU-0921|?|P|N|-|Trận Mũi Dùi|Viên Thiệu:Vạch Đường Chỉ Lối;Đúc Giáp Hạ Khiên|Gia Cát Lượng:Hiền Tài Phò Tá;Không Thể Ngăn Chặn|Tuân Úc:Né Tránh Nhuệ Khí;Thanh Nang Cấp Cứu

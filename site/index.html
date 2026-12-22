@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thư viện đội hình Mưu Định</title>
+<meta name="claude:search" content="Thư viện tra cứu đội hình cho game Tam Quốc Mưu Định Thiên Hạ (Tam Quốc Chí Chiến Lược), gộp từ nhiều nguồn: tài liệu cộng đồng, bảng Excel, lubo.vn và sgmdtx.com. Người dùng đánh dấu tướng và chiến pháp đang có (kho giống lubo.vn), lọc đội hình xây được, tự xếp đội có thay chiến pháp thiếu, xem chiến pháp hay dùng nhất cho từng tướng và lập kế hoạch nhiều đội không trùng tướng, trùng chiến pháp. Giao diện băng đỏ sơn mài, thẻ đội hình ba tướng tô màu theo phe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@700&family=Noto+Serif+Display:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3ead8,#15110e);--card:light-dark(#fffaf0,#201a15);--ink:light-dark(#2a1d14,#ede3d1);--mute:light-dark(#6a5646,#b3a592);
+--line:light-dark(#dccbb0,#3a2f26);--red:#8c1c13;--red2:light-dark(#6e1610,#5a120c);--gold:light-dark(#8a5a00,#d8b25a);
+--on-acc:light-dark(#fff,#16110c);--link:light-dark(#8c1c13,#ff9d84);--navh:48px;
+--wei:light-dark(#2c5aa0,#7fa8ea);--shu:light-dark(#2b7a4b,#6fcf97);--wu:light-dark(#c2461a,#f3916a);--qun:light-dark(#7a5d16,#d8b65a);
+--warn:light-dark(#fff1cc,#3d3110);--bad:light-dark(#ffe0dc,#4a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--navh) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;line-height:1.1;margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--red);color:#fff;padding-block:28px 2px}
+.navbar{background:var(--red);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgb(0 0 0/.12)}
+header h1{font-size:clamp(30px,4.6vw,48px)}
+header p{margin:8px 0 18px;max-width:70ch;opacity:.92}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:18px}
+.stats b{font:700 28px/1 "Noto Serif",serif;display:block}
+.stats span{font-size:13px;opacity:.85}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:12px 16px;text-decoration:none;color:#fff;opacity:.85;border-radius:10px 10px 0 0;font-weight:600}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding-block:20px 60px}
+section[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+input[type=search],select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+input[type=search]{flex:1 1 260px}
+textarea{width:100%;min-height:90px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--mute);font-size:14px}
+.owned-sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card.full{border-color:var(--shu);box-shadow:inset 0 0 0 1px var(--shu)}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.tier{flex:none;font:700 15px/1 "Noto Serif",serif;color:#fff;background:var(--red);border-radius:8px;padding:6px 8px;white-space:nowrap}
+.tier.t1{background:var(--gold)}.tier.tn{background:var(--mute)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.h{border-top:4px solid var(--c,var(--mute));padding-top:6px}
+.h .n{font-weight:700;line-height:1.2}
+.h.miss .n{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mute)}
+.h small{display:block;color:var(--c);font-size:13px;font-weight:600}
+.sk{list-style:none;margin:6px 0 0;padding:0;font-size:13.5px;line-height:1.35}
+.sk li{margin-bottom:3px}
+.sk i{font-style:normal;color:var(--mute)}
+.meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
+details>summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px;list-style:none;color:var(--red)}
+:root[data-theme=dark] details>summary{color:#ff9d84}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) details>summary{color:#ff9d84}}
+.var{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px;font-size:14px}
+.var h4{margin:0 0 6px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-weight:600}
+.vh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vh div{font-size:13px;line-height:1.4}
+.vh b{display:block;font-size:13.5px}
+.vh .x{color:var(--mute)}
+.vnote{margin:8px 0 0;white-space:pre-line;font-size:13.5px}
+.add{margin-top:8px}
+@media(max-width:560px){.vh{grid-template-columns:1fr}.trio{grid-template-columns:1fr}}
+.fac{margin-bottom:18px}
+.fac h3{font-size:20px;margin-bottom:8px;color:var(--c)}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick .chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top;font-size:14.5px}
+th{background:var(--red2);color:#fff;font-weight:600}
+.scroll{overflow-x:auto}
+.tl .chip{margin:2px 2px;font-size:13.5px}
+.tl .chip.own{border-color:var(--shu);color:var(--shu);font-weight:700}
+.plan{display:flex;flex-direction:column;gap:12px}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.slot .vh div.dupH{background:var(--bad);border-radius:6px;padding:2px 4px}
+.ok{color:var(--shu);font-weight:600}
+h3.sub{font-size:22px;margin:22px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c,var(--mute));border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
+.tile b{font-size:15.5px;line-height:1.25}
+.tile small{font-size:13px;color:var(--mute);line-height:1.4}
+.tile small.d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile .av{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--c);color:#fff;font:700 17px "Noto Serif",serif}
+.tile[aria-pressed=true]{background:color-mix(in srgb,var(--c,var(--shu)) 14%,var(--card));border-color:var(--c,var(--shu));box-shadow:inset 0 0 0 1px var(--c,var(--shu))}
+.tile[aria-pressed=true] b::after{content:" ✓";color:var(--c,var(--shu))}
+.sk-o{--c:#d9822b}.sk-p{--c:#8a4fc2}.sk-b{--c:#3f7fbf}
+mark{background:var(--warn);color:inherit;border-radius:4px;padding:0 3px}
+mark.bad{background:var(--bad)}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.panel h3{font-size:20px;margin-bottom:8px}
+.bars div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:10px;background:var(--red);border-radius:5px}
+ol.pr li{margin-bottom:8px}
+#loading{padding:30px 0;color:var(--mute)}
+h2{font-size:clamp(24px,3vw,32px);margin:6px 0 12px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.anad{margin-top:10px;border-top:1px dashed var(--line,#ddd);padding-top:8px}
+.anad>summary{cursor:pointer;font-weight:600;color:light-dark(var(--red),#ff8a80)}
+.ana{font-size:14px;line-height:1.55}.ana h4{margin:14px 0 6px;font-size:15px}.ana ul{margin:0;padding-left:18px}.ana li{margin:3px 0}
+.ana .cur{background:var(--warn);border-left:3px solid var(--gold);padding:10px 12px;margin:8px 0;border-radius:6px}.ana .cur p{margin:6px 0 0}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.agrid{grid-template-columns:1fr}}
+.phase{margin:6px 0 10px}.phase .pl{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);margin-bottom:4px}
+.pi{padding:6px 8px;border:1px solid var(--line);border-radius:6px;margin:4px 0;background:var(--card)}.pi .why{font-style:italic}
+.lb{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:9px;margin-right:4px;vertical-align:1px}
+.lb-ok{background:light-dark(#e3f1e6,#173a22);color:light-dark(#1f6b35,#8fe0a8)}.lb-mid{background:light-dark(#fdf1d6,#3d3110);color:light-dark(#8a6100,#f0c560)}.lb-bad{background:light-dark(#fbe1de,#4a1714);color:light-dark(#a12a1d,#ff9a8c)}.lb-own{background:light-dark(#ece7f6,#2a2342);color:light-dark(#4b3a8a,#c4b5ff)}
+.badt{color:light-dark(#a12a1d,#ff9a8c);font-weight:600}.ahs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:760px){.ahs{grid-template-columns:1fr}}.ah{padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:13px}.ah .x{display:block;margin-top:3px;color:var(--mute)}.ah .x b{color:var(--ink,#222)}
+.formb{border:1px solid var(--line);background:light-dark(#fffaf2,#221c17);border-radius:8px;padding:8px 12px;margin:10px 0}.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}.frow{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px}.frow .pl{font-weight:700;font-size:12px;text-transform:uppercase;color:var(--mute);margin-bottom:3px}.fline{margin:8px 0 0;font-size:13.5px}
+.ktabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin:6px 0 14px;position:sticky;top:0;background:var(--bg,#f6f2ea);z-index:5;padding-top:6px}.ktab{font:inherit;font-weight:700;font-size:16px;padding:10px 18px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:var(--card);cursor:pointer;color:var(--mute)}.ktab[aria-selected=true]{background:var(--red);color:#fff;border-color:var(--red)}.ktab span{font-weight:500;font-size:13px}
+@media(max-width:600px){header{padding-block:18px 0}header p{font-size:14px;margin:6px 0 12px}.stats{gap:6px 18px;margin-bottom:12px}.stats b{font-size:21px}.stats span{font-size:12px}
+nav a{padding:10px 9px;font-size:14.5px}.stats{display:none}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:8px 10px}.tile small.d,.tile small.c{display:none}.tile b{font-size:14.5px}
+.trio{gap:6px}.sk{font-size:13px}.fgrid{grid-template-columns:1fr}.ktab{padding:8px 12px;font-size:15px}}
+.ktabs{top:var(--navh)}
+.plan-how{margin:4px 0 14px}.plan-how summary{cursor:pointer;color:var(--red);font-weight:600;font-size:14px}.plan-how p{margin:8px 0 0}
+.tsrc{font-size:13px;color:var(--mute);margin:2px 0 6px}.tsrc summary{cursor:pointer}.tsrc summary b{color:var(--ink)}
+@media(min-width:821px){#planSum{position:sticky;top:calc(var(--navh) + 16px);align-self:start;max-height:calc(100vh - 80px);overflow:auto}}
+
+/* === Tam Quốc theme & a11y pass === */
+@media(max-width:600px){:root{--navh:42px}}
+body{background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 0);background-size:6px 6px}
+header{background:radial-gradient(120% 140% at 0 0,#a8261b,#8c1c13 55%,#5e110b)}
+header h1{font-family:"Noto Serif Display","Noto Serif",serif;letter-spacing:.02em;text-shadow:0 2px 0 rgb(0 0 0/.25)}
+header h1::after{content:"謀定";font:400 .46em "Ma Shan Zheng",serif;color:#fff;background:#b3261c;border:2px solid #f3d9a0;border-radius:4px;padding:.15em .12em;margin-left:.45em;writing-mode:vertical-rl;transform:rotate(-4deg) translateY(-.15em);display:inline-block;line-height:1;vertical-align:middle;text-shadow:none}
+.navbar{background:linear-gradient(#8c1c13,#76170f);border-bottom:2px solid #c9a24a;box-shadow:0 1px 0 #5e110b,0 4px 12px rgb(0 0 0/.25)}
+nav a{padding-block:13px}
+nav a[aria-current=page]{box-shadow:inset 0 3px 0 #c9a24a}
+.tier{border-radius:3px;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.45);font-family:"Noto Serif",serif}
+.tier.t1,.tier.tn,.tile .av,.pick .chip[aria-pressed=true]{color:var(--on-acc)}
+.tile .av{font-family:"Ma Shan Zheng","Noto Serif",serif;font-weight:400;font-size:20px;border-radius:3px;box-shadow:inset 0 0 0 2px color-mix(in srgb,#fff 35%,transparent)}
+.sk-o{--c:light-dark(#b0601a,#f0a55a)}.sk-p{--c:light-dark(#7a3fb2,#c39bf0)}.sk-b{--c:light-dark(#2f6aa8,#86b6ea)}
+.card,.slot,.owned-sum{border-top:3px solid var(--gold);background-image:linear-gradient(180deg,color-mix(in srgb,var(--gold) 7%,transparent),transparent 44px)}
+.ana .cur{border-left:4px double var(--gold)}
+th{border-bottom:2px solid #c9a24a;font-family:"Noto Serif",serif}
+h2{font-family:"Noto Serif Display","Noto Serif",serif}
+h2::after{content:"";display:block;width:64px;height:3px;margin-top:8px;background:linear-gradient(90deg,var(--red),var(--gold))}
+details>summary{min-height:44px;display:flex;align-items:center;gap:6px}
+details>summary::before{content:"▸";display:inline-block;transition:transform .15s;flex:none}
+details[open]>summary::before{transform:rotate(90deg)}
+.anad>summary{border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:color-mix(in srgb,var(--red) 7%,var(--card));color:var(--link)}
+.chip{min-height:40px}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--gold) 24%,var(--card));color:var(--ink);border-color:var(--gold)}
+.ktab{min-height:44px}
+#kien-thuc a{display:inline-block;padding-block:10px}
+.h3s{font-size:20px;margin:22px 0 8px}
+.themebtn{flex:none;margin-left:auto;align-self:center;background:transparent;border:1px solid rgb(255 255 255/.45);color:#fff;border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:17px}
+.navbar .wrap{display:flex;align-items:flex-end;gap:6px}
+#nav{flex:1}
+@media(max-width:600px){nav{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between}nav a{padding:12px 5px;font-size:13.5px}.themebtn{width:32px;height:32px;font-size:15px}}
+
+.cbox{margin-bottom:18px}
+.h4c{font-family:"Noto Serif",serif;font-size:17px;margin:20px 0 6px;color:var(--ink)}
+.ck{display:inline-block;margin:3px 4px 3px 0;padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:13.5px;color:var(--mute)}
+.ck.mine{color:var(--shu);border-color:color-mix(in srgb,var(--shu) 45%,var(--line));font-weight:600}
+.ck small{font-weight:400;color:var(--mute)}
+.cpl{list-style:none;padding:0;margin:0}.cpl li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.cpl .arr{color:var(--gold);font-weight:700;margin:0 4px}
+.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.stc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.stc.ok{border-color:color-mix(in srgb,var(--shu) 50%,var(--line))}
+.stc h4{margin:0 0 2px;font-size:15px}.stc .note{margin:0 0 6px}
+.ckl{margin:4px 0}.ckl>b{display:inline-block;min-width:58px;font-size:12.5px;color:var(--mute);text-transform:uppercase}
+.ctl{display:grid;gap:8px}.ctr{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.ctr .hv{color:var(--shu)}.ctr .hx{color:var(--mute);font-weight:500}
+.rtbl td:first-child{width:34%}
+
+.cpg{display:grid;gap:8px}
+.cpr{display:grid;grid-template-columns:minmax(180px,30%) 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.cpb .note{margin:2px 0 0;font-size:12.5px}
+.cpa .arr{color:var(--gold);font-weight:700;margin-right:6px}
+.cpa .why{color:var(--mute);font-size:12px;margin:0 8px 0 -2px}
+.cpl-l{display:block;margin-top:2px}
+@media(max-width:600px){.cpr{grid-template-columns:1fr}nav a{white-space:nowrap;padding:12px 4px;font-size:13.5px}nav .lg{display:none}}
+.cpa .pair{display:inline-block;white-space:nowrap;max-width:100%}
+
+.opt{display:grid;grid-template-columns:30px 1fr;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.opt.ok{border-color:color-mix(in srgb,var(--shu) 50%,var(--line))}
+.opt .on{font:700 15px "Noto Serif",serif;color:var(--gold);text-align:center;padding-top:4px}
+.why2{font-size:13.5px;margin:3px 0}.why2 .g{color:var(--shu)}
+.opt .orig .ck{opacity:.75}.opt .mine2{margin-top:2px}
+.ckbox{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}.ckbox input{width:20px;height:20px;accent-color:var(--red)}
+.gpairs{margin-top:10px}
+.opt.ok{color:var(--ink);font-weight:400}.opt.ok .note{color:var(--mute);font-weight:400}.opt.ok .why2{color:var(--ink);font-weight:400}
+
+.kitw{margin:8px 0 4px}.kith{margin:4px 0 6px}
+table.kit{width:100%;font-size:13.5px;background:transparent}
+table.kit th,table.kit td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+table.kit thead th{background:transparent;color:var(--mute);font:600 12px "Be Vietnam Pro",sans-serif;text-transform:uppercase;border-bottom:2px solid var(--line)}
+table.kit tbody th{background:transparent;color:var(--ink);font-family:inherit;font-weight:400;border-bottom:1px solid var(--line);width:34%}
+table.kit .x{font-size:12px;color:var(--mute)}
+.kito{margin:6px 0}
+.tcw{margin-top:8px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--gold) 8%,var(--card));border:1px solid var(--line)}
+.tcl{list-style:none;padding:0;margin:4px 0 0}.tcl li{padding:4px 0;border-top:1px dashed var(--line);font-size:13.5px}.tcl li:first-child{border-top:0}
+.tcl .arr{color:var(--gold);font-weight:700}
+
+.seasonsel{align-self:center;flex:none}
+.seasonsel select{min-height:36px;padding:4px 26px 4px 10px;border-radius:999px;background:rgb(255 255 255/.12);color:#fff;border:1px solid rgb(255 255 255/.45);font-weight:700;font-size:14px}
+.seasonsel select option{color:#222;background:#fff}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.snote{margin:14px 0 0;padding:10px 14px;border-radius:10px;border:1px solid var(--gold);background:var(--warn);font-size:14px}
+@media(max-width:600px){.seasonsel select{min-height:32px;font-size:13px;padding:2px 20px 2px 8px}}
+@media(max-width:600px){.themebtn{display:none}.navbar .wrap{gap:4px}nav a{padding:12px 3px;font-size:13px}.seasonsel select{padding:2px 16px 2px 6px;font-size:12.5px}}
+
+.cntabs{position:sticky;top:var(--navh);z-index:6;background:var(--bg);padding:8px 0;margin:10px 0 6px}
+.cn2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}.cn3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cn4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.mile{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:10px 12px;background:var(--card);display:flex;flex-direction:column;gap:2px}.mile b{font:700 18px "Noto Serif",serif}.mile small{color:var(--mute)}
+table.cnt td{vertical-align:top;font-size:14px}table.cnt td .note{font-size:12.5px}
+table.steps td:first-child{width:36px;text-align:center}.khck{width:20px;height:20px;accent-color:var(--shu)}
+tr:has(.khck:checked) td{opacity:.55}
+.khprog{margin:16px 0 0;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--shu) 10%,var(--card));border:1px solid var(--line)}
+.kht h4{margin:0 0 2px;font-family:"Noto Serif",serif}.kchain{font-size:17px}
+.dtp{margin:8px 0}.dtp>summary{gap:10px}
+.flt{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}.flt input[type=search]{flex:1;min-width:200px}
+.hv{color:var(--shu);font-weight:600}.hx{color:var(--ink)}
+@media(max-width:820px){.cn2,.cn3{grid-template-columns:1fr}.cn4{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){nav{display:flex;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;mask-image:linear-gradient(90deg,#000 88%,transparent)}nav::-webkit-scrollbar{display:none}}
+
+/* === v2: nền tranh Tam Quốc + thẻ đội hình dễ đọc === */
+:root{--paper:light-dark(#efe2c6,#120d0a);--card:light-dark(#fffaf0,#1e1712);--gold2:#c9a24a;--lac:#7d1810;
+ --mtn:light-dark(rgb(110 70 40/.16),rgb(201 162 74/.07));--skbg:light-dark(#f6ecd9,#2a221b);--own-bg:light-dark(#e2f1e4,#173323);--own-ink:light-dark(#1d6a39,#8fe0a8)}
+body{background-color:var(--paper);background-image:radial-gradient(ellipse 90% 60% at 50% 0,light-dark(rgb(255 248 230/.7),rgb(140 28 19/.18)),transparent 70%),radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 0);background-size:auto,6px 6px;background-attachment:fixed,scroll}
+body::before{content:"";position:fixed;inset:auto 0 0 0;height:46vh;z-index:-1;pointer-events:none;background:var(--mtn);-webkit-mask:url(assets/mountains.svg) bottom center/cover no-repeat;mask:url(assets/mountains.svg) bottom center/cover no-repeat}
+/* header: tranh sơn thuỷ, thành lầu, quân kỳ */
+header{position:relative;isolation:isolate;padding-block:36px 8px;min-height:320px;display:flex;align-items:flex-end;
+ background:linear-gradient(90deg,rgb(30 5 3/.88) 0,rgb(30 5 3/.72) 45%,rgb(30 5 3/.25) 66%,rgb(30 5 3/0) 80%),linear-gradient(0deg,rgb(20 4 2/.7),transparent 45%),url(assets/hero.svg) center bottom/cover no-repeat,#5e110b}
+header .wrap{width:100%}
+header h1{color:#fbe9c4;font-size:clamp(32px,5vw,56px);text-shadow:0 2px 0 #3a0a07,0 0 24px rgb(0 0 0/.5)}
+header h1::after{background:#b3261c;border-color:#f3d9a0;box-shadow:0 2px 8px rgb(0 0 0/.4)}
+header p{color:#f3e2c0;text-shadow:0 1px 2px rgb(0 0 0/.6);max-width:62ch}
+.kick{display:inline-flex;align-items:center;gap:10px;font:400 18px "Ma Shan Zheng",serif;color:var(--gold2);letter-spacing:.3em;margin-bottom:6px}
+.kick::before,.kick::after{content:"";width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}.kick::after{transform:scaleX(-1)}
+.stats{gap:10px}
+.stats>div{background:rgb(20 4 2/.55);border:1px solid rgb(201 162 74/.55);border-radius:4px;padding:8px 14px;backdrop-filter:blur(2px);box-shadow:inset 0 0 0 3px rgb(20 4 2/.4),inset 0 0 0 4px rgb(201 162 74/.25)}
+.stats b{color:#ffd98a}.stats span{color:#f3e2c0;opacity:1}
+/* navbar sơn mài + viền mây */
+.navbar{background:linear-gradient(#8c1c13,#6a140d);border-bottom:0}
+.navbar::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:url(assets/cloud.svg) repeat-x 0 0/40px 12px,linear-gradient(#5e110b,#4a0d08);pointer-events:none}
+nav a{position:relative;letter-spacing:.01em}
+nav a[aria-current=page]{background:var(--paper);box-shadow:inset 0 3px 0 var(--gold2)}
+main{padding-top:30px}
+/* tiêu đề mục có ấn chữ Hán */
+section>h2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+section>h2::before{content:attr(data-zh);font:400 22px/1 "Ma Shan Zheng",serif;color:#fbe9c4;background:var(--red);width:40px;height:40px;display:grid;place-items:center;border-radius:4px;box-shadow:inset 0 0 0 2px rgb(255 255 255/.25),0 2px 6px rgb(0 0 0/.25);transform:rotate(-3deg);flex:none}
+section>h2::after{flex-basis:100%;margin-top:2px}
+#doi-hinh>h2::before{content:"陣"}#kho>h2::before{content:"庫"}#ke-hoach>h2::before{content:"計"}#tuong>h2::before{content:"將"}#cam-nang>h2::before{content:"典"}#kien-thuc>h2::before{content:"識"}
+/* thẻ đội hình */
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:18px}
+.card{position:relative;border:1px solid color-mix(in srgb,var(--gold2) 40%,var(--line));border-top:3px solid var(--gold2);border-radius:6px;padding:14px;gap:12px;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--gold2) 9%,var(--card)),var(--card) 90px);box-shadow:0 1px 0 rgb(255 255 255/.04) inset,0 6px 18px light-dark(rgb(80 40 10/.10),rgb(0 0 0/.35))}
+.card::before,.card::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--gold2);opacity:.7;pointer-events:none}
+.card::before{left:4px;bottom:4px;border-right:0;border-top:0}.card::after{right:4px;bottom:4px;border-left:0;border-top:0}
+.card.full{border-color:color-mix(in srgb,var(--shu) 55%,var(--line));border-top-color:var(--shu);box-shadow:0 6px 18px light-dark(rgb(30 90 50/.12),rgb(0 0 0/.35))}
+.card .top{justify-content:flex-start;gap:12px;align-items:center}
+.card .ttl{flex:1}
+.card h3{font-size:19px;line-height:1.2}
+.tsub{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.card .tier{display:flex;flex-direction:column;align-items:center;justify-content:center;width:54px;height:54px;padding:0;border-radius:4px;font:700 18px/1 "Noto Serif",serif;background:var(--red);color:#fbe9c4;box-shadow:inset 0 0 0 2px rgb(251 233 196/.6),inset 0 0 0 4px var(--red),inset 0 0 0 5px rgb(251 233 196/.35);transform:rotate(-2deg)}
+.card .tier small{font:600 10px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:3px}
+.card .tier.t1{background:#9a6a12;box-shadow:inset 0 0 0 2px rgb(251 233 196/.6),inset 0 0 0 4px #9a6a12,inset 0 0 0 5px rgb(251 233 196/.35);color:#fff4d6}
+.card .tier.tn{background:var(--mute);box-shadow:none;color:var(--on-acc)}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.bd{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--card)}
+.bd-ok{color:var(--own-ink);background:var(--own-bg);border-color:transparent}
+.bd-mid{color:light-dark(#8a6100,#f0c560);background:light-dark(#fdf1d6,#3d3110);border-color:transparent}
+.bd-no{color:light-dark(#a12a1d,#ff9a8c);background:light-dark(#fbe1de,#4a1714);border-color:transparent}
+.bd-cp i{display:inline-block;width:34px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--shu) var(--p),color-mix(in srgb,var(--mute) 30%,transparent) var(--p))}
+/* khối tướng */
+.trio{gap:8px}
+.trio{grid-template-columns:1fr!important}
+.card .h{border-top:0;padding:8px 10px;border-radius:6px;border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));background:linear-gradient(90deg,color-mix(in srgb,var(--c) 13%,var(--card)),var(--card) 45%);display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px;align-items:start}
+.hh{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.hs{display:flex;flex-direction:column;gap:5px}
+.av{flex:none;width:38px;height:38px;border-radius:4px;display:grid;place-items:center;background:var(--c);color:light-dark(#fff,#140f0b);font:400 17px/1 "Ma Shan Zheng","Kaiti SC","STKaiti",serif;box-shadow:inset 0 0 0 2px color-mix(in srgb,#fff 35%,transparent)}
+.av.av3{font-size:13px;letter-spacing:-.05em}
+.card .h .n{font-size:15px;line-height:1.2}
+.card .h small{font-size:12px;color:var(--c);font-weight:600}
+.card .h.miss{border-style:dashed;background:var(--card);opacity:.92}
+.card .h.miss .av{filter:grayscale(1);opacity:.55}
+.lack{color:light-dark(#a12a1d,#ff9a8c)}
+.skm{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.skp{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.25;padding:5px 7px;border-radius:5px;background:var(--skbg);border:1px solid var(--line);border-left:3px solid var(--q,var(--line));color:var(--ink);font-weight:500}
+.skrow{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 2px}.skrow .skp{display:inline-flex}
+.skp.q-o{--q:light-dark(#c8701f,#f0a55a)}.skp.q-p{--q:light-dark(#8a4fc2,#c39bf0)}.skp.q-b{--q:light-dark(#2f6aa8,#86b6ea)}
+.skp .sn{flex:1}
+.skp i{font-style:normal;font-size:11.5px;color:var(--mute);font-weight:600;white-space:nowrap}
+.skp.own{background:var(--own-bg);border-color:color-mix(in srgb,var(--shu) 40%,transparent);color:var(--own-ink);font-weight:700}
+.skp.own .sn::after{content:" ✓"}
+.ty,.legend .ty{flex:none;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:3px;font:400 12px/1 "Ma Shan Zheng","Kaiti SC",serif;background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}
+.skp.own .ty{background:color-mix(in srgb,var(--shu) 22%,transparent);color:var(--own-ink)}
+.skn{font-size:13px;color:var(--mute);font-style:italic}
+.ska{margin:0;font-size:12.5px;line-height:1.4;color:var(--mute)}
+.ska b{font-weight:600;color:var(--ink)}
+.ska .ok{color:var(--own-ink)}
+details.more{border-top:1px dashed color-mix(in srgb,var(--gold2) 45%,var(--line));padding-top:2px}
+details.more>summary .note{font-weight:400;font-size:12.5px}
+.srcl{margin:4px 0 0}
+.var{background:color-mix(in srgb,var(--ink) 3%,transparent);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-top:10px}
+.vh>div{border-top:3px solid var(--c,var(--line));padding-top:6px}
+#cnt{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.legend{display:inline-flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px}
+.lg-i{display:inline-flex;align-items:center;gap:5px}.lg-i i{font-style:normal;font-weight:700}
+.skp.demo{padding:1px 7px;font-size:12px}
+/* panel & bảng ăn theo giấy cổ */
+.panel,.slot,.owned-sum{border-radius:6px;border-color:color-mix(in srgb,var(--gold2) 35%,var(--line))}
+.tile{border-radius:6px}
+input[type=search],select,textarea{border-radius:6px;border-color:color-mix(in srgb,var(--gold2) 30%,var(--line))}
+.btn{border-radius:6px}
+.btn.pri{background:linear-gradient(#a8261b,#7d1810);border-color:#5e110b;box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 2px 6px rgb(94 17 11/.3)}
+footer.band{padding-block:28px;text-align:center;color:var(--mute);font-size:13px}
+footer .seal{font:400 22px "Ma Shan Zheng",serif;color:var(--red);letter-spacing:.3em}
+@media(max-width:560px){
+ header{min-height:260px;padding-block:26px 4px;background:linear-gradient(0deg,rgb(30 5 3/.85) 10%,rgb(30 5 3/.35) 60%,rgb(30 5 3/.2)),url(assets/hero.svg) 30% bottom/cover no-repeat,#5e110b}
+ .kick{font-size:15px}
+ .card{padding:12px}
+ .card .h{grid-template-columns:minmax(0,7.4em) minmax(0,1fr);gap:8px}
+ .av{width:32px;height:32px;font-size:15px}.av.av3{font-size:11px}
+ .card .tier{width:46px;height:46px;font-size:16px}
+ section>h2::before{width:34px;height:34px;font-size:19px}
+}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-2px)}}
+
+/* chân dung tướng (desktop) */
+.av.pic{padding:0;overflow:hidden;background:color-mix(in srgb,var(--c) 40%,#1a1410)}
+.av.pic img,.pt img{display:block;width:100%;height:100%;object-fit:cover}
+.card .av.pic{width:72px;height:90px;border-radius:5px;box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 70%,var(--gold2)),0 3px 8px rgb(0 0 0/.35)}
+.card .h:has(.av.pic){grid-template-columns:76px minmax(0,1fr)}
+.card .h:has(.av.pic) .hh{gap:5px}
+.card .h:has(.av.pic) .hh>div{min-width:0}
+.card .h:has(.av.pic) .n{font-size:14px}
+.card .h:has(.av.pic) small{font-size:11.5px;line-height:1.3;display:block}
+.tile .av.pic{width:48px;height:60px;border-radius:6px;box-shadow:0 0 0 1px var(--c)}
+.tile[aria-pressed=false] .av.pic img{filter:saturate(.55)}
+.prof-pt{float:right;width:150px;height:188px;margin:0 0 10px 14px;border-radius:8px;overflow:hidden;border:2px solid var(--gold2);box-shadow:0 6px 18px rgb(0 0 0/.4)}
+.portc{font-size:12px;color:var(--mute)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="kick">三國 · 謀定天下</div>
+  <h1>Thư viện đội hình Mưu Định</h1>
+  <p>Gộp từ 5 nguồn về Tam Quốc Mưu Định Thiên Hạ, mùa S1 (thêm S2, S3 bản Trung để chuẩn bị mùa mới). Đánh dấu tướng và chiến pháp bạn đang có, rồi lọc đội hình xây được và tự xếp nhiều đội không trùng tướng, không trùng chiến pháp.</p>
+  <div class="stats" id="stats"></div>
+ </div>
+</header>
+<div class="navbar band"><div class="wrap">
+  <nav id="nav">
+   <a href="#doi-hinh">Đội hình</a>
+   <a href="#kho">Kho<span class="lg"> của tôi</span></a>
+   <a href="#ke-hoach">Kế hoạch</a>
+   <a href="#tuong">Tướng<span class="lg"> &amp; tier</span></a>
+   <a href="#cam-nang">Cẩm nang</a>
+   <a href="#kien-thuc">Kiến thức</a>
+  </nav><label class="seasonsel"><span class="sr-only">Mùa</span><select id="season" aria-label="Chọn mùa"><optgroup label="Cơ bản"><option value="1">S1</option><option value="2">S2</option><option value="3">S3</option></optgroup><optgroup label="Quốc tế"><option value="W1">W1 · S4</option><option value="W2">W2 · S5</option><option value="W3">W3 · S6</option><option value="W4">W4 · S7</option></optgroup><optgroup label="Bản Trung"><option value="CN-S4a">S4 Hưng Hán</option><option value="CN-S4b">S4 Nam Quận</option><option value="CN-S5">S5 Nghiệp Chú</option><option value="CN-S11">S11</option><option value="CN-S12">S12</option><option value="CN-S13">S13</option><option value="CN-S15">S15</option><option value="CN-S15b">S15 đồng thời</option><option value="CN-S16">S16</option><option value="CN-S17">S17</option><option value="CN-S18">S18</option><option value="CN-S19">S19</option></optgroup><optgroup label="Vương Nghiệp"><option value="VN-CD">Chu Du</option><option value="VN-TT">Toàn Tướng</option></optgroup></select></label><button class="themebtn" id="themeBtn" aria-label="Đổi giao diện sáng/tối" title="Sáng / tối">☾</button>
+</div></div>
+<main class="band">
+<div class="wrap"><p id="seasonNote" class="snote" hidden></p></div><div class="wrap">
+ <div id="loading">Đang tải dữ liệu đội hình…</div>
+
+ <section id="doi-hinh" hidden>
+  <h2>Đội hình</h2>
+  <div class="owned-sum" id="ownSum"></div>
+  <div class="bar">
+   <input type="search" id="q" placeholder="Tìm tướng, chiến pháp, tên đội… (vd: Tôn Kiên, Bát Chiến)">
+   <select id="fHave" aria-label="Theo kho tướng">
+    <option value="all">Tất cả đội hình</option>
+    <option value="3">Tôi có đủ 3 tướng</option>
+    <option value="2">Thiếu tối đa 1 tướng</option>
+    <option value="full">Đủ cả tướng và chiến pháp</option>
+   </select>
+   <select id="fTier" aria-label="Tier">
+    <option value="9">Mọi tier</option><option value="0.3">T0 – T0.3</option><option value="0.5">Đến T0.5</option><option value="1">Đến T1</option>
+   </select>
+   <select id="fPur" aria-label="Mục đích">
+    <option value="">Mọi mục đích</option><option>PvP</option><option>Khai hoang</option><option>Dùng chung</option>
+   </select>
+  </div>
+  <div class="bar"><span class="note">Nguồn:</span><div class="seg" id="fSrc"></div></div>
+  <p class="note" id="cnt"></p>
+  <div class="grid" id="list"></div>
+  <p><button class="btn" id="more" hidden>Xem thêm</button></p>
+ </section>
+
+ <section id="kho" hidden>
+  <h2>Kho của tôi</h2>
+  <p class="note">Bấm để đánh dấu tướng và chiến pháp học được bạn đang có. Mỗi chiến pháp chỉ có 1 bản, nên khi xếp nhiều đội thư viện sẽ không cho dùng trùng. Kho lưu trong trình duyệt này; lần đầu đã nạp sẵn kho bạn gửi ngày 21/12.</p>
+  <details class="panel" style="margin-bottom:16px"><summary>Dán nhanh danh sách tướng hoặc chiến pháp</summary>
+   <textarea id="paste" placeholder="Ví dụ: Tôn Kiên, Tôn Quyền, dai kieu, Bát Chiến, ne tranh nhue khi"></textarea>
+   <div class="bar" style="margin-top:8px">
+    <button class="btn pri" id="pasteGo">Thêm vào kho</button>
+    <button class="btn" id="clearAll">Xoá hết kho</button>
+    <span class="note" id="pasteMsg"></span>
+   </div>
+  </details>
+  <div class="ktabs" role="tablist"><button class="ktab" role="tab" data-ktab="H" aria-selected="true">Tướng <span id="kTabH"></span></button><button class="ktab" role="tab" data-ktab="S" aria-selected="false">Chiến pháp <span id="kTabS"></span></button></div>
+  <div id="khoH">
+  <h3 class="sub">Tướng <span class="note" id="hCount"></span></h3>
+  <div class="bar"><input type="search" id="hq" placeholder="Tìm tướng"><div class="seg" id="hfOwn"></div></div>
+  <div class="bar"><div class="seg" id="hfFac"></div><div class="seg" id="hfTr"></div></div>
+  <div class="tiles" id="heroGrid"></div>
+  </div>
+  <div id="khoS" hidden>
+  <h3 class="sub">Chiến pháp <span class="note" id="sCount"></span></h3>
+  <div class="bar"><input type="search" id="sq" placeholder="Tìm chiến pháp hoặc hiệu ứng (vd: hồi quân, Hết Kế)"><div class="seg" id="sfOwn"></div><label class="note"><input type="checkbox" id="vnOnly"> Chỉ chiến pháp đã ghi nhận ở bản Việt S1</label></div>
+  <div class="bar"><div class="seg" id="sfTy"></div><div class="seg" id="sfQ"></div></div>
+  <div class="bar"><div class="seg" id="sfSp"></div></div>
+  <div class="tiles" id="skGrid"></div>
+  </div>
+ </section>
+
+ <section id="ke-hoach" hidden>
+  <h2>Kế hoạch đội</h2>
+  <p class="note">Mỗi tướng và mỗi chiến pháp chỉ ở một đội. Đội 1 là bộ có tier cao nhất bạn ráp được, các đội sau giảm dần.</p>
+  <details class="plan-how note"><summary>Cách thư viện chọn và xếp đội</summary><p>Mỗi tướng và mỗi chiến pháp chỉ ở một đội. Thư viện xếp theo <b>tier trước</b>: mỗi bộ 3 tướng có <b>tier đồng thuận</b>: mỗi nguồn góp tier tốt nhất của nó cho bộ đó (một nguồn chỉ tính một lần dù có nhiều biến thể), rồi lấy trung bình có trọng số: Doc tổng hợp S1 và Excel ×1, bài viết ngoài ×0,9, sgmdtx ×0,8, lubo ×0,6, tier tướng của Doc 2 ×0,5. Bộ chỉ có ít nguồn bị cộng thêm độ bất định (0,25 chia số nguồn), nên đội được nhiều nguồn cùng khen đứng vững hơn. Tier quyết định trước tiên: đội 1 là bộ tier cao nhất bạn ráp được, rồi lần lượt xuống. Đội phải thay 1 tướng cùng phe bị trừ 0,3 (khoảng một bậc tier), vì thiếu tướng gốc thì không còn giữ được tier của bộ gốc. Độ khớp chiến pháp chỉ dùng để chọn giữa các đội gần bằng tier. Thư viện chọn bộ khung mạnh nhất bạn có tướng, gán chiến pháp gốc nếu bạn có, còn thiếu thì tự thay bằng chiến pháp phù hợp trong kho (ưu tiên chiến pháp thay thế mà nguồn ghi, rồi chiến pháp tướng đó hay mang, rồi cùng loại và chuyên môn). Có thể thêm hoặc bỏ đội từ tab Đội hình.</p></details>
+  <div class="bar">
+   <button class="btn pri" id="auto">Tự xếp 5 đội từ kho</button>
+   <button class="btn" id="planClear">Xoá kế hoạch</button>
+  </div>
+  <div class="two">
+   <div class="plan" id="plan"></div>
+   <div class="panel" id="planSum"></div>
+  </div>
+ </section>
+
+ <section id="tuong" hidden>
+  <h2>Tướng &amp; tier</h2>
+  <div class="two">
+   <div>
+    <p class="note">Bảng phân hạng tướng S1 theo tài liệu "Meta List Mưu Định Thiên Hạ". Tên viền xanh là tướng bạn có. Bấm một tướng để xem hồ sơ.</p>
+    <div class="scroll"><table class="tl stack" id="tierTbl"></table></div>
+    <h3 style="margin:22px 0 8px;font-size:20px">Tướng cốt lõi</h3>
+    <div class="scroll"><table class="stack" id="coreTbl"></table></div>
+   </div>
+   <div class="panel" id="prof"></div>
+  </div>
+ </section>
+
+ <section id="cam-nang" hidden>
+  <h2>Cẩm nang Mưu Định Thiên Hạ</h2>
+  <p class="note">Tổng hợp từ <a href="https://docs.google.com/spreadsheets/d/1op4Z6crMwNucjKk2oYS93L4JZQYp1fPyx4HEkJcBYhE/edit" target="_blank" rel="noopener">Cẩm nang đội hình toàn mùa giải &amp; kịch bản của Kim Hạo</a> (593 đội, bản 21/12/2026), đối chiếu với các nguồn khác của thư viện. 593 đội đã được đưa vào tab Đội hình theo từng mùa.</p>
+  <div class="chips cntabs" id="cnTabs" role="group" aria-label="Mục cẩm nang"></div>
+  <div id="cnBody"></div>
+ </section>
+ <section id="kien-thuc" hidden>
+  <h2>Kiến thức &amp; nguồn</h2>
+  <div class="panel cbox">
+   <h3>Chiến pháp và combo</h3>
+   <p class="note">Phân loại chiến pháp theo vai trò và ghép cặp "đặt trạng thái → ăn theo" từ mô tả chiến pháp, rồi tìm đội trong các nguồn dùng đúng cặp đó. Đây là suy luận tự động từ mô tả, nên đọc kèm phần Phân tích của từng đội.</p>
+   <div id="combo"></div>
+  </div>
+  <div class="two">
+   <div>
+    <h3 style="font-size:20px;margin-bottom:8px">Trận pháp</h3>
+    <p class="note">Mỗi nguồn dịch tên trận khác nhau. Thư viện gộp về một tên chuẩn.</p>
+    <div class="scroll"><table class="stack" id="formTbl"></table></div>
+    <h3 class="h3s">Thuật ngữ, trạng thái và thế trận</h3>
+    <p class="note">Dịch từ bảng từ khoá của sgmdtx.com. Phần thế trận nói về số tướng đứng hàng trước.</p>
+    <div class="scroll"><table class="stack" id="gloss"></table></div>
+    <h3 class="h3s">Nguyên tắc xếp đội</h3>
+    <ol class="pr" id="rules"></ol>
+   </div>
+   <div>
+    <div class="panel" style="margin-bottom:16px">
+     <h3>Bộ khung tham khảo</h3>
+     <div id="sys"></div>
+    </div>
+    <div class="panel">
+     <h3>Nguồn dữ liệu</h3>
+     <ul id="srcs"></ul>
+     <p class="note">Dữ liệu sgmdtx.com là tiếng Trung, đã đối chiếu chữ Hán sang tên Việt theo danh mục lubo.vn. Tier và nhận xét là của từng nguồn, có lúc khác nhau.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+</div></main>
+<footer class="band"><div class="seal">謀定而後動</div><p>Mưu định rồi mới hành động · Thư viện cộng đồng, không liên kết với nhà phát hành. Ảnh tướng: lubo.vn.</p></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().trim();
+const SRC={kh:'Cẩm nang Kim Hạo',doc1:'Tổng hợp S1 (Doc 1)',xlsx:'Bảng Excel 25 đội',lubo:'lubo.vn',sg:'sgmdtx.com',};
+const FACC={'Ngụy':'var(--wei)','Thục':'var(--shu)','Ngô':'var(--wu)','Quần':'var(--qun)'};
+const WILD='Pháp Sư Bất Kỳ';
+const TIERS=[
+ ['T0',['Gia Cát Lượng','Chu Du','Mã Siêu','Triệu Vân','Quan Vũ','Trương Phi','Trương Giác','Tôn Thượng Hương','Lữ Bố','Hoàng Trung','Quách Gia'],['Đổng Trác','Viên Thiệu','Điêu Thuyền','Tào Tháo','Tôn Quyền','Hoàng Cái'],['Đại Kiều','Lưu Bị']],
+ ['T0.3',['Tôn Sách','Hạ Hầu Uyên','Trình Dục','Trương Cáp','Trương Bảo','Bàng Đức','Thái Sử Từ','Lý Nho','Lữ Mông','Cam Ninh','Điển Vi'],['Hạ Hầu Đôn','Từ Thịnh','Trình Phổ','Chu Thương','Tào Nhân'],['Đặng Ngải','Hoàng Nguyệt Anh','Thái Văn Cơ','Lỗ Túc','Tiểu Kiều','Hoa Đà']],
+ ['T0.5',['Hứa Chử','Trương Liêu','Vu Cấm'],['Từ Hoảng'],['Tuân Úc','Chân Lạc','Trâu Thị']],
+ ['T0.8 – T1',['Tôn Kiên','Nhan Lương','Văn Xú','Hoa Hùng','Từ Thứ','Quan Bình','Tào Chân','Tào Chương'],[],[]]];
+const CORE=[['Gia Cát Lượng','Thục · Cung/Thương','Tướng Trí chống chịu mạnh nhất, đứng trước hay sau đều được.'],['Chu Du','Ngô · Cung','Phối hợp trạng thái tiêu cực, sát thương bùng nổ rất cao.'],['Đổng Trác','Quần · Thuẫn','Làm DPS chính hoặc tank, gánh team mạnh nhất.'],['Điêu Thuyền','Quần · Cung','Khống chế nặng, sát thương đều cả trận.'],['Mã Siêu','Thục · Kỵ','Binh đao áp đảo, đánh thường rất mạnh, một trong những tướng dùng chiến pháp Đột Kích khoẻ nhất S1.'],['Triệu Vân','Thục · Kỵ/Thuẫn','Vừa được buff, sát thương cao và tạo meta né tránh liên hoàn.'],['Tôn Quyền','Ngô · Thương/Cung','Vua dễ kiếm: sát thương Trí mạnh, giảm chỉ số địch, buff đội.'],['Tào Tháo','Ngụy · Thuẫn/Kỵ','Vua dễ kiếm: giảm sát thương cho đội, hồi máu theo Thống/Trí, ghép được rất nhiều đội.'],['Lưu Bị','Thục · Thuẫn/Kỵ','Ông hoàng hồi phục, buff Thống cả đội, xoá 1 trạng thái bất lợi.'],['Quan Vũ','Thục · Thuẫn/Kỵ','Ngũ Hổ, dồn sát thương binh đao tốt, được F2P ưa chuộng.'],['Trương Phi','Thục · Thuẫn/Kỵ','Ngũ Hổ, giống Quan Vũ nhưng khai hoang cho người mới tốt hơn.']];
+const FORMS=[['Cánh Cung (箕形)','Các nguồn còn gọi: Cơ Hình, Hình Nia','1 trước, 2 sau. Trước giảm 6% sát thương nhận, sau +12% sát thương. Thông dụng nhất trong dữ liệu (đa số đội Cung/Thuẫn chuẩn).'],
+ ['Cánh Nhạn (雁形)','Các nguồn còn gọi: Nhạn Hình','2 trước (mỗi tướng 40% bị nhắm), 1 sau (20%). Trước +20 Thống, sau +15% sát thương.'],
+ ['Mũi Dùi (锥形)','Các nguồn còn gọi: Trùy Hình','1 trước (60% bị nhắm), 2 sau. Trước +16% sát thương, sau giảm 5% sát thương nhận.'],
+ ['Vảy Cá (鱼鳞)','Các nguồn còn gọi: Ngư Lân','1 trước (60% bị nhắm), 2 sau. Trước +12% Né Tránh, sau +8% Hội Tâm và Kỳ Mưu.'],
+ ['Vuông Tròn (方圆)','Các nguồn còn gọi: Phương Viên; bản Trung có trận Phong Thi tương tự, đã gộp vào đây','2 trước chia đòn, 1 sau. Trước giảm 5% sát thương nhận, sau +40% tỉ lệ Liên Kích. Hay dùng cho đội Kỵ/Cung nữ tướng (Điêu Thuyền, Chân Lạc, Tôn Thượng Hương).'],
+ ['Hàng Ngang (一字)','Các nguồn còn gọi: Nhất Tự, Hình Nhất Trận','Cả 3 đứng hàng trước, giảm 8% sát thương nhận. Có từ đầu game.']];
+const RULES=['Đội đạt chuẩn T0–T1 khi tổng sát thương vượt khoảng 30.000 lính trong đa số trận. Khi đủ sát thương, độ ổn định là ưu tiên số một.',
+ 'Thứ tự kích hoạt: Chỉ huy → Bị động → Chủ động/Đột kích. Chỉ huy và Bị động luôn kích hoạt (100%), còn Chủ động/Đột kích chỉ 30–60% nên có thể hụt.',
+ 'Chiến pháp hồi máu được ưu tiên rất cao, nhất là loại kèm giải hiệu ứng tiêu cực, để không bị khống chế ngắt sát thương.',
+ 'Chiến pháp tăng chỉ số mình hoặc giảm chỉ số địch tạo lợi thế lớn khi PK.',
+ 'S1 rất hiếm chiến pháp giảm sát thương: Né Tránh Nhuệ Khí (Tị Kỳ Nhuệ Khí), Đúc Giáp Hạ Khiên (Chú Giáp Tiêu Qua), Bóc Lột Tàn Nhẫn (Hoành Chinh Bạo Liễm, cần địch có hiệu ứng bất lợi). Ba chiến pháp này gần như đội nào cũng tranh.',
+ 'Tướng đứng hàng trước (tank) được ưu tiên tăng mạnh. Tướng có chiến pháp Chỉ huy cũng được ưu tiên.',
+ 'Xếp 3 tướng cùng phe và cùng binh chủng ngày càng quan trọng. Duyên chỉ cần 2 tướng là kích hoạt; 3 vua Tào Tháo, Lưu Bị, Tôn Quyền có duyên vua theo nước.',
+ 'Tướng kiểu khiêu khích/mị hoặc (đổi máu lấy sát thương) như Hoàng Cái, Chân Lạc bị giảm ưu tiên từ các mùa PK về sau.',
+ 'Võ đài: sát thương giảm khoảng 20%, độ trâu tăng khoảng 20% so với chiến trường thật.',
+ 'Mỗi chiến pháp học thêm chỉ gắn cho một tướng một lúc. Khi dựng 3–5 đội, đội "thần bài" là đội không tranh chiến pháp chủ lực với các đội chính (ví dụ Chu Du – Tôn Quyền – Tiểu Kiều).'];
+const SYS=[['T0','Thiên Hạ Giáo/Cung','Hoàng Cái hoặc Chu Thái + Chu Du + Tôn Quyền','Mạnh nhất S1, rush khai hoang từ cấp 20.'],
+ ['T0','Tài Năng Xứng Đôi','Gia Cát Lượng + Hoàng Nguyệt Anh + Triệu Vân/Hoàng Trung/Mã Siêu','Duyên 2 tướng; Lượng tank trước, hai tướng còn lại mang hồi máu, giải hiệu ứng, sát thương binh đao.'],
+ ['T0','Hội Vườn Đào','Lưu Bị + Trương Phi + Quan Vũ','Thân thiện F2P, dùng được 4–5 mùa. Phi, Vũ có ở sự kiện nạp nhẹ đầu game.'],
+ ['T0','Ngũ Hổ Thượng Tướng','Triệu Vân, Quan Vũ, Trương Phi, Hoàng Trung, Mã Siêu','F2P: Phi, Vũ dễ kiếm; ba tướng còn lại tuỳ may.'],
+ ['T0','Hổ Vệ Thần Uy','Tào Tháo + Hứa Chử + Điển Vi','Full Ngụy: Tháo buff, Điển Vi DPS chính, Hứa Chử hỗ trợ hồi máu.'],
+ ['T0','Ngũ Đại Mưu Thần','S1 dùng Tào Tháo + Quách Gia + Tuân Du','Quách Gia DPS chính, Tuân Du DPS phụ và hồi máu.'],
+ ['T0','Zalo 3 Họ','Đổng Trác + Điêu Thuyền + Lữ Bố','Đổng Trác tank, Điêu Thuyền khống chế, Lữ Bố DPS.'],
+ ['T0.3','Hổ Thần Đông Ngô','Cam Ninh + Thái Sử Từ + Chu Thái/Trình Phổ',''],
+ ['T0.3','Vua Lỳ Đòn','Đặng Ngải + Hạ Hầu Đôn + 1 tướng','Chống đội binh đao rất tốt, vua phản đòn.'],
+ ['T0.3','Cặp Đôi Hoàn Cảnh','Viên Thiệu + Đổng Trác + Điêu Thuyền/Bàng Đức/Thái Văn Cơ','Dễ kiếm nhất: Văn Cơ free ở nhiệm vụ chương 6, Điêu Thuyền điểm danh. Vua khai hoang dưới cấp 20.'],
+ ['T0.3','Song Kiều Chi Nữ','Đại Kiều + Tiểu Kiều + Chu Du/Tôn Quyền/Tôn Thượng Hương/Tôn Sách/Cam Ninh/Thái Sử Từ','Dễ kiếm từ thẻ tháng.'],
+ ['T0.3','Tham Thì Thâm','Lý Nho + Gia Cát Lượng + trợ thủ bất kỳ','Lượng đứng trước; không có Lượng thì thay Triệu Vân.']];
+const SRCL=[['TapTap: 阵法有什么用 (tác dụng các trận)','https://www.taptap.cn/moment/531465101195084559','Số tướng hàng trước/sau và thưởng của từng trận'],['52pk: S1 最强五队总结 (Top 5 đội S1)','https://www.52pk.net/news/mljp3151.html','Xếp hạng 5 hệ đội S1, dùng làm nguồn tier ngoài'],['Tencent News: 5 đội S1 khuyên dùng','https://news.qq.com/rain/a/20240628A0AN3600','Đánh giá T0 cho Đồng Tước Cung, tỉ lệ thắng giữa các đội'],['Tổng hợp đội hình mạnh S1 (Google Doc)','https://docs.google.com/document/d/15giREzX8-fR0Alp2pCqFw_E2lINEuW0Q34JNr7mmajE/edit','20 đội, đủ chiến pháp, binh thư, cộng điểm, binh chủng'],
+ ['Meta List Mưu Định Thiên Hạ (Google Doc)','https://docs.google.com/document/d/1kJdYYYJdIPqjlG4Mpmx8aRoESZG-7S5PFAY2RB8BJQ4/edit','tier list tướng, trận pháp, nguyên tắc, bộ khung'],
+ ['sgmdtx.com – 阵容','https://www.sgmdtx.com/zhenfa/?tx=0&sj=1','49 đội áp dụng S1 (site có 375 đội các mùa)'],
+ ['lubo.vn – Lineups S1','https://lubo.vn/games/three-kingdoms-battle-for-the-world/lineups?season=S1','209 đội S1, bản Việt và bản Trung'],
+ ['lubo.vn – Tướng, Chiến pháp','https://lubo.vn/games/three-kingdoms-battle-for-the-world/skills','danh mục 109 tướng, 140 chiến pháp (mô tả, loại, phẩm chất) dùng cho Kho của tôi'],
+ ['lubo.vn – Chân dung tướng','https://lubo.vn/games/three-kingdoms-battle-for-the-world/heroes','ảnh chân dung tướng (chỉ hiện trên máy tính), bản quyền thuộc lubo.vn'],
+ ['Hướng dẫn đội hình (Excel)','https://docs.google.com/spreadsheets/d/10gf1N3CPEqQa6ET0ABtGwG3jUlray3qp/edit','25 đội meta, kèo đấu, chiến pháp thay thế'],['sgmdtx.com: trang tướng và chiến pháp','https://www.sgmdtx.com/wujiang/','Chỉ số gốc, vai trò, duyên tướng, mô tả tự mang, bảng thuật ngữ trạng thái và thế trận (đã dịch)'],['PP助手: tổng hợp thao lược vàng','https://wap.pp.cn/news/470452.html','Hiệu ứng thao lược vàng riêng của từng tướng (tóm tắt, diễn đạt lại)']];
+
+let L=[],FAC={},G=[],ALLH=[],HCAT=[],SCAT=[],BD=[];const ANA={};const HCI={},SCI={};
+const SEEDH='Đại Kiều,Tiểu Kiều,Chu Du,Tôn Sách,Từ Thịnh,Hoàng Cái,Lữ Mông,Thái Sử Từ,Lưu Bị,Trương Phi,Hoàng Nguyệt Anh,Hoàng Trung,Quách Gia,Tuân Úc,Vu Cấm,Hạ Hầu Uyên,Đổng Trác,Thái Văn Cơ,Trương Lương,Nhan Lương';
+const SEEDS='Thanh Nang Cấp Cứu,Uy Danh Hiển Hách,Vạch Đường Chỉ Lối,Đánh Bất Ngờ,Trảm Tướng Đoạt Cờ,Lập Kế,Phá Trận Giải Vây,Khéo Lập Thiên Tai,Dùng Mưu Ly Gián,Phá Quân Đánh Địch,Vườn Không Nhà Trống,Phá Đê Diệt Địch,Một Kế Quyết Thắng,Uống Rượu Ca Hát,Bó Tay Bất Lực,Tập Kích Thần Tốc,Hỏa Vũ,Dựng Cờ Khởi Nghĩa,Cuồng Phong Diệt Địch,Bày Mưu Tính Kế,Không Thể Ngăn Chặn,Hết Lòng Tương Trợ,Hiền Tài Phò Tá,Thần Linh Giúp Sức,Nói Cười Diệt Địch,Dáng Vẻ Dũng Mãnh,Thu Quân Nghỉ Ngơi,Như Tắm Gió Xuân,Chiến Dưỡng Chiến,Nhìn Người Chọn Thế,Né Tránh Nhuệ Khí,Đúc Giáp Hạ Khiên,Dùng Mưu Chiến Thắng,Văn Trị Võ Công,Thiết Kỵ Càn Quét,Bắn Kích Viên Môn,Phá Đội Hình Địch,Đột Kích Giữa Trận';
+let mysk=new Set();
+let owned=new Set(),plan=[],src=new Set(Object.keys(SRC)),shown=60,LALL=[],PLANS={};
+let SEASON='1';try{SEASON=localStorage.getItem('tqc-season')||'1'}catch(e){}
+try{const o=localStorage.getItem('tqc-owned'),k=localStorage.getItem('tqc-skills');owned=new Set((o?JSON.parse(o):SEEDH.split(',')).map(n=>String(n).normalize('NFC')));mysk=new Set((k?JSON.parse(k):SEEDS.split(',')).map(n=>String(n).normalize('NFC')));PLANS=JSON.parse(localStorage.getItem('tqc-plans')||'{}');if(!PLANS['1'])PLANS['1']=JSON.parse(localStorage.getItem('tqc-plan')||'[]');plan=PLANS[SEASON]||[]}catch(e){owned=new Set(SEEDH.split(','));mysk=new Set(SEEDS.split(','))}
+const save=()=>{try{localStorage.setItem('tqc-owned',JSON.stringify([...owned]));localStorage.setItem('tqc-skills',JSON.stringify([...mysk]));PLANS[SEASON]=plan;localStorage.setItem('tqc-plans',JSON.stringify(PLANS));localStorage.setItem('tqc-season',SEASON)}catch(e){}};
+const has=n=>n===WILD||owned.has(n);
+const facOf=n=>FAC[n]||'';
+const col=n=>FACC[facOf(n)]||'var(--mute)';
+const tcls=v=>v==null?'tn':v>=0.8?'t1':'';
+const splitSk=s=>String(s).split(/\s*\/\s*/).map(x=>x.trim()).filter(Boolean);
+
+function group(){
+ const m=new Map();
+ for(const x of L){
+  const k=x.heroes.map(h=>h.n).slice().sort().join('|');
+  if(!m.has(k))m.set(k,{k,heroes:x.heroes.map(h=>h.n),items:[]});
+  m.get(k).items.push(x);
+ }
+ G=[...m.values()];
+ for(const g of G){
+  g.best=Math.min(...g.items.map(x=>x.tv??9));
+  g.srcs=[...new Set(g.items.map(x=>x.src))];
+  g.names=[...new Set(g.items.map(x=>x.name).filter(Boolean))];
+  g.freq={};
+  g.opt={};
+  for(const n of g.heroes){const f={},o=new Set();for(const x of g.items){const h=x.heroes.find(y=>y.n===n);if(!h)continue;for(const s of h.sk||[])for(const p of splitSk(s))f[p]=(f[p]||0)+1;(h.opt||[]).forEach(s=>o.add(s))}g.freq[n]=Object.entries(f).sort((a,b)=>b[1]-a[1]);g.opt[n]=[...o]}
+  g.text=fold([g.k,g.names.join(' '),g.items.map(x=>x.note+' '+x.heroes.map(h=>(h.sk||[]).join(' ')+' '+(h.alt||'')+' '+(h.opt||[]).join(' ')+' '+(h.own||'')).join(' ')).join(' ')].join(' '));
+ }
+}
+function ownCount(hs){return hs.filter(has).length}
+
+function renderStats(){
+ const full=G.filter(g=>ownCount(g.heroes)===3).length;
+ $('stats').innerHTML=[[L.length,'đội hình'],[G.length,'bộ 3 tướng khác nhau'],[ALLH.length,'tướng'],[owned.size,'tướng bạn có'],[mysk.size,'chiến pháp bạn có'],[full,'bộ bạn xây đủ']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+}
+function renderOwnSum(){
+ const full=G.filter(g=>ownCount(g.heroes)===3).length;
+ $('ownSum').innerHTML=`<span><b>${owned.size}</b> tướng · <b>${mysk.size}</b> chiến pháp trong kho · <b>${full}</b> bộ đủ 3 tướng</span><a class="btn" href="#kho">Sửa kho</a><a class="btn pri" href="#ke-hoach" id="goAuto">Tự xếp 5 đội</a>`;
+}
+function skCov(x){let a=0,b=0;for(const h of x.heroes)for(const s of h.sk||[]){b++;if(splitSk(s).some(o=>mysk.has(o)))a++}return[a,b]}
+function filtered(){
+ const q=fold($('q').value),hv=$('fHave').value,tm=+$('fTier').value,pu=$('fPur').value;
+ const terms=q.split(/\s*,\s*|\s{2,}/).filter(Boolean);
+ return G.map(g=>{
+  let items=g.items.filter(x=>src.has(x.src)&&(tm>=9||(x.tv!=null&&x.tv<=tm))&&(!pu||x.purpose===pu||(pu!=='PvP'&&x.purpose==='Dùng chung')));
+  if(hv==='full')items=items.filter(x=>{const[a,b]=skCov(x);return b>0&&a===b});
+  return items.length?{...g,vis:items}:null}).filter(g=>{
+  if(!g)return false;
+  const oc=ownCount(g.heroes);
+  if((hv==='3'||hv==='full')&&oc<3)return false;
+  if(hv==='2'&&oc<2)return false;
+  if(terms.length&&!terms.every(t=>g.text.includes(t)))return false;
+  return true}).sort((a,b)=>(ownCount(b.heroes)-ownCount(a.heroes))||((trioTier(a.heroes)?.tv??1.5)-(trioTier(b.heroes)?.tv??1.5))||(bestCov(b)-bestCov(a))||(b.items.length-a.items.length));
+}
+function bestCov(g){return Math.max(...g.vis.map(x=>{const[a,b]=skCov(x);return b?a/b:0}))}
+const skTag=s=>splitSk(s).some(o=>mysk.has(o))?`<span class="ok">${esc(s)}</span>`:esc(s);
+const TYG={'Chỉ huy':'指','Chủ động':'主','Bị động':'被','Truy kích':'追'};
+const QC={'Cam':'q-o','Tím':'q-p','Lam':'q-b'};
+function skPill(s,c,tag='li'){
+ const parts=splitSk(s),own=parts.some(o=>mysk.has(o)),ci=SCI[parts[0]]||{},ty=ci.t||'';
+ const tip=[s,ty&&('Loại: '+ty),ci.q&&('Phẩm: '+ci.q),c>1&&(c+' biến thể dùng'),own&&'Bạn đã có'].filter(Boolean).join(' · ');
+ return `<${tag} class="skp ${QC[ci.q]||''}${own?' own':''}" title="${esc(tip)}">${ty?`<span class="ty" aria-label="${esc(ty)}">${TYG[ty]||''}</span>`:''}<span class="sn">${esc(s)}</span>${c>1?`<i aria-label="${c} biến thể">×${c}</i>`:''}</${tag}>`;
+}
+let PORT={};const DESK=matchMedia('(min-width:821px)');
+function portrait(n,cls='pt'){const p=DESK.matches&&(PORT[n]||PORT[n.replace(/^SP /,'').replace(/ \(.+\)$/,'')]);return p?`<span class="${cls}" aria-hidden="true"><img src="assets/heroes/${esc(p[0])}" style="object-position:${esc(p[1]||'50% top')}" loading="lazy" decoding="async" alt=""></span>`:''}
+function avatar(n){const pi=portrait(n,'av pic');if(pi)return pi;const z=HCI[n]?.zh||'';const t=z||n.split(' ').pop();return `<span class="av${(z?z.length:3)>2?' av3':''}" aria-hidden="true">${esc(z?t:t.slice(0,2))}</span>`}
+function heroBlock(g,n){
+ const f=g.freq[n]||[],main=f.slice(0,2),alt=f.slice(2,6),opt=g.opt[n]||[];
+ const tr=HCI[n]?.troop;
+ return `<div class="h${has(n)?'':' miss'}" style="--c:${col(n)}"><div class="hh">${avatar(n)}<div><div class="n">${esc(n)}</div><small>${esc(facOf(n)||'—')}${tr?' · '+esc(tr):''}${has(n)?'':' · <b class="lack">thiếu</b>'}</small></div></div><div class="hs"><ul class="skm">${main.map(([s,c])=>skPill(s,c)).join('')}${!main.length&&!opt.length?'<li class="skn">chưa có chiến pháp</li>':''}</ul>${f.length<2&&opt.length?`<p class="ska"><b>Chọn từ:</b> ${opt.slice(0,5).map(skTag).join(', ')}</p>`:''}${alt.length?`<p class="ska"><b>Thay:</b> ${alt.map(([s])=>skTag(s)).join(', ')}</p>`:''}</div></div>`;
+}
+function heroDetail(h){
+ const x=[];
+ if(h.own)x.push(`<span class="x">Tự mang: ${esc(h.own)}</span>`);
+ const sk=(h.sk||[]).map(s=>skPill(s,0,'span')).join('');
+ x.push(`<b>${esc(h.n)}</b><span class="skrow">${sk}</span>${h.sk&&h.sk.length&&h.opt?' <span class="x">(bắt buộc)</span>':''}`);
+ if(h.opt&&h.opt.length)x.push(`<span class="x">Chọn thêm: </span>${h.opt.map(skTag).join(', ')}`);
+ if(h.alt)x.push(`<span class="x">Thay thế: ${esc(h.alt)}</span>`);
+ if(h.books)x.push(`<span class="x">Thao lược: ${esc(h.books)}</span>`);
+ if(h.pts)x.push(`<span class="x">Cộng điểm: ${esc(h.pts)}</span>`);
+ if(h.gear)x.push(`<span class="x">Trang bị/ưu tiên: ${esc(h.gear)}</span>`);
+ if(h.troop)x.push(`<span class="x">Binh chủng: ${esc(h.troop)}${h.trait?' · đặc tính '+esc(h.trait):''}</span>`);
+ if(h.prio)x.push(`<span class="x">Ưu tiên trang bị: ${esc(h.prio)}</span>`);
+ return `<div style="--c:${col(h.n)}">${x.join('<br>')}</div>`;
+}
+function variant(x,btn=true){
+ const tags=[SRC[x.src],x.tier&&('Tier '+x.tier),x.fc&&('Trận '+x.fc),x.purpose,x.region,x.by,x.group,x.grp,x.sub,x.seasons&&('Mùa '+x.seasons.map(s=>'S'+s).join(', '))].filter(Boolean);
+ const inPlan=plan.includes(x.id);const[a,b]=skCov(x);
+ return `<div class="var"><h4>${x.name?esc(x.name)+' ':''}<span class="note">${esc(x.id)}</span>${b?`<span class="tag">CP có ${a}/${b}</span>`:''}</h4><div class="meta" style="margin-bottom:6px">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><div class="vh">${x.heroes.map(heroDetail).join('')}</div>${x.note?`<p class="vnote">${esc(x.note)}</p>`:''}<details class="anad" data-ana="V${esc(x.id)}"><summary>Phân tích bổ trợ và thao lược</summary><div class="anab"></div></details>${btn?`<button class="btn add" data-add="${esc(x.id)}" ${inPlan?'disabled':''}>${inPlan?'Đã trong kế hoạch':'+ Thêm vào kế hoạch'}</button>`:''}</div>`;
+}
+function card(g){
+ const oc=ownCount(g.heroes);
+ const gt=trioTier(g.heroes);const bt=gt?gt.t:'–';
+ const vis=g.vis.slice().sort((a,b)=>{const ca=skCov(a),cb=skCov(b);return ((cb[1]?cb[0]/cb[1]:0)-(ca[1]?ca[0]/ca[1]:0))||((a.tv??9)-(b.tv??9))});
+ const bc=Math.round(bestCov(g)*100);
+ const title=g.names[0]||g.heroes.join(' · ');const sub=g.names[0]?g.heroes.join(' · '):'';
+ const srcT=g.srcs.map(s=>SRC[s]).join(', ');
+ return `<article class="card${oc===3?' full':''}"><div class="top"><span class="tier ${tcls(gt?.tv)}" title="Tier đồng thuận: ${esc(tierWhy(gt))}"><small>Tier</small>${esc(bt)}</span><div class="ttl"><h3>${esc(title)}</h3>${sub?`<p class="tsub">${esc(sub)}</p>`:''}<div class="badges"><span class="bd ${oc===3?'bd-ok':oc===2?'bd-mid':'bd-no'}">${oc===3?'✓ Đủ 3 tướng':'Có '+oc+'/3 tướng'}</span>${oc===3?`<span class="bd bd-cp" title="Tỉ lệ chiến pháp bạn đã có, ở biến thể khớp nhất">CP có ${bc}%<i style="--p:${bc}%"></i></span>`:''}<span class="bd" title="${esc(srcT)}">${g.srcs.length} nguồn · ${g.items.length} biến thể</span></div></div></div><div class="trio">${g.heroes.map(n=>heroBlock(g,n)).join('')}</div><details class="more"><summary>Xem ${vis.length} cách xếp chi tiết</summary><p class="note srcl">Nguồn: ${esc(srcT)}</p>${vis.map(x=>variant(x)).join('')}</details></article>`;
+}
+function renderList(){
+ const f=filtered();
+ $('cnt').innerHTML=`<b>${f.length}</b> bộ đội hình · ${f.reduce((a,g)=>a+g.vis.length,0)} cách xếp<span class="legend"><span class="lg-i"><span class="skp own demo"><span class="sn">Có rồi</span></span></span><span class="lg-i"><span class="skp demo"><span class="sn">Chưa có</span></span></span><span class="lg-i"><span class="ty">指</span>Chỉ huy</span><span class="lg-i"><span class="ty">主</span>Chủ động</span><span class="lg-i"><span class="ty">被</span>Bị động</span><span class="lg-i"><span class="ty">追</span>Truy kích</span><span class="lg-i"><i>×8</i> số biến thể dùng</span></span>`;
+ $('list').innerHTML=f.slice(0,shown).map(card).join('')||'<p>Không có đội hình nào khớp bộ lọc.</p>';
+ $('more').hidden=f.length<=shown;
+ window._rows=f.flatMap(g=>g.vis.map(x=>({'Mã':x.id,'Nguồn':SRC[x.src],'Tên':x.name,'Tier':x.tier,'Trận':x.fc,'Mục đích':x.purpose||'', 'Tướng 1':x.heroes[0].n+': '+(x.heroes[0].sk||[]).join(', '),'Tướng 2':x.heroes[1].n+': '+(x.heroes[1].sk||[]).join(', '),'Tướng 3':x.heroes[2].n+': '+(x.heroes[2].sk||[]).join(', '),'Ghi chú':x.note||''})));
+}
+function renderSrc(){
+ $('fSrc').innerHTML=Object.entries(SRC).map(([k,v])=>`<button class="chip" data-src="${k}" aria-pressed="${src.has(k)}">${esc(v)} (${L.filter(x=>x.src===k).length})</button>`).join('');
+}
+/* ---------- Kho ---------- */
+const kf={hf:'',ht:'',hq:'',ho:'',st:'',sq:'',ss:'',sk:'',so:'',vn:false};
+function segBtns(id,key,vals){$(id).innerHTML=vals.map(([v,l])=>`<button class="chip" data-kf="${key}" data-v="${esc(v)}" aria-pressed="${kf[key]===v}">${esc(l)}</button>`).join('')}
+function renderKho(){
+ try{setKtab(sessionStorage.getItem('tqc-ktab')||'H')}catch(e){}
+ const _kt=()=>{const a=$('kTabH'),b=$('kTabS');if(a)a.textContent=`(${owned.size}/${HCAT.length})`;if(b)b.textContent=`(${mysk.size}/${SCAT.length})`};_kt();
+ segBtns('hfFac','hf',[['','Tất cả'],['Ngụy','Ngụy'],['Thục','Thục'],['Ngô','Ngô'],['Quần','Quần']]);
+ segBtns('hfTr','ht',[['','Mọi binh chủng'],['Kỵ','Kỵ'],['Cung','Cung'],['Khiên','Khiên'],['Thương','Thương']]);
+ segBtns('hfOwn','ho',[['','Tất cả'],['y','Đã có'],['n','Chưa có']]);
+ segBtns('sfTy','st',[['','Mọi loại'],['Chủ động','Chủ động'],['Bị động','Bị động'],['Chỉ huy','Chỉ huy'],['Truy kích','Truy kích']]);
+ segBtns('sfQ','sq',[['','Mọi phẩm'],['Cam','Cam'],['Tím','Tím'],['Lam','Lam']]);
+ segBtns('sfSp','ss',[['','Mọi chuyên môn'],...['Binh đao','Mưu lược','Hỗ trợ','Phòng ngự','Trị liệu','Văn võ'].map(x=>[x,x])]);
+ segBtns('sfOwn','so',[['','Tất cả'],['y','Đã có'],['n','Chưa có']]);
+ const hq=fold(kf.hq);
+ const hs=HCAT.filter(h=>(!kf.hf||h.fac===kf.hf)&&(!kf.ht||h.troop===kf.ht)&&(!hq||fold(h.n+' '+h.zh+' '+h.own).includes(hq))&&(!kf.ho||(kf.ho==='y')===owned.has(h.n)));
+ $('hCount').textContent=`${owned.size}/${HCAT.length} tướng đã có · đang hiện ${hs.length}`;
+ $('heroGrid').innerHTML=hs.map(h=>`<button class="tile" data-own="${esc(h.n)}" aria-pressed="${owned.has(h.n)}" style="--c:${FACC[h.fac]||'var(--mute)'}">${portrait(h.n,'av pic')||`<span class="av">${({'Ngụy':'魏','Thục':'蜀','Ngô':'吴','Quần':'群'})[h.fac]||esc(h.n.split(' ').pop()[0]||'')}</span>`}<b>${esc(h.n)}</b><small>${esc(h.fac)}${h.troop?' · '+esc(h.troop):''} · ${h.cnt} đội</small>${h.own?`<small class="d"><i>${esc(h.own)}</i> (${esc(h.ownType)}): ${esc(h.ownDesc)}</small>`:''}${h.carry?.length?`<small class="c">Hay mang: ${esc(h.carry.join(' · '))}</small>`:''}</button>`).join('');
+ const sq=fold(kf.sk);
+ const ss=SCAT.filter(s=>(!kf.st||s.t===kf.st)&&(!kf.sq||s.q===kf.sq)&&(!kf.ss||s.sp.includes(kf.ss))&&(!kf.vn||s.vn||mysk.has(s.n))&&(!sq||fold(s.n+' '+s.zh+' '+s.d).includes(sq))&&(!kf.so||(kf.so==='y')===mysk.has(s.n)));
+ $('sCount').textContent=`${mysk.size}/${SCAT.length} chiến pháp đã có · đang hiện ${ss.length}`;
+ $('skGrid').innerHTML=ss.map(s=>`<button class="tile sk-${s.q==='Cam'?'o':s.q==='Tím'?'p':'b'}" data-sk="${esc(s.n)}" aria-pressed="${mysk.has(s.n)}"><b>${esc(s.n)}${s.tr?' <i class="note">(tên dịch)</i>':''}</b><small>${esc(s.q)} · ${esc(s.t)}${s.sp.length?' · '+esc(s.sp.join(', ')):''}${s.vn?' · Bản Việt S1':''} · ${s.cnt} đội</small><small class="d">${esc(s.d)}</small></button>`).join('');
+}
+function tierCell(arr){return arr.map(n=>`<button class="chip${owned.has(n)?' own':''}" data-prof="${esc(n)}">${esc(n)}</button>`).join('')}
+function renderTier(){
+ $('tierTbl').innerHTML=`<thead><tr><th>Tier</th><th>Sát thương</th><th>Hàng trước / Chống chịu</th><th>Hỗ trợ / Hồi máu</th></tr></thead><tbody>${TIERS.map(r=>`<tr><td><b>${r[0]}</b></td><td>${tierCell(r[1])}</td><td>${tierCell(r[2])}</td><td>${tierCell(r[3])}</td></tr>`).join('')}</tbody>`;
+ $('coreTbl').innerHTML=`<thead><tr><th>Tướng</th><th>Phe · binh chủng</th><th>Vai trò</th></tr></thead><tbody>${CORE.map(r=>`<tr><td><button class="chip${owned.has(r[0])?' own':''}" data-prof="${esc(r[0])}">${esc(r[0])}</button></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody>`;
+}
+function heroFreq(n){const sk={};for(const x of L)for(const h of x.heroes)if(h.n===n)for(const s of h.sk||[])for(const p of splitSk(s))sk[p]=(sk[p]||0)+1;return Object.entries(sk).sort((a,b)=>b[1]-a[1])}
+function renderProf(n){
+ n=n||(owned.size?[...owned][0]:'Tôn Kiên');
+ const its=L.filter(x=>x.heroes.some(h=>h.n===n));
+ const pa={},bk={};
+ for(const x of its){for(const h of x.heroes){if(h.n===n){if(h.books)bk[h.books]=(bk[h.books]||0)+1}else pa[h.n]=(pa[h.n]||0)+1}}
+ const top=(o,k)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,k);
+ const bars=(arr)=>{const mx=arr[0]?.[1]||1;return `<div class="bars">${arr.map(([s,c])=>`<div><span>${mysk.has(s)?`<span class="ok">${esc(s)}</span>`:esc(s)}</span><i style="width:${c/mx*100}%"></i><span>${c}</span></div>`).join('')}</div>`};
+ const tr=TIERS.find(r=>r.slice(1).some(a=>a.includes(n)));const hc=HCI[n];
+ $('prof').innerHTML=`${portrait(n,'pt prof-pt')}<h3 style="color:${col(n)}">${esc(n)}</h3><p class="meta"><span>${esc(facOf(n)||'Chưa rõ phe')}${hc?.troop?' · '+esc(hc.troop):''}</span><span>${tr?'Tier '+tr[0]:'Chưa có trong tier list'}</span><span>Có mặt trong ${its.length} đội hình</span><span>${owned.has(n)?'Bạn đang có':'Bạn chưa có'}</span></p>
+ ${hc?.own?`<p><b>Tự mang: ${esc(hc.own)}</b> <span class="note">(${esc(hc.ownType)})</span><br><span class="note">${esc(hc.ownDesc)}</span></p>`:''}
+ ${hc?.st?`<p class="meta"><span>Võ ${hc.st[0]} · Trí ${hc.st[1]} · Thống ${hc.st[2]} · Tốc ${hc.st[3]}</span>${hc.tier?`<span>sgmdtx xếp ${esc(hc.tier)}</span>`:''}${hc.role?.length?`<span>Vai trò: ${esc(hc.role.join(', '))}</span>`:''}</p>`:''}
+ ${(()=>{const bs=BD.filter(b=>b.m.includes(n));return bs.length?`<p><b>Duyên</b></p><ul>${bs.map(b=>`<li><b>${esc(b.n)}</b>: ${esc(b.d)} <span class="note">(cần thêm 1 trong: ${b.m.filter(m=>m!==n).map(m=>owned.has(m)?`<span class="ok">${esc(m)}</span>`:esc(m)).join(', ')})</span></li>`).join('')}</ul>`:''})()}
+ ${hc?.bk?.length?`<p><b>Thao lược hay dùng</b> <span class="note">(gom từ các nguồn, số lần xuất hiện)</span></p><ul>${hc.bk.map(([b,c])=>`<li>${esc(b)} <span class="note">×${c}</span></li>`).join('')}</ul>${hc.pt?.length?`<p class="note">Cộng điểm: ${esc(hc.pt.join(' / '))}${hc.gr?.length?' · Trang bị: '+esc(hc.gr.map(g=>g.replace(/([a-zà-ỹ])([A-ZĐ])/g,'$1 / $2')).join(' / ')):''}</p>`:''}`:''}
+ ${hc?.gold?`<p><b>Thao lược vàng riêng</b></p><ul>${hc.gold.map(([a,b])=>`<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join('')}</ul>`:''}
+ <p><b>Chiến pháp hay gắn nhất</b> <span class="note">(xanh = bạn có)</span></p>${bars(heroFreq(n).slice(0,8))}
+ <p><b>Hay đi cùng</b></p>${bars(top(pa,8))}
+ 
+ <p><a class="btn pri" href="#doi-hinh" data-q="${esc(n)}">Xem các đội có ${esc(n)}</a></p>`;
+}
+function renderKnow(){
+ $('formTbl').innerHTML=`<thead><tr><th>Tên chuẩn</th><th>Các nguồn gọi</th><th>Hiệu ứng</th></tr></thead><tbody>${FORMS.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody>`;
+ $('gloss').innerHTML=`<tbody>${GLOSS.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('')}</tbody>`;
+ $('rules').innerHTML=RULES.map(r=>`<li>${esc(r)}</li>`).join('');
+ $('sys').innerHTML=SYS.map(r=>`<div class="var"><h4><span class="tier ${r[0]==='T0'?'':'t1'}">${r[0]}</span> ${esc(r[1])}</h4><div>${esc(r[2])}</div>${r[3]?`<div class="note">${esc(r[3])}</div>`:''}</div>`).join('');
+ $('srcs').innerHTML=SRCL.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a> <span class="note">— ${esc(r[2])}</span></li>`).join('');
+}
+/* ---------- Kiến thức: chiến pháp & combo ---------- */
+const PRIN=[
+['Chọn một hệ sát thương chính','Binh đao tính theo Võ Lực và bị Thống Lĩnh của địch giảm trừ; mưu lược tính theo Trí Lực và bị Trí Lực của địch giảm trừ. Hội Tâm, Phá Giáp chỉ tăng binh đao; Kỳ Mưu, Xem Thấu chỉ tăng mưu lược. Buff khác hệ với đòn chính là phí một ô chiến pháp.'],
+['Hạ chỉ số địch trước khi dồn sát thương','Lũ Lụt (−20 Thống) mở đường cho binh đao, Hỏa Công (−15 Trí) mở đường cho mưu lược, Bão Tố (−30 Tốc) giúp phe mình ra đòn trước. Người đặt trạng thái nên có Tốc cao hơn người gây sát thương chính.'],
+['Khuếch đại rồi mới đánh','Sợ Hãi (địch nhận thêm 10% sát thương) và các chiến pháp "tăng sát thương địch phải nhận" chỉ có giá trị khi đòn lớn đến sau. Đặt chúng ở chỉ huy, bị động hoặc trên tướng nhanh.'],
+['Đặt trạng thái, rồi ăn theo trạng thái','Nhiều chiến pháp mạnh hơn khi mục tiêu "đang có" một trạng thái. Đội cần ít nhất một nguồn đặt ổn định (chỉ huy, bị động, hoặc chủ động tỉ lệ cao) thì phần ăn theo mới phát huy đều. Bảng bên dưới ghép sẵn các cặp này.'],
+['Khống chế đúng đối thủ','Hết Kế khắc đội dựa chiến pháp chủ động; Tước Vũ Khí khắc đội đánh thường và truy kích; Cạn Lương khắc đội hồi binh; Suy Yếu cắt 70% sát thương cuối của tướng gánh đội địch.'],
+['Truy kích cần đánh thường','Truy kích chỉ chạy sau đánh thường, nên đi cùng Liên Kích hoặc chiến pháp tăng số lần đánh thường, và rất sợ Tước Vũ Khí, Kinh Sợ.'],
+['Bền để kéo dài 8 hiệp','Đảo Qua, Công Tâm hồi binh theo sát thương gây ra; hàng trước cần giảm sát thương nhận hoặc Chống Đỡ; Tỉnh Táo giúp miễn khống chế. Đội càng nhiều hiệp sống sót thì các combo trên càng chạy nhiều lần.']];
+const STW={'Tước Vũ':'Tước Vũ Khí'};
+let comboOnlyMine=true;
+function comboPool(){
+ const it=[];
+ for(const s of SCAT)it.push({n:s.n,d:s.d,t:typOf(s.t),cnt:s.cnt||0,tg:tagSk(s.d),mine:mysk.has(s.n)});
+ for(const h of HCAT)if(h.own)it.push({n:h.own,d:h.ownDesc,t:typOf(h.ownType),cnt:h.cnt||0,hero:h.n,tg:tagSk(h.ownDesc),mine:owned.has(h.n)});
+ for(const i of it){const d=String(i.d);i.amp=/Sợ Hãi/.test(i.tg.app.join())||/(địch|mục tiêu)[^.;]{0,40}(tăng|thêm)[^.;]{0,20}sát thương (phải |mà )?(nhận|chịu)|nhận thêm[^.;]{0,12}sát thương/i.test(d);
+  i.bB=/Hội Tâm|Phá Giáp/.test(d)&&/tăng|nhận|có/i.test(d);i.bM=/Kỳ Mưu|Xem Thấu/.test(d)&&/tăng|nhận|có/i.test(d);}
+ return it;
+}
+function skChip(i){const lab=i.hero?`${esc(i.n)} <small>(tự mang ${esc(i.hero)})</small>`:esc(i.n);return `<span class="ck${i.mine?' mine':''}" title="${esc(i.d)}">${lab}</span>`}
+function cSyn(a,b){if(!a||!b||a.n===b.n)return null;const k=a.tg.app.filter(x=>b.tg.pay.includes(x));if(k.length)return{k:'st',s:k[0]};
+ if(a.tg.app.length&&b.tg.gen&&!b.tg.app.length)return{k:'gen',s:a.tg.app[0]};
+ if(a.amp&&!b.amp&&(b.tg.B||b.tg.M)&&/Chủ động|Truy kích/.test(b.t))return{k:'amp'};
+ if(a.bB&&b.tg.B&&!b.bB)return{k:'bB'};if(a.bM&&b.tg.M&&!b.bM)return{k:'bM'};return null}
+const synTxt=(a,b,y)=>y.k==='st'?`${a} đặt ${y.s}; ${b} mạnh hơn khi địch đang có ${y.s}.`:y.k==='gen'?`${a} đặt ${y.s}; ${b} ăn theo mọi trạng thái bất lợi.`:y.k==='amp'?`${a} tăng sát thương địch phải nhận, ngay trước đòn của ${b}.`:y.k==='bB'?`${a} tăng Hội Tâm/Phá Giáp cho đòn binh đao của ${b}.`:`${a} tăng Kỳ Mưu/Xem Thấu cho đòn mưu lược của ${b}.`;
+let OPT=null;
+function optCombos(P){
+ if(OPT)return OPT;const TI={};for(const i of P)if(!TI[i.n])TI[i.n]=i;
+ const agg=new Map();
+ for(const x of L){const tt=trioTier(x);if(!tt||tt.tv>0.65)continue;
+  const sk=[];for(const h of x.heroes){const hc=HCI[h.n];if(hc?.own&&TI[hc.own])sk.push(TI[hc.own]);for(const k of h.sk||[]){const o=TI[splitSk(k)[0]];if(o)sk.push(o)}}
+  const seen=new Set();
+  for(const a of sk)for(const b of sk){const y=cSyn(a,b);if(!y)continue;const key=a.n+'>'+b.n;if(seen.has(key))continue;seen.add(key);
+   const e=agg.get(key)||{a:a.n,b:b.n,y,c:0,w:0,best:9,ex:null};e.c++;e.w+=1/(tt.tv+0.5);if(tt.tv<e.best){e.best=tt.tv;e.ex=x}agg.set(key,e)}}
+ OPT=[...agg.values()].filter(e=>e.c>=2).sort((p,q)=>q.w-p.w).slice(0,30);return OPT;
+}
+function subFor(P,e){
+ const TI={};for(const i of P)if(!TI[i.n])TI[i.n]=i;
+ const A=TI[e.a],B=TI[e.b];const av=P.filter(i=>i.mine);
+ if(A.mine&&B.mine)return{a:A,b:B,rep:[]};
+ const sc=(c,orig,y)=>{if(!y)return -1;let s=0;if(y.k===e.y.k)s+=3;if(y.s&&y.s===e.y.s)s+=2;if(c.t===orig.t)s+=1;if(c.tg.B===orig.tg.B&&c.tg.M===orig.tg.M)s+=1;return s+Math.min(1,(c.cnt||0)/300)};
+ let best=null;
+ const tryC=(a,b,rep)=>{const y=cSyn(a,b);if(!y||y.k!==e.y.k&&!(e.y.k==='st'&&y.k==='gen')&&!(e.y.k==='gen'&&y.k==='st'))return;let s=0;for(const r of rep)s+=sc(r.to,r.from,y);s-=rep.length*2;if(!best||s>best.s)best={a,b,rep,s,y}};
+ if(A.mine)for(const c of av)tryC(A,c,[{from:B,to:c}]);
+ else if(B.mine)for(const c of av)tryC(c,B,[{from:A,to:c}]);
+ if(!best)for(const c of av){if(!A.mine||!B.mine)for(const d of av){if(c.n===d.n)continue;tryC(A.mine?A:c,B.mine?B:d,[...(A.mine?[]:[{from:A,to:c}]),...(B.mine?[]:[{from:B,to:d}])])}}
+ return best;
+}
+function repWhy(r,y){const f=r.from,t=r.to;const same=[];if(y.k==='st'||y.k==='gen'){if(t.tg.app.length&&f.tg.app.length){const c=t.tg.app.find(z=>f.tg.app.includes(z));same.push(c?'cũng đặt '+c:`đặt ${t.tg.app[0]} thay cho ${f.tg.app[0]}`)}else if(t.tg.gen)same.push('ăn theo mọi trạng thái bất lợi');else if(t.tg.pay.length)same.push('ăn theo '+t.tg.pay[0])}
+ if(y.k==='amp'&&t.amp)same.push('cũng tăng sát thương địch phải nhận');if(y.k==='bB'&&t.bB)same.push('cũng tăng Hội Tâm/Phá Giáp');if(y.k==='bM'&&t.bM)same.push('cũng tăng Kỳ Mưu/Xem Thấu');
+ if(t.t&&t.t===f.t)same.push('cùng loại '+t.t.toLowerCase());if(t.tg.B&&f.tg.B)same.push('cùng binh đao');else if(t.tg.M&&f.tg.M)same.push('cùng mưu lược');
+ return same.join(', ')||'giữ được cùng kiểu phối hợp'}
+let optOnlyReady=false;
+function optHtml(P){
+ const O=optCombos(P),TI={};for(const i of P)if(!TI[i.n])TI[i.n]=i;
+ const meta=e=>`<span class="note">${e.c} đội tier cao dùng · tốt nhất ${tLabel(e.best)}${e.ex?.name?' ('+esc(e.ex.name)+')':''}</span>`;
+ if(!comboOnlyMine){
+  const rows=O.filter(e=>!optOnlyReady||(TI[e.a].mine&&TI[e.b].mine));
+  return `<label class="ckbox"><input type="checkbox" id="optReady" ${optOnlyReady?'checked':''}> Chỉ hiện combo tôi ghép được ngay (${O.filter(e=>TI[e.a].mine&&TI[e.b].mine).length}/${O.length})</label>
+  <div class="cpg">${rows.map((e,i)=>{const ok=TI[e.a].mine&&TI[e.b].mine;return `<div class="opt${ok?' ok':''}"><div class="on">${i+1}</div><div><div>${skChip(TI[e.a])} <span class="arr">→</span> ${skChip(TI[e.b])} ${ok?'<span class="lb lb-ok">Ghép được ngay</span>':''}</div><div class="why2">${esc(synTxt(e.a,e.b,e.y))}</div>${meta(e)}</div></div>`}).join('')||'<p class="note">Chưa có combo nào ghép được ngay.</p>'}</div>`;
+ }
+ let none=0;const rows=O.map((e,i)=>{const r=subFor(P,e);if(!r){none++;return ''}
+  const A=TI[e.a],B=TI[e.b];
+  if(!r.rep.length)return `<div class="opt ok"><div class="on">${i+1}</div><div><div>${skChip(A)} <span class="arr">→</span> ${skChip(B)} <span class="lb lb-ok">Ráp nguyên bản</span></div><div class="why2">${esc(synTxt(e.a,e.b,e.y))}</div>${meta(e)}</div></div>`;
+  return `<div class="opt"><div class="on">${i+1}</div><div><div class="orig"><span class="note">Gốc:</span> ${skChip(A)} <span class="arr">→</span> ${skChip(B)}</div><div class="mine2"><span class="note">Bản của bạn:</span> ${skChip(r.a)} <span class="arr">→</span> ${skChip(r.b)} <span class="lb lb-mid">Thay ${r.rep.length}</span></div>${r.rep.map(x=>`<div class="why2">Thay <b>${esc(x.from.n)}</b> bằng <b class="g">${esc(x.to.n)}</b>${x.to.hero?' (tự mang '+esc(x.to.hero)+', cần tướng này trong đội)':''}: ${esc(repWhy(x,r.y))}.</div>`).join('')}<div class="why2 note">${esc(synTxt(r.a.n,r.b.n,r.y))}</div>${meta(e)}</div></div>`}).join('');
+ return `<div class="cpg">${rows}</div>${none?`<p class="note">${none} combo tối ưu khác chưa có chiến pháp thay thế tương tự trong kho.</p>`:''}`;
+}
+document.addEventListener('change',e=>{if(e.target.id==='optReady'){optOnlyReady=e.target.checked;renderCombo()}});
+
+function renderCombo(){
+ const w=$('combo');if(!w)return;
+ const P=comboPool(),use=P.filter(i=>!comboOnlyMine||i.mine);
+ const top=(a,k)=>a.sort((x,y)=>(y.mine-x.mine)||(y.cnt-x.cnt)).slice(0,k);
+ const ROLES=[
+  ['Đặt trạng thái lên địch',i=>i.tg.app.length,'Mở combo. Nên đặt ở chỉ huy, bị động, hoặc trên tướng Tốc cao.'],
+  ['Ăn theo trạng thái',i=>i.tg.pay.length||i.tg.gen,'Chỉ mạnh khi đội có người đặt trạng thái trước.'],
+  ['Khuếch đại sát thương',i=>i.amp,'Tăng sát thương địch phải nhận. Đi trước đòn chính.'],
+  ['Buff binh đao (Hội Tâm, Phá Giáp)',i=>i.bB,'Chỉ hợp đội đánh binh đao.'],
+  ['Buff mưu lược (Kỳ Mưu, Xem Thấu)',i=>i.bM,'Chỉ hợp đội đánh mưu lược.'],
+  ['Hồi binh',i=>i.tg.heal,'Giúp đội trụ đủ 8 hiệp.'],
+  ['Giảm sát thương, Chống Đỡ',i=>i.tg.red,'Cho hàng trước hoặc tướng gánh.']];
+ const roles=ROLES.map(([t,f,why])=>{const a=top(use.filter(f),comboOnlyMine?40:14);return `<tr><td><b>${t}</b><div class="note">${why}</div></td><td>${a.length?a.map(skChip).join(''):'<span class="note">Chưa có trong kho.</span>'}</td></tr>`}).join('');
+ // status map
+ const gl=Object.fromEntries(GLOSS);
+ const sts=STS.map(st=>{const ap=P.filter(i=>i.tg.app.includes(st)),pa=P.filter(i=>i.tg.pay.includes(st));return{st,ap,pa,m:ap.some(i=>i.mine)&&pa.some(i=>i.mine)}}).filter(o=>o.ap.length&&o.pa.length).sort((a,b)=>b.m-a.m);
+ const stHtml=sts.map(o=>`<div class="stc${o.m?' ok':''}"><h4>${esc(o.st)}${o.m?' <span class="lb lb-ok">Bạn ráp được</span>':''}</h4><p class="note">${esc(gl[STW[o.st]||o.st]||'')}</p><div class="ckl"><b>Đặt</b>${top(o.ap,8).map(skChip).join('')}</div><div class="ckl"><b>Ăn theo</b>${top(o.pa,8).map(skChip).join('')}</div></div>`).join('');
+ const gen=P.filter(i=>i.tg.gen);
+ const genHtml=`<div class="stc${gen.some(i=>i.mine)?' ok':''}"><h4>Mọi trạng thái bất lợi</h4><p class="note">Ăn theo bất kỳ trạng thái nào, nên ghép với nhiều nguồn đặt trạng thái càng tốt.</p><div class="ckl"><b>Ăn theo</b>${top(gen,10).map(skChip).join('')}</div></div>`;
+ // pairs available to the user
+ const mine=P.filter(i=>i.mine),pairs=[];
+ for(const a of mine)for(const b of mine){if(a.n===b.n)continue;
+  const k=a.tg.app.filter(x=>b.tg.pay.includes(x));
+  if(k.length)pairs.push({a,b,why:k[0]});else if(a.tg.app.length&&b.tg.gen)pairs.push({a,b,why:a.tg.app[0],g:1});
+  else if(a.amp&&!b.amp&&(b.tg.B||b.tg.M)&&b.t==='Chủ động'&&b.cnt>=80&&a.t!=='Chủ động')pairs.push({a,b,why:'khuếch đại',amp:1});}
+ const GB=new Map();for(const p of pairs){const k=p.b.n;if(!GB.has(k))GB.set(k,{b:p.b,amp:p.amp,spec:0,src:new Map()});const g=GB.get(k);if(!p.g&&!p.amp)g.spec=1;if(!g.src.has(p.a.n))g.src.set(p.a.n,{a:p.a,why:p.why})}
+ const PG=[...GB.values()].sort((x,y)=>(x.amp?1:0)-(y.amp?1:0)||y.spec-x.spec||y.src.size-x.src.size).slice(0,14);
+ const prHtml=PG.length?`<div class="cpg">${PG.map(g=>{const S=[...g.src.values()].sort((x,y)=>y.a.cnt-x.a.cnt).slice(0,8);return `<div class="cpr"><div class="cpb">${skChip(g.b)}<div class="note">${g.amp?'Đòn chủ động mạnh, nên đi sau chiến pháp khuếch đại':g.b.tg.gen?'Ăn theo mọi trạng thái bất lợi':'Ăn theo '+esc(g.b.tg.pay.join(', '))}</div></div><div class="cpa"><span class="arr">←</span>${S.map(o=>`<span class="pair">${skChip(o.a)}<small class="why">${g.amp?'khuếch đại':esc(o.why)}</small></span>`).join('')}<a href="#doi-hinh" data-q="${esc(g.b.hero||g.b.n)}" class="note cpl-l">Xem đội dùng ${esc(g.b.hero?g.b.hero:g.b.n)}</a></div></div>`}).join('')}</div>`:'<p class="note">Kho hiện chưa có cặp đặt → ăn theo nào.</p>';
+ // lineups derived from combos
+ const skOf=x=>{const s=[];for(const h of x.heroes){const hc=HCI[h.n];if(hc?.own)s.push({n:hc.own,hero:h.n});for(const k of h.sk||[])for(const o of splitSk(k))s.push({n:o,hero:h.n})}return s};
+ const TI=Object.fromEntries(P.map(i=>[i.n,i]));
+ const best=new Map();
+ for(const x of L){const s=skOf(x).map(o=>TI[o.n]).filter(Boolean);let why=null;
+  for(const a of s){for(const b of s){if(a===b)continue;const k=a.tg.app.filter(z=>b.tg.pay.includes(z));if(k.length){why=`${a.n} đặt ${k[0]} → ${b.n}`;break}if(a.tg.app.length&&b.tg.gen){why=`${a.n} đặt ${a.tg.app[0]} → ${b.n}`;break}}if(why)break}
+  if(!why)continue;const k=x.heroes.map(h=>h.n).sort().join('|'),tt=trioTier(x),tv=tt?tt.tv:9,oc=x.heroes.filter(h=>has(h.n)).length;
+  const cur=best.get(k);if(!cur||tv<cur.tv)best.set(k,{x,why,tv,t:tt?tt.t:'–',oc})}
+ const TL=[...best.values()].filter(o=>!comboOnlyMine||o.oc>=2).sort((a,b)=>(b.oc===3)-(a.oc===3)||a.tv-b.tv||b.oc-a.oc).slice(0,12);
+ const tlHtml=TL.length?`<div class="ctl">${TL.map(o=>`<div class="ctr"><span class="tier${o.t==='T0'||o.t==='T0.3'?'':o.t==='–'?' tn':' t1'}">${o.t}</span><div><b>${o.x.heroes.map(h=>`<span class="${has(h.n)?'hv':'hx'}">${esc(h.n)}</span>`).join(' · ')}</b>${o.oc===3?' <span class="lb lb-ok">Đủ tướng</span>':` <span class="lb lb-mid">Có ${o.oc}/3</span>`}<div class="note">Combo: ${esc(o.why)}${o.x.name?' · '+esc(o.x.name):''}</div></div></div>`).join('')}</div>`:'<p class="note">Chưa có đội nào.</p>';
+ w.innerHTML=`<div class="chips" role="group" aria-label="Phạm vi"><button class="chip" data-cmode="1" aria-pressed="${comboOnlyMine}">Trong kho của tôi</button><button class="chip" data-cmode="0" aria-pressed="${!comboOnlyMine}">Mọi chiến pháp</button></div>
+ <h4 class="h4c">Nguyên tắc tối ưu sát thương</h4><ol class="pr">${PRIN.map(r=>`<li><b>${r[0]}.</b> ${r[1]}</li>`).join('')}</ol>
+ <h4 class="h4c">${comboOnlyMine?'Combo tối ưu, ghép bằng chiến pháp bạn có':'Combo tối ưu của game'}</h4><p class="note">${comboOnlyMine?'Lấy các combo tối ưu bên dưới; thiếu chiến pháp nào thì thay bằng 1–2 chiến pháp trong kho giữ được cùng kiểu phối hợp. Chữ xanh là có trong kho.':'Cặp chiến pháp phối hợp xuất hiện nhiều nhất trong các đội tier đồng thuận T0.5 trở lên của 5 nguồn, xếp theo số đội và tier. Chữ xanh là có trong kho; rê chuột vào tên để xem mô tả.'}</p>${optHtml(P)}
+ <details class="note gpairs"><summary>Mọi cặp đặt → ăn theo trong kho (${PG.length})</summary>${prHtml}</details>
+ <h4 class="h4c">Đội hình suy ra từ combo</h4><p class="note">Đội trong 5 nguồn có cặp đặt trạng thái → ăn theo, xếp theo tier đồng thuận${comboOnlyMine?', chỉ hiện đội bạn có ít nhất 2 tướng':''}.</p>${tlHtml}
+ <h4 class="h4c">Bản đồ trạng thái: ai đặt, ai ăn theo</h4><div class="stg">${stHtml}${genHtml}</div>
+ <h4 class="h4c">Vai trò chiến pháp${comboOnlyMine?' trong kho':' (dùng nhiều nhất)'}</h4><div class="scroll"><table class="stack rtbl"><tbody>${roles}</tbody></table></div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cmode]');if(b){comboOnlyMine=b.dataset.cmode==='1';renderCombo()}});
+
+/* ---------- Cẩm nang (Kim Hạo) ---------- */
+const SEASONS=[['Cơ bản',[['1','S1'],['2','S2'],['3','S3']]],['Quốc tế',[['W1','W1 · S4 Nghiệp Chú Sơn Hà'],['W2','W2 · S5 Nam Quận Phong Khởi'],['W3','W3 · S6 Hưng Hán Thảo Nghịch'],['W4','W4 · S7 Trần Thương Chi Vi']]],['Bản Trung',[['CN-S4a','S4 Hưng Hán Thảo Nghịch'],['CN-S4b','S4 Nam Quận Phong Khởi'],['CN-S5','S5 Nghiệp Chú Sơn Hà'],['CN-S11','S11 Tứ Hải Quy Tâm'],['CN-S12','S12 Dịch Định Giang Hoài'],['CN-S13','S13 Hưng Hán Thảo Nghịch'],['CN-S15','S15 Xích Bích Kinh Đào'],['CN-S15b','S15 Xích Bích (đồng thời)'],['CN-S16','S16 Vũ Hầu Di Chí'],['CN-S17','S17 Nhị Sĩ Tranh Công'],['CN-S18','S18 Càn Khôn Dịch Cảnh'],['CN-S19','S19 Quyết Thủy Hạ Bì']]],['Vương Nghiệp Chi Tranh',[['VN-CD','Chu Du'],['VN-TT','Toàn Tướng']]]];
+const SLAB=Object.fromEntries(SEASONS.flatMap(g=>g[1].map(([k,l])=>[k,(g[0]==='Cơ bản'?'':g[0]+' ')+l])));
+let KHG=null,DT=[],cnTab='meta';
+const FORMVN=[['Hình Quạt','Cánh Cung'],['Hình Chóp','Mũi Dùi'],['Chữ Nhất / Nhất Tự','Hàng Ngang'],['Nhạn Hành / Nhạn Hình','Cánh Nhạn']];
+function hn(n){return `<span class="${has(n)?'hv':'hx'}">${esc(n)}</span>`}
+function tbl(head,rows,cls=''){return `<div class="scroll"><table class="${head?'stack ':''}cnt ${cls}">${head?`<thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead>`:''}<tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+const E=s=>esc(String(s??''));
+function khDone(){try{return new Set(JSON.parse(localStorage.getItem('tqc-khdone')||'[]'))}catch(e){return new Set()}}
+function steps(key,arr,label){const done=khDone();return `<h4 class="h4c">${label}</h4>${tbl(['','Giai đoạn','Mốc','Việc cần làm','Kết quả và lưu ý','Ưu tiên'],arr.map((s,i)=>{const id=key+i;return [`<input type="checkbox" class="khck" data-kh="${id}" ${done.has(id)?'checked':''} aria-label="Đã xong">`,E(s.stage),E(s.cond),E(s.todo),`<span class="note">${E(s.res)}</span>`,s.prio?`<span class="lb ${/Rất cao/.test(s.prio)?'lb-bad':/Cao/.test(s.prio)?'lb-mid':'lb-ok'}">${E(s.prio)}</span>`:''] }),'steps')}`}
+function cnMeta(){
+ return `<div class="cn2"><div class="panel"><h3>Vì sao đội mạnh nhất thay đổi theo mùa?</h3><p>Meta là các cách phối đội đang hiệu quả và được dùng nhiều. Khi đối thủ đổi cách chơi, đội dẫn đầu cũng có thể mất lợi thế.</p><ol class="pr"><li><b>4 đội ban đầu:</b> mỗi đội dựa vào một binh chủng. Khi nhiều người chơi Cung, đội Khiên có lợi.</li><li><b>8 đội ứng phó:</b> mỗi đội có thêm một phương án khắc chế, ví dụ dùng Kỵ đánh Khiên.</li><li><b>Vô số biến thể:</b> đổi tướng, chiến pháp, binh chủng tiến giai hoặc thao lược mùa PK đều đổi được thế khắc chế.</li></ol><p class="note">Hãy xem đối thủ thường gặp trên máy chủ trước khi chọn đội T0.</p></div>
+ <div class="panel"><h3>Binh chủng khắc chế và thưởng toàn đội</h3><p class="kchain"><b>Khiên</b> → <b>Cung</b> → <b>Giáo</b> → <b>Kỵ</b> → <b>Khiên</b> <span class="note">(mũi tên chỉ về bên bị khắc)</span></p>${tbl(['Điều kiện','2 tướng','3 tướng'],[['Cùng phe','+5% mọi thuộc tính','+10% mọi thuộc tính'],['Khiên Binh','−3,5% sát thương nhận','−5% sát thương nhận'],['Cung Binh','+3,5% sát thương gây ra','+5% sát thương gây ra'],['Giáo Binh','+2,1% gây ra / −1,4% nhận','+3% gây ra / −2% nhận'],['Kỵ Binh','+1,4% gây ra / −2,1% nhận','+2% gây ra / −3% nhận']])}<p class="note">Cách đọc: đếm số tướng cùng phe, rồi đếm số tướng cùng binh chủng. Đây là thưởng cho cả đội; kết quả còn tuỳ tướng, chiến pháp và đối thủ. Ví dụ S2 đội 14 Cung Hồng Nhan (Chân Lạc, Tiểu Kiều, Tôn Thượng Hương): 3 Cung nên +5% sát thương, thêm 2 tướng Ngô +5% thuộc tính. Đội 15 Đào Viên Văn Võ (Lưu Bị, Trương Phi, Quan Vũ): 3 tướng Thục +10% thuộc tính nhưng khác binh chủng.</p></div></div>
+ <div class="panel"><h3>Mục lục mùa và kịch bản trong cẩm nang</h3><p class="note">Chọn mùa ở ô góc phải thanh tab để xem đội của mùa đó trong tab Đội hình và Kế hoạch.</p>${SEASONS.map(g=>`<p><b>${E(g[0])}:</b> ${g[1].map(([k,l])=>`<button class="chip" data-gos="${k}">${E(l)} <small>(${LALL.filter(x=>x.src==='kh'&&x.ss.includes(k)).length})</small></button>`).join(' ')}</p>`).join('')}</div>`;
+}
+function cnKH(){
+ const G=KHG,done=khDone(),tot=G.d1.length+G.d2.length+G.d34.length,dn=[...done].filter(k=>/^d(1|2|34)\d/.test(k)).length;
+ return `<p class="note">Lộ trình 4 ngày dựa trên bản <b>Vấn Đỉnh S4 (bản 1.7, 24/01/2026)</b> của Kim Hạo; mốc cấp theo số sao đỏ và mức hao quân thực tế. Các mùa S1–S3 có lộ trình riêng ở bảng "Khai hoang theo mùa" bên dưới.</p>
+ <div class="cn4">${[['4 giờ đầu','Đội 1 cấp 29–30','Phồn vinh ~27.000'],['Cuối ngày 1','Đội 1 cấp 32–33,5','Đội 2 ~ cấp 24'],['Cuối ngày 2','Đội 1 ~ cấp 39','Đội 2 ~ cấp 31'],['Ngày 3–4','Đất 11–12','Tối ưu phồn vinh']].map(r=>`<div class="mile"><b>${r[0]}</b><span>${r[1]}</span><small>${r[2]}</small></div>`).join('')}</div>
+ <div class="cn2"><div class="panel"><h3>Khi nào đổi đội?</h3>${tbl(null,[['<b>Cấp 1–19</b>',`${hn('Viên Thiệu')} – ${hn('Đổng Trác')} – ${hn('Thái Văn Cơ')} (Viên–Đổng–Thái)`],['<b>Cấp 20 → hết ngày 1</b>',`${hn('Tả Từ')} – ${hn('Điền Phong')} – ${hn('Trương Ninh')} (Tả–Điền–Ninh)`],['<b>Từ ngày 2</b>',`${hn('Khương Duy')} – Gia Cát Lượng SP – ${hn('Lưu Bị')} (Thương Tân Hỏa)`],['<b>Đội 2 về sau</b>','Tả–Điền–Ninh']])}</div>
+ <div class="panel"><h3>Chuẩn bị trước khi vào mùa</h3><ul><li>Dự trữ 300.000 đồng, 10.000 quân dự bị, 5 trang bị tím, 5 thú cưỡi tím và 40 quyển sách.</li><li>Mốc cao dành cho đội nhiều sao đỏ. Đội ít sao đỏ nên ưu tiên giữ quân và tích kinh nghiệm.</li><li>Ngày 2 chỉ chuyển sang Thương Tân Hỏa sau khi mở trận Cánh Nhạn (Nhạn Hình).</li><li>Phân bổ gỗ : sắt : đá theo tỉ lệ 3 : 3 : 4. Tránh đánh đất cấp cao nếu hao quân quá nhiều.</li></ul></div></div>
+ <p class="khprog"><b>Tiến độ: <span id="khN">${dn}</span> / ${tot}</b> bước đã đánh dấu xong <span class="note">(lưu trên trình duyệt này)</span></p>
+ ${steps('d1',G.d1,'Ngày 1')}${steps('d2',G.d2,'Ngày 2')}${steps('d34',G.d34,'Ngày 3–4')}
+ <h4 class="h4c">Đội 2: nuôi song song</h4>${tbl(['Thời gian','Ngưỡng','Việc cần làm','Kết quả và lưu ý'],G.d2team.map(r=>[E(r.time),E(r.cond),E(r.todo),`<span class="note">${E(r.res)}</span>`]))}
+ <h4 class="h4c">Đội hình khai hoang</h4><div class="cn3">${[['Viên–Đổng–Thái','Cấp 1–19 · đất 4/5/6 · trận Cánh Cung',['Viên Thiệu','Đổng Trác','Thái Văn Cơ'],['Chiết Xung Ngự Vũ','Càng Thắng Càng Mạnh','Vạch Đường Chỉ Lối'],['—','—','có thể thay Kim Trì'],['Toàn Thống','Tốc 120, còn lại Thống','Tốc 115, còn lại Trí'],'Ưu tiên kèo đất dễ. Sau cấp 20 chuyển Tả–Điền–Ninh.'],['Tả–Điền–Ninh','Cấp 20–32+ · đất 6/7/8/9 · trận Cánh Cung',['Tả Từ','Điền Phong','Trương Ninh'],['Chiết Xung Ngự Vũ','Lập Kế','Hiểu Rõ Thực Hư'],['Kim Thành Thang Trì','Liệu Sự Như Thần','Hoàng Thiên Hoặc Tâm'],['Toàn Trí','Toàn Tốc','Ưu tiên Thống vừa đủ, còn lại Trí'],'Đội đất 7–9, sau này thành đội 2. Thay thế: Né Tránh Nhuệ Khí / Đúc Giáp Hạ Khiên; Bó Tay Bất Lực; Càng Thắng Càng Mạnh / Lửa Rực Đốt Doanh.'],['Thương Tân Hỏa','Từ ngày 2 · đất 9–12 · trận Cánh Nhạn',['Khương Duy','Gia Cát Lượng SP','Lưu Bị'],['Càng Thắng Càng Mạnh','Chiết Xung Ngự Vũ','Không Thành Kế'],['Trừng Tiền Tì Hậu','Kỳ Chính Tương Sinh','Kim Thành Thang Trì'],['Toàn Trí','Ưu tiên Tốc, còn lại Trí','Toàn Trí'],'Chỉ dùng cho đất 9+ khi đã mở trận Cánh Nhạn. Viễn Chinh: Gia Cát Lượng SP đổi sang Cuồng Phong Nổi Lên.']].map(t=>`<div class="panel kht"><h4>${t[0]}</h4><p class="note">${t[1]}</p>${tbl(['',...t[2].map(hn)],[['CP 1',...t[3].map(E)],['CP 2',...t[4].map(E)],['Cộng điểm',...t[5].map(E)]])}<p class="note">${E(t[6])}</p></div>`).join('')}</div>
+ <h4 class="h4c">Mốc cấp đánh đất ngày 1</h4><p class="note">Ước tính của tác giả. Nếu hao quân nhiều, tiếp tục ở cấp đất thấp hơn.</p>${tbl(G.moc1[0],G.moc1.slice(1).map(r=>r.map(E)))}
+ <div class="cn2"><div><h4 class="h4c">Phồn vinh ngày 4 theo nghề</h4>${tbl(G.phonvinh[0],G.phonvinh.slice(1).map(r=>r.map(E)))}</div><div><h4 class="h4c">Mốc tiến độ theo ngày</h4>${tbl(G.mocngay[0],G.mocngay.slice(1).map(r=>r.map(E)))}</div></div>
+ <h4 class="h4c">Khai hoang theo mùa (S1–S16)</h4>${tbl(['Mùa','Mốc','Cách triển khai','Lưu ý'],G.theomua.map(r=>[`<b>${E(r[0])}</b>`,E(r[1]),E(r[2]),`<span class="note">${E(r[3])}</span>`]))}`;
+}
+function cnDT(){
+ return `<p class="note">11 phương án dùng 5 đội cùng lúc (mỗi tướng và chiến pháp chỉ ở một đội) cho S1–S3, theo cẩm nang Kim Hạo. Tên trận đã quy về 6 trận bản Việt. Xanh là tướng bạn có.</p>${DT.map(p=>{const hs=p.teams.flatMap(t=>t.h),oc=hs.filter(has).length;return `<details class="panel dtp"><summary><b>${E(p.plan)}</b> <span class="lb ${oc===15?'lb-ok':oc>=10?'lb-mid':'lb-bad'}">Có ${oc}/15 tướng</span></summary>${tbl(['Đội','Trận','Tướng 1','Tướng 2','Tướng 3'],p.teams.map((t,i)=>[`<b>${i+1}</b>`,E(t.fc||t.form)+(t.fc&&t.fc!==t.form?` <small class="note">(${E(t.form)})</small>`:''),...t.h.map((n,j)=>`${hn(n)}<div class="note">${(t.sk[j]||[]).map(E).join('<br>')}</div>`)]))}</details>`}).join('')}`;
+}
+function cnCD(){
+ const q=fold($('cdq')?.value||'');const all=$('cdall')?.checked;
+ const pool=LALL.filter(x=>x.src==='kh'&&(all||x.ss.includes(SEASON)));
+ const M=new Map();for(const x of pool)for(const h of x.heroes){const o=M.get(h.n)||{n:h.n,c:0,pts:{},bk:{},tr:{},pr:{},tt:{}};o.c++;const inc=(k,v)=>{v=(v||'').replace(/\s+/g,' ').trim();if(v)o[k][v]=(o[k][v]||0)+1};inc('pts',h.pts);inc('bk',h.books);inc('tr',h.troop);inc('pr',h.prio);inc('tt',h.trait);M.set(h.n,o)}
+ const top=(o,k)=>Object.entries(o[k]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([v,c])=>`${E(v)}${c>1?` <small class="note">×${c}</small>`:''}`).join('<br>');
+ const rows=[...M.values()].filter(o=>!q||fold(o.n).includes(q)).sort((a,b)=>(has(b.n)-has(a.n))||b.c-a.c);
+ return `<div class="cn2"><div class="panel"><h3>Cách đọc cột Cộng điểm</h3><ul><li><b>Toàn Trí / Toàn Võ / Toàn Thống / Toàn Tốc:</b> dồn hết điểm tự do vào chỉ số đó.</li><li><b>"30 Tốc, còn lại Võ"</b> hoặc <b>"Tốc 120, còn lại Thống"</b>: cộng chỉ số đầu đến mốc ghi, phần còn lại dồn vào chỉ số sau. Mốc Tốc dùng để ra đòn trước tướng nhất định.</li><li><b>"Thống #1 Trí toàn bộ"</b>: giữ tướng này có Thống cao nhất đội (thứ tự #1, #2, #3 giữa 3 tướng), rồi dồn hết vào Trí. Nhiều chiến pháp nhắm "tướng Thống cao nhất", và tướng hàng trước cần Thống cao để chịu đòn. Trang bị và ngựa có thể làm đổi thứ tự này, nên kiểm tra lại sau khi thay.</li><li><b>"Tốc #1"</b>: giữ tướng này nhanh nhất đội để ra đòn trước.</li></ul></div>
+ <div class="panel"><h3>Thao lược và ưu tiên trang bị</h3><ul><li><b>Thao lược</b> ghi theo dạng 《Sách chính》《Sách phụ 1》《Sách phụ 2》. Dấu * là tên dịch tham khảo, cần đối chiếu trong game.</li><li>Thao lược cùng tên trong một đội không cộng dồn, trừ Binh Lệnh.</li><li>Khi tẩy binh thư, ưu tiên: Né tránh > Tăng sát thương > Giảm sát thương > Trí > Thống (cẩm nang khai hoang, ngày 3).</li><li><b>Ưu tiên</b> là chỉ số chính cho trang bị và ngựa, ví dụ "Trí / Tiên công" = ưu tiên Trí rồi Tốc ra đòn.</li><li><b>Đặc tính</b> là đặc tính binh chủng tiến giai nên chọn (dấu * là tên dịch).</li></ul></div></div>
+ <div class="flt"><input type="search" id="cdq" placeholder="Tìm tướng" value="${E($('cdq')?.value||'')}"><label class="ckbox"><input type="checkbox" id="cdall" ${all?'checked':''}> Gộp mọi mùa và kịch bản</label></div>
+ <p class="note">${rows.length} tướng xuất hiện trong ${pool.length} đội của cẩm nang${all?'':' ở mùa đang chọn ('+E(SLAB[SEASON]||SEASON)+')'}. Mỗi ô ghi 2 cách dùng phổ biến nhất, ×N là số đội dùng. Tướng bạn có xếp trước.</p>
+ ${tbl(['Tướng','Cộng điểm','Thao lược','Binh chủng / Đặc tính','Ưu tiên trang bị'],rows.slice(0,150).map(o=>[`${hn(o.n)}<div class="note">${o.c} đội</div>`,top(o,'pts'),top(o,'bk'),top(o,'tr')+(Object.keys(o.tt).length?'<div class="note">'+top(o,'tt')+'</div>':''),top(o,'pr')]),'cdt')}`;
+}
+function cnTB(){const G=KHG;return `<h4 class="h4c">Trang bị theo vai trò và đặc kỹ</h4>${tbl(['Nhóm','Đối tượng','Cách dùng','Ghi chú'],G.trangbi.map(r=>[`<b>${E(r[0])}</b>`,E(r[1]),E(r[2]),`<span class="note">${E(r[3])}</span>`]))}<h4 class="h4c">S1 · Diễn Võ: nguyên tắc chọn đội</h4>${tbl(null,G.dienvo.map(r=>[`<b>${E(r[0])}</b>`,E(r[1]),E(r[2]),`<span class="note">${E(r[3]||'')}</span>`]))}`}
+function cnQT(){const G=KHG;return `<p class="note">Đối chiếu thứ tự kịch bản giữa file Kim Hạo và nguồn quốc tế (W1–W4).</p>${tbl(G.qt_map[0],G.qt_map.slice(1).map(r=>r.map(E)))}<h4 class="h4c">Trần Thương: 3 đội thành chính + 3 đội cận vệ</h4><p class="note">${E(G.qt_note)}</p>${tbl(['Vị trí','Đội · Trận','Tướng 1','Tướng 2','Tướng 3'],G.trthuong.map(t=>[`<b>${E(t.pos)}</b>`,E(t.team),...t.h.map((n,j)=>`${hn(n.replace(/ SP$/,''))}${/ SP$/.test(n)?' SP':''}<div class="note">${t.sk.map(s=>E(s[j])).join('<br>')}</div>`)]))}`}
+function cnTG(){const G=KHG;return `<h4 class="h4c">Tên trận trong cẩm nang và bản Việt</h4>${tbl(['Cẩm nang gọi','Thư viện dùng'],FORMVN.map(r=>[E(r[0]),`<b>${E(r[1])}</b>`]).concat([['Yển Nguyệt, Hình Móc','Trận mới ở các mùa sau (bản Trung); giữ nguyên tên']]))}<h4 class="h4c">Thuật ngữ Trung – Việt</h4>${tbl(G.gloss[0]&&G.gloss[0].length===4&&!/[\u4e00-\u9fff]/.test(G.gloss[0][0])?G.gloss[0]:['Tiếng Trung','Bản dịch','Nhóm','Ý nghĩa'],G.gloss.filter(r=>/[\u4e00-\u9fff]/.test(r[0])).map(r=>r.map(E)))}`}
+function consBySeason(s){
+ const C={};const add=(k,src,v,lab)=>{const c=(C[k]??={});if(!c[src]||v<c[src].v)c[src]={v,lab}};
+ for(const y of LALL){if(!(y.ss||['1']).includes(s))continue;const v=tierVal(y);if(v!=null)add(tkey(y),y.src,v,y.tier)}
+ for(const[h,t,,,ss]of WEB)if((ss||'1')===s)add(tkey(h),'web',tierVal({tv:0,tier:t}),t);
+ return C;
+}
+function cnDC(){
+ const out=[];
+ for(const s of['1','2','3']){const C=consBySeason(s);const seen=new Set();
+  for(const x of LALL){if(x.src!=='kh'||!x.ss.includes(s)||x.tv==null)continue;const k=tkey(x);if(seen.has(k))continue;seen.add(k);
+   const by=C[k]||{};const o=Object.entries(by).filter(([src])=>src!=='kh');
+   const kv=by.kh?.v??x.tv;let ov=null;if(o.length){let sw=0,sv=0;for(const[src,b]of o){sw+=SW[src]||0.5;sv+=(SW[src]||0.5)*b.v}ov=sv/sw}
+   out.push({s,x,kv,ov,o,d:ov==null?null:kv-ov})}}
+ const verdict=r=>r.ov==null?'<span class="lb lb-mid">Chỉ Kim Hạo xếp</span>':Math.abs(r.d)<=0.35?'<span class="lb lb-ok">Khớp</span>':r.d<0?'<span class="lb lb-bad">Kim Hạo đánh giá cao hơn</span>':'<span class="lb lb-own">Nguồn khác đánh giá cao hơn</span>';
+ const sorted=out.sort((a,b)=>a.s.localeCompare(b.s)||((b.d==null?-1:Math.abs(b.d))-(a.d==null?-1:Math.abs(a.d))));
+ const n=k=>out.filter(r=>k(r)).length;
+ return `<p>So tier của ${out.length} đội có xếp hạng trong cẩm nang (S1–S3) với các nguồn khác cho cùng bộ 3 tướng (Doc tổng hợp, Excel, sgmdtx, lubo, 18183, 17173, 52pk, Tencent). Lệch không quá 0,35 bậc thì coi là khớp.</p><div class="cn4">${[['Khớp',n(r=>r.d!=null&&Math.abs(r.d)<=0.35)],['Kim Hạo cao hơn',n(r=>r.d!=null&&r.d<-0.35)],['Nguồn khác cao hơn',n(r=>r.d!=null&&r.d>0.35)],['Chỉ Kim Hạo xếp',n(r=>r.d==null)]].map(r=>`<div class="mile"><b>${r[1]}</b><span>${r[0]}</span></div>`).join('')}</div>
+ ${(()=>{const st=['1','2','3'].map(ss=>{const r=out.filter(o=>o.s===ss&&o.d!=null);const m=r.length?r.reduce((a,o)=>a+o.d,0)/r.length:null;return {ss,n:r.length,m}}).filter(o=>o.n);return `<div class="panel"><h3>Nhận xét</h3><ul>${st.map(o=>`<li><b>S${o.ss}</b> (${o.n} đội so được): trung bình Kim Hạo xếp ${Math.abs(o.m)<0.15?'ngang':o.m>0?`thấp hơn ${o.m.toFixed(1).replace('.',',')} bậc`:`cao hơn ${(-o.m).toFixed(1).replace('.',',')} bậc`} so với các nguồn khác.</li>`).join('')}<li>Kim Hạo chấm chặt tay hơn ở cả ba mùa. Ví dụ ở S1, Đồng Tước Cung, Thục Kiếm và Hổ Vệ được các nguồn khác gọi T0 nhưng Kim Hạo chỉ cho T1–T1.5. Lý do có thể là cẩm nang tính cả giai đoạn cuối mùa, khi đối thủ đã nhiều sao đỏ và có đội khắc chế (đây là suy đoán, cẩm nang không ghi rõ).</li><li>Thư viện không bỏ tier nguồn nào. Tier đồng thuận ở tab Đội hình và Kế hoạch lấy trung bình có trọng số, Kim Hạo nặng ngang Doc tổng hợp và Excel (trọng số 1). Vì vậy đội 1 của bạn vẫn là Lưu Bị – Trương Phi – Hoàng Trung.</li><li>Đội lệch từ 1 bậc trở lên nên coi là "tuỳ tình huống": mạnh khi gặp đúng kèo, nhưng chưa chắc trụ được cả mùa.</li></ul></div>`})()}
+ <p class="note">Đội "chỉ Kim Hạo xếp" thường là đội dùng tướng mới của mùa, chưa nguồn nào khác chấm. Đội lệch nhiều nên đọc ghi chú của cẩm nang (thường là điều kiện sao đỏ hoặc khắc chế) trước khi đầu tư.</p>
+ ${tbl(['Mùa','Đội (Kim Hạo)','Tier Kim Hạo','Nguồn khác','Đánh giá'],sorted.map(r=>[`S${r.s}`,`<b>${E(r.x.name)}</b><div>${r.x.heroes.map(h=>hn(h.n)).join(' · ')}</div>`,E(r.x.tier),r.o.length?r.o.map(([src,b])=>`${E(SNAME[src]||src)}: ${E(b.lab)}`).join('<br>'):'<span class="note">–</span>',verdict(r)+(r.d!=null&&Math.abs(r.d)>0.35?`<div class="note">lệch ${Math.abs(r.d).toFixed(1).replace('.',',')} bậc</div>`:'')]))}`;
+}
+const CNT=[['meta','Meta & binh chủng'],['kh','Khai hoang 4 ngày'],['dt','5 đội đồng thời'],['cd','Cộng điểm & thao lược'],['tb','Trang bị & cơ chế'],['dc','Đối chiếu tier'],['qt','Quốc tế'],['tg','Thuật ngữ']];
+function renderCN(){
+ if(!KHG){$('cnBody').innerHTML='<p class="note">Đang tải…</p>';return}
+ $('cnTabs').innerHTML=CNT.map(([k,l])=>`<button class="chip" data-cn="${k}" aria-pressed="${k===cnTab}">${l}</button>`).join('');
+ $('cnBody').innerHTML=({meta:cnMeta,kh:cnKH,dt:cnDT,cd:cnCD,tb:cnTB,dc:cnDC,qt:cnQT,tg:cnTG})[cnTab]();
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cn],[data-gos]');if(!b)return;if(b.dataset.cn){cnTab=b.dataset.cn;try{sessionStorage.setItem('tqc-cn',cnTab)}catch(_){}renderCN();window.scrollTo({top:$('cam-nang').offsetTop-60})}else{$('season').value=b.dataset.gos;setSeason(b.dataset.gos);location.hash='doi-hinh'}});
+document.addEventListener('change',e=>{if(e.target.classList?.contains('khck')){const d=khDone();e.target.checked?d.add(e.target.dataset.kh):d.delete(e.target.dataset.kh);try{localStorage.setItem('tqc-khdone',JSON.stringify([...d]))}catch(_){}const n=$('khN');if(n)n.textContent=[...d].filter(k=>/^d(1|2|34)\d/.test(k)).length}if(e.target.id==='cdall')renderCN()});
+document.addEventListener('input',e=>{if(e.target.id==='cdq'){const v=e.target.value,p=e.target.selectionStart;renderCN();const n=$('cdq');n.focus();n.setSelectionRange(p,p)}});
+try{cnTab=sessionStorage.getItem('tqc-cn')||'meta'}catch(_){}
+
+/* ---------- Kế hoạch: gán chiến pháp, mỗi chiến pháp 1 bản ---------- */
+let CPOOL=null,CTI=null;
+function cpTI(){if(!CTI){CPOOL=comboPool();CTI={};for(const i of CPOOL)if(!CTI[i.n])CTI[i.n]=i}return CTI}
+function teamSk(team){const T=cpTI(),r=[];for(const t of team){const hc=HCI[t.h.n];if(hc?.own&&T[hc.own])r.push({...T[hc.own],who:t.h.n,own:true});for(const sl of t.slots)if(sl.got&&T[sl.got])r.push({...T[sl.got],who:t.h.n,sub:!!sl.sub})}return r}
+function teamCombos(team){const S=teamSk(team),out=[],seen=new Set();for(const a of S)for(const b of S){const y=cSyn(a,b);if(!y)continue;const k=a.n+'>'+b.n;if(seen.has(k))continue;seen.add(k);out.push({a,b,y})}return out}
+function bestSub(n,cand,team,ref,alt0){
+ const T=cpTI(),S=teamSk(team),R=ref?T[ref.n]:null;let best=null,bs=-1e9;
+ for(const c of cand){const ci=T[c];if(!ci)continue;const f=fit(n,c)[0];let sc=f==='Hợp'?3:f==='Tạm được'?1:-6;
+  let cb=0;for(const o of S){if(o.n===c)continue;if(cSyn(ci,o))cb++;if(cSyn(o,ci))cb++}sc+=Math.min(cb,3)*2.5;
+  if(R){if(ci.t===R.t)sc+=1;if(ci.tg.B===R.tg.B&&ci.tg.M===R.tg.M)sc+=1;if(R.tg.heal&&ci.tg.heal)sc+=1;if(R.tg.red&&ci.tg.red)sc+=1;if(R.tg.app.length&&ci.tg.app.length)sc+=1}
+  if(alt0.has(c))sc+=1.5;sc+=Math.min(1,(ci.cnt||0)/400);
+  if(sc>bs){bs=sc;best=c}}
+ return best;
+}
+function kitHtml(x,team,i,hc,need){
+ const T=cpTI(),nSub=team.reduce((a,t)=>a+t.slots.filter(z=>z.sub||!z.got).length,0);
+ const rows=team.map(({h,slots})=>{const own=HCI[h.n]?.own;return `<tr class="${hc[h.n]?.length>1?'dupH':''}"><th scope="row"><b style="color:${col(h.n)}">${esc(h.n)}</b>${has(h.n)?'':' <span class="note">(chưa có)</span>'}${own?`<div class="note">Tự mang: ${esc(own)}</div>`:''}</th>${slots.map(sl=>{if(sl.orig&&(!sl.got||sl.sub))(need[splitSk(sl.orig)[0]]??=[]).push(i+1);return `<td>${sl.got?(sl.sub?`<mark>${esc(sl.got)}</mark><div class="x">thay ${esc(sl.orig||'ô trống')}</div>`:`<span class="ok">${esc(sl.got)}</span>`):`<mark class="bad">thiếu ${esc(sl.orig||'chiến pháp')}</mark>`}</td>`}).join('')}</tr>`}).join('');
+ const C=teamCombos(team);
+ const GK=new Map();for(const c of C){const k=c.a.n+'|'+c.y.k+'|'+(c.y.s||'');if(!GK.has(k))GK.set(k,{a:c.a,y:c.y,bs:[]});const g=GK.get(k);if(!g.bs.some(z=>z.n===c.b.n))g.bs.push(c.b)}
+ const GL=[...GK.values()].sort((p,q)=>q.bs.length-p.bs.length);
+ const vb=y=>y.k==='st'?`đặt ${y.s}, làm mạnh hơn`:y.k==='gen'?`đặt ${y.s}, kích hoạt chiến pháp ăn theo trạng thái bất lợi`:y.k==='amp'?'tăng sát thương địch phải nhận, ngay trước đòn của':y.k==='bB'?'tăng Hội Tâm/Phá Giáp cho đòn binh đao của':'tăng Kỳ Mưu/Xem Thấu cho đòn mưu lược của';
+ const cHtml=GL.length?`<ul class="tcl">${GL.slice(0,6).map(g=>`<li><b>${esc(g.a.n)}</b> <span class="note">(${esc(g.a.who)})</span>${g.a.sub?' <span class="lb lb-mid">chiến pháp thay</span>':''} ${vb(g.y)}: ${g.bs.map(b=>`<b>${esc(b.n)}</b> <span class="note">(${esc(b.who)})</span>${b.sub?' <span class="lb lb-mid">thay</span>':''}`).join(', ')}.</li>`).join('')}</ul>`:'<p class="note">Chưa thấy cặp combo rõ ràng giữa các chiến pháp trong đội; đội dựa vào sức mạnh riêng của từng tướng.</p>';
+ const orig=x.heroes.map(h=>`${esc(h.n)}: ${((h.sk||[]).length?h.sk:(h.opt||[]).slice(0,2)).map(s=>esc(splitSk(s)[0])).join(', ')||'–'}`).join(' · ');
+ return `<div class="kitw"><p class="kith">${nSub?`<b>Bộ chiến pháp đề xuất cho cả đội</b> <span class="note">· đã chỉnh ${nSub} ô vì kho thiếu chiến pháp gốc, chọn chiến pháp thay theo combo với đồng đội</span>`:'<b>Bộ chiến pháp cả đội</b> <span class="note">· đúng bài gốc</span>'}</p>
+ <div class="scroll"><table class="kit"><thead><tr><th>Tướng</th><th>Chiến pháp 1</th><th>Chiến pháp 2</th></tr></thead><tbody>${rows}</tbody></table></div>
+ ${nSub?`<p class="note kito">Bộ gốc của nguồn: ${orig}</p>`:''}
+ <div class="tcw"><b>Combo trong đội (${C.length} cặp)</b>${cHtml}</div></div>`;
+}
+function assign(P){
+ const used=new Set(),out=[];
+ const take=s=>{used.add(s);return s};
+ const free=s=>s&&mysk.has(s)&&!used.has(s);
+ for(const x of P){
+  const team=x.heroes.map(h=>{
+   const slots=(h.sk||[]).slice(0,2).map(s=>({orig:s}));
+   while(slots.length<2)slots.push({orig:null,pool:h.opt||[]});
+   return{h,slots}});
+  // lượt 1: chiến pháp gốc đang có
+  for(const t of team)for(const sl of t.slots){if(sl.orig){const o=splitSk(sl.orig).find(free);if(o)sl.got=take(o)}else{const o=(sl.pool||[]).find(free);if(o)sl.got=take(o)}}
+  // lượt 2: thay thế
+  for(const t of team)for(const sl of t.slots){if(sl.got)continue;
+   const mine=t.slots.map(z=>z.got);
+   const ref=sl.orig?SCI[splitSk(sl.orig)[0]]:null;
+   const alts=[...(t.h.alt||'').split(/\s*[,/]\s*/),...(HCI[t.h.n]?.carry||[]),...heroFreq(t.h.n).map(a=>a[0]),
+    ...SCAT.filter(s=>ref&&s.t===ref.t&&s.sp.some(p=>ref.sp.includes(p))).map(s=>s.n),
+    ...SCAT.filter(s=>ref&&s.t===ref.t).map(s=>s.n),...SCAT.map(s=>s.n)];
+   const alt0=new Set(alts.slice(0,12).map(s=>s.trim()));
+   const cand=[...new Set([...alts.map(s=>s.trim()),...mysk])].filter(s=>free(s)&&!mine.includes(s));
+   const o=bestSub(t.h.n,cand,team,ref,alt0);
+   if(o){sl.got=take(o);sl.sub=true}
+  }
+  out.push({x,team});
+ }
+ return out;
+}
+function renderPlan(){
+ const P=plan.map(pid=>{const[id,sub]=pid.split('|');const x=L.find(y=>y.id===id);if(!x||!sub)return x;const[f,t]=sub.split('>');return{...x,ott:trioTier(x),subNote:`${t} thay ${f}`,heroes:x.heroes.map(h=>h.n===f?{n:t,sk:h.sk,alt:h.alt,opt:h.opt,sub:f}:h)}}).filter(Boolean);
+ const A=assign(P);
+ const hc={};P.forEach((x,i)=>x.heroes.forEach(h=>(hc[h.n]??=[]).push(i+1)));
+ const need={};
+ $('plan').innerHTML=A.length?A.map(({x,team},i)=>`<div class="slot"><div class="top"><h3 style="font-size:18px">${(()=>{const tt0=x.ott||trioTier(x);const tt=tt0&&x.subNote?{...tt0,tv:tt0.tv+0.3,t:tLabel(tt0.tv+0.3)}:tt0;const t=tt?.t||x.tier;return t?`<span title="Tier đồng thuận giữa các nguồn: ${esc(tierWhy(tt))}" class="tier ${tcls(tt?.tv??x.tv)}" style="margin-right:8px;vertical-align:2px">${esc(t)}</span>`:'<span class="tier tn" style="margin-right:8px;vertical-align:2px">–</span>'})()}Đội ${i+1}${x.name?': '+esc(x.name):''}</h3><button class="btn" data-del="${esc(x.id)}">Bỏ</button></div><div class="meta" style="margin:4px 0 2px">${(()=>{const T=x.ott||trioTier(x);return T?`<span><b>Tier đồng thuận ${esc(T.t)}</b> · ${T.n} nguồn${x.subNote?` · tự ghép nên tính ${esc(tLabel(T.tv+0.3))}`:''}</span>`:(x.tier?`<span>Tier ${esc(x.tier)}</span>`:'<span>Chưa có tier</span>')})()}${x.subNote?`<span><mark>Tự ghép: ${esc(x.subNote)}</mark></span>`:''}<span>Bản gốc: ${esc(SRC[x.src])} ${esc(x.id)}</span></div>${(()=>{const T=x.ott||trioTier(x);return T?`<details class="tsrc"><summary>Từng nguồn xếp tier ra sao</summary>${esc(tierWhy(T))} · điểm ${T.tv.toFixed(2)} (càng nhỏ càng mạnh)</details>`:''})()}${kitHtml(x,team,i,hc,need)}${(()=>{const FB=formBlock(x,team.map(({h,slots})=>({n:h.n,sk:slots.map(z=>z.got).filter(Boolean)})));return `<p class="fline"><b>Trận ${esc(FB.f)}</b> · Hàng trước: <b>${esc(FB.front.join(', '))}</b>${FB.back.length?` · Hàng sau: ${esc(FB.back.join(', '))}`:''}</p>`})()}${(ANA['P'+i]=()=>analyze(x,team.map(({h,slots})=>({n:h.n,sk:slots.map(z=>z.got).filter(Boolean),h,sub:!!h.sub}))),'')}<details class="anad" data-ana="P${i}"><summary>Phân tích đội: vì sao ghép, thứ tự phát động, thao lược</summary><div class="anab"></div></details></div>`).join(''):'<div class="slot"><p>Chưa có đội nào. Bấm "Tự xếp 5 đội" hoặc thêm từ tab Đội hình.</p></div>';
+ delete need[''];
+ const dupH=Object.entries(hc).filter(([,v])=>v.length>1);
+ const nl=Object.entries(need).sort((a,b)=>b[1].length-a[1].length);
+ const usedN=A.flatMap(a=>a.team.flatMap(t=>t.slots.map(s=>s.got))).filter(Boolean).length;
+ $('planSum').innerHTML=`<h3>Kiểm tra</h3>${!P.length?'<p class="note">Thêm đội để kiểm tra.</p>':`<p>${dupH.length?`<mark class="bad">Trùng tướng:</mark> ${dupH.map(([n,v])=>esc(n)+' (đội '+v.join(', ')+')').join('; ')}`:'Không trùng tướng.'}</p><p>Đã gán ${usedN} chiến pháp, mỗi chiến pháp chỉ dùng một lần. <span class="ok">Xanh</span> là đúng bài gốc, <mark>vàng</mark> là chiến pháp thay thế từ kho của bạn.</p><p><b>Nên kiếm thêm (${nl.length})</b> <span class="note">chiến pháp gốc đang phải thay</span></p><ul>${nl.map(([n,v])=>`<li>${esc(n)} <span class="note">đội ${v.join(', ')}${mysk.has(n)?' · bạn có 1 bản, đã dùng ở đội khác':''}</span></li>`).join('')}</ul>`}`;
+}
+const tierVal=y=>{if(y.tv==null)return null;const n=(String(y.tier||'').match(/\d+(?:\.\d+)?/g)||[]).map(Number);let v=n.length?n.reduce((p,c)=>p+c,0)/n.length:y.tv;if(/\+$/.test(y.tier))v-=0.05;if(/-$/.test(y.tier))v+=0.05;return v};
+const tkey=x=>(x.heroes?x.heroes.map(h=>h.n):x).slice().sort().join('|');
+const SW={doc1:1,xlsx:1,kh:1,web:0.9,sg:0.8,lubo:0.6,doc2:0.5};
+const SNAME={kh:'Cẩm nang Kim Hạo',doc1:'Doc tổng hợp S1',xlsx:'Excel 25 đội',web:'bài viết ngoài',sg:'sgmdtx',lubo:'lubo.vn',doc2:'tier tướng (Doc 2)'};
+const WEB=[[['Lỗ Túc','Tôn Quyền','Lục Tốn'],'T0','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Chu Du','Tiểu Kiều','Tôn Quyền'],'T1','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Đại Kiều','Chu Du','Tiểu Kiều'],'T1','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Chu Du','Đại Kiều','Hoàng Cái'],'T1','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Lỗ Túc','Lữ Mông','Lục Tốn'],'T1','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Tôn Kiên','Tôn Quyền','Tôn Sách'],'T1','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Đại Kiều','Tôn Sách','Thái Sử Từ'],'T1','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Tôn Thượng Hương','Đại Kiều','Tôn Quyền'],'T1','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Từ Thịnh','Đại Kiều','Tôn Sách'],'T1','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Từ Thịnh','Đại Kiều','Tôn Thượng Hương'],'T1','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Đại Kiều','Lỗ Túc','Lục Tốn'],'T1','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Lỗ Túc','Chu Du','Tôn Quyền'],'T1','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Từ Thịnh','Đại Kiều','Lục Tốn'],'T1','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Lục Tốn','Tôn Quyền','Hoàng Cái'],'T1','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Lục Tốn','Đại Kiều','Hoàng Cái'],'T2','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Trình Phổ','Tôn Quyền','Cam Ninh'],'T2','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Tôn Kiên','Đại Kiều','Tôn Sách'],'T2','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Lỗ Túc','Chu Du','Lữ Mông'],'T2','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Hoàng Cái','Chu Du','Tiểu Kiều'],'T2','18183: S2 tier đội Ngô','https://www.18183.com/sg/5501793.html','2'],[['Triệu Vân','Gia Cát Lượng','Lưu Bị'],'T0','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Triệu Vân','Mã Siêu','Trương Phi'],'T0','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Lưu Bị','Pháp Chính','Mã Siêu'],'T0','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Pháp Chính','Gia Cát Lượng','Từ Thứ'],'T0','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Lưu Bị','Gia Cát Lượng','Hoàng Trung'],'T1','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Lưu Bị','Trương Phi','Hoàng Trung'],'T1','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Lưu Bị','Quan Vũ','Trương Phi'],'T1','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Triệu Vân','Gia Cát Lượng','Hoàng Nguyệt Anh'],'T1','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Triệu Vân','Mã Siêu','Hoàng Nguyệt Anh'],'T1','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Từ Thứ','Gia Cát Lượng','Hoàng Nguyệt Anh'],'T1','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Lưu Bị','Pháp Chính','Hoàng Trung'],'T1','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Mã Siêu','Gia Cát Lượng','Hoàng Nguyệt Anh'],'T1','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Lưu Bị','Trương Phi','Từ Thứ'],'T1','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Lưu Bị','Trương Phi','Mã Siêu'],'T1','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Chu Thương','Quan Vũ','Quan Bình'],'T2','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Triệu Vân','Trương Phi','Hoàng Trung'],'T2','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Triệu Vân','Từ Thứ','Hoàng Nguyệt Anh'],'T2','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Chu Thương','Mã Siêu','Mã Vân Lộc'],'T2','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Pháp Chính','Gia Cát Lượng','Hoàng Nguyệt Anh'],'T2','18183: S2 tier đội Thục','https://www.18183.com/sg/5501637.html','2'],[['Tào Tháo','Mã Siêu','Viên Thiệu'],'T0','17173: S2 tier list (T0-, ghi là T0.3)','https://news.17173.com/content/12242025/232618726.shtml','2'],[['Lưu Bị','Triệu Vân','Điêu Thuyền'],'T0','17173: S2 tier list (T0-, ghi là T0.3)','https://news.17173.com/content/12242025/232618726.shtml','2'],[['Quan Vũ','Hạ Hầu Đôn','Đặng Ngải'],'T0','17173: S2 tier list (T0-, ghi là T0.3)','https://news.17173.com/content/12242025/232618726.shtml','2'],[['Tào Tháo','Tôn Quyền','Lục Tốn'],'T0.3','17173: S2 tier list (T0-, ghi là T0.3)','https://news.17173.com/content/12242025/232618726.shtml','2'],[['Lữ Bố','Đổng Trác','Trần Cung'],'T0.3','17173: S2 tier list (T0-, ghi là T0.3)','https://news.17173.com/content/12242025/232618726.shtml','2'],[['Chu Thái','Viên Thiệu','Mã Siêu'],'T0','17173: S3 tier list','https://news.17173.com/content/12292025/201315891.shtml','3'],[['Triệu Vân','Cam Phu Nhân','Điêu Thuyền'],'T0','17173: S3 tier list','https://news.17173.com/content/12292025/201315891.shtml','3'],[['Tào Tháo','Tuân Úc','Tư Mã Ý'],'T0','17173: S3 tier list','https://news.17173.com/content/12292025/201315891.shtml','3'],[['Tào Tháo','Tôn Quyền','Lục Tốn'],'T0','17173: S3 tier list','https://news.17173.com/content/12292025/201315891.shtml','3'],
+[['Chu Du','Tiểu Kiều','Đại Kiều'],'T0','52pk: S1 Top 2 "Đồng Tước Cung"','https://www.52pk.net/news/mljp3151.html'],
+[['Chu Du','Tiểu Kiều','Lỗ Túc'],'T0','52pk: biến thể Đồng Tước Cung','https://www.52pk.net/news/mljp3151.html'],
+[['Chu Du','Tiểu Kiều','Tôn Quyền'],'T0','52pk: biến thể Đồng Tước Cung','https://www.52pk.net/news/mljp3151.html'],
+[['Lưu Bị','Trương Phi','Hoàng Trung'],'T0','52pk: S1 Top 3 "Đào Viên Cung"','https://www.52pk.net/news/mljp3151.html'],
+[['Từ Thứ','Chân Lạc','Viên Thiệu'],'T0.5','52pk: S1 Top 4','https://www.52pk.net/news/mljp3151.html'],
+[['Lưu Bị','Trương Phi','Từ Thứ'],'T0.5','52pk: S1 Top 4 (Thục kiếm kỵ)','https://www.52pk.net/news/mljp3151.html'],
+[['Gia Cát Lượng','Triệu Vân','Hoàng Nguyệt Anh'],'T0.5','52pk: S1 Top 5','https://www.52pk.net/news/mljp3151.html'],
+[['Tào Tháo','Lữ Bố','Điêu Thuyền'],'T0.5','Tencent News: đội phản kích Lữ Bố','https://news.qq.com/rain/a/20240628A0AN3600'],
+[['Triệu Vân','Gia Cát Lượng','Đổng Trác'],'T1','Tencent News: đội chỉ huy, dự phòng','https://news.qq.com/rain/a/20240628A0AN3600']];
+let CT=null,HT=null;
+const tLabel=v=>v==null?'–':v<=0.15?'T0':v<=0.4?'T0.3':v<=0.65?'T0.5':v<=0.9?'T0.8':v<=1.25?'T1':'T2';
+function trioTier(x){
+ if(!CT){CT={};HT={};
+  TIERS.forEach(r=>{const v=r[0].startsWith('T0.8')?0.9:(parseFloat(r[0].replace('T',''))||0);r.slice(1).flat().forEach(n=>{if(HT[n]==null)HT[n]=v})});
+  const add=(k,src,v,lab)=>{const c=(CT[k]??={by:{}});const b=c.by[src];if(!b)c.by[src]={v,lab,n:1};else{b.n++;if(v<b.v){b.v=v;b.lab=lab}}};
+  for(const y of L){const v=tierVal(y);if(v!=null)add(tkey(y),y.src,v,y.tier)}
+  for(const[h,t,,,ss]of WEB)if((ss||'1')===SEASON)add(tkey(h),'web',tierVal({tv:0,tier:t}),t);
+ }
+ const k=tkey(x);const c=CT[k];if(!c)return null;
+ if(c.v==null){const names=k.split('|');const hv=names.map(n=>HT[n]??1.2);const by=SEASON==='1'?{...c.by,doc2:{v:hv.reduce((a,b)=>a+b,0)/3,lab:names.map(n=>n+' '+(HT[n]!=null?tLabel(HT[n]):'?')).join(', ')}}:{...c.by};
+  let sw=0,sv=0;for(const[s0,b]of Object.entries(by)){sw+=SW[s0];sv+=SW[s0]*b.v}
+  c.n=Object.keys(c.by).length;c.v=sv/sw+0.25/c.n;c.by2=by;c.t=tLabel(c.v);c.n=Object.keys(c.by).length}
+ return{tv:c.v,t:c.t,by:c.by2,n:c.n}
+}
+const tierWhy=tt=>tt?Object.entries(tt.by).map(([s0,b])=>`${SNAME[s0]}: ${s0==='doc2'?b.lab:b.lab+(b.n>1?' ×'+b.n:'')}`).join(' · '):'';
+function autoPlan(){
+ if(!owned.size){location.hash='kho';return}
+ const tvOf=x=>trioTier(x)?.tv??1.5;
+ const rank=(x,pen=0)=>{const[a,b]=skCov(x);return (tvOf(x)+pen*0.3)*100+(x.tv??1.5)*0.05+({xlsx:0,kh:0.005,doc1:0.01,sg:0.02,lubo:0.03}[x.src]??0.04)+0.04*(b-a)+(b<6?0.08:0)};
+ // ứng viên: đủ 3 tướng, hoặc thiếu 1 tướng thay được bằng tướng cùng phe (phạt 0,5 bậc tier)
+ const C=[];
+ for(const x of L){const miss=x.heroes.filter(h=>!has(h.n));
+  if(!miss.length)C.push({x,r:rank(x)});
+  else if(miss.length===1&&FAC[miss[0].n])C.push({x,m:miss[0],r:rank(x,1)})}
+ C.sort((a,b)=>a.r-b.r);
+ // tìm bộ 5 đội không trùng tướng: ưu tiên đủ số đội, rồi tổng hạng (tier) tốt nhất
+ const CC=C.slice(0,80);let best={n:-1,sc:1e18,pick:[]};let nodes=0;
+ const tryPick=(c,used)=>{const x=c.x;if(x.heroes.some(h=>h!==c.m&&h.n!==WILD&&used.has(h.n)))return null;
+  if(!c.m)return{id:x.id,add:x.heroes.map(h=>h.n)};
+  const mh=HCI[c.m.n]||{};const pool=[...owned].filter(n=>!used.has(n)&&!x.heroes.some(h=>h.n===n));
+  const sub=pool.find(n=>FAC[n]===FAC[c.m.n]&&HCI[n]?.troop&&HCI[n].troop===mh.troop)||pool.find(n=>FAC[n]===FAC[c.m.n]);
+  if(!sub)return null;return{id:x.id+'|'+c.m.n+'>'+sub,add:[...x.heroes.filter(h=>h!==c.m).map(h=>h.n),sub]}};
+ const dfs=(i,used,pick,sc)=>{if(++nodes>40000)return;
+  if(pick.length>best.n||(pick.length===best.n&&sc<best.sc))best={n:pick.length,sc,pick:pick.slice()};
+  if(pick.length>=5)return;
+  for(let k=i;k<CC.length;k++){const c=CC[k];if(best.n===5&&sc+c.r*(5-pick.length)>=best.sc)break;const t=tryPick(c,used);if(!t)continue;
+   const u=new Set(used);t.add.forEach(n=>u.add(n));pick.push(t.id);dfs(k+1,u,pick,sc+c.r);pick.pop()}};
+ dfs(0,new Set(),[],0);
+ const pick=best.pick.slice().sort((p,q)=>CC.find(c=>p.startsWith(c.x.id)).r-CC.find(c=>q.startsWith(c.x.id)).r);
+ plan=pick;save();renderPlan();
+ if(!pick.length)$('planSum').innerHTML='<h3>Kiểm tra</h3><p>Kho tướng hiện chưa đủ 3 tướng cho đội nào. Thử lọc "Thiếu tối đa 1 tướng" ở tab Đội hình.</p>';
+}
+const GLOSS=[['Hội Tâm','Khi gây binh đao, có xác suất tăng 50% sát thương lần đó.'],['Kỳ Mưu','Khi gây mưu lược, có xác suất tăng 50% sát thương lần đó.'],['Phá Giáp','Khi gây binh đao, bỏ qua một phần Thống Lĩnh của mục tiêu.'],['Xem Thấu','Khi gây mưu lược, bỏ qua một phần Trí Lực của mục tiêu.'],['Đảo Qua','Gây binh đao thì hồi binh theo lượng sát thương.'],['Công Tâm','Gây mưu lược thì hồi binh theo lượng sát thương.'],['Liên Kích','Đánh thường thêm 1 lần.'],['Phản Kích','Bị đánh thường thì có xác suất đánh trả mạnh (không kích hoạt truy kích, tối đa 5 lần mỗi hiệp).'],['Né Tránh','Có xác suất vô hiệu một lần sát thương.'],['Tỉnh Táo','Miễn mọi khống chế.'],['Chống Đỡ','Giữ tối đa 2 lớp; khi nhận sát thương tiêu 1 lớp, sát thương lần đó còn 70–90%.'],['Lũ Lụt','Giảm 20 Thống Lĩnh.'],['Hỏa Công','Giảm 15 Trí Lực.'],['Bão Tố','Giảm 30 Tốc độ.'],['Sợ Hãi','Nhận thêm 10% sát thương.'],['Yêu Thuật','Sát thương Hội Tâm và Kỳ Mưu giảm 15%.'],['Kinh Sợ','Không thể hành động (khống chế).'],['Tước Vũ Khí','Không thể đánh thường (khống chế).'],['Hết Kế','Không thể phát động chiến pháp chủ động (khống chế).'],['Hỗn Loạn','Đánh thường, truy kích và chủ động chọn mục tiêu bừa ở cả hai phe (khống chế).'],['Khiêu Khích','Bị buộc đánh thường vào người khiêu khích (khống chế).'],['Suy Yếu','Sát thương cuối cùng gây ra giảm 70% (khống chế).'],['Cạn Lương','Hiệu quả hồi binh nhận được giảm 70% (khống chế).'],['1 tướng hàng trước','Hàng trước phe mình giảm 12% sát thương nhận (theo Trí Lực); tỉ lệ bị nhắm cố định 85%.'],['2 tướng hàng trước','Tướng Thống thấp nhất tăng 20% sát thương lên hàng trước địch; mỗi hiệp đánh 1–2 địch ngẫu nhiên 160% (hệ theo Võ hoặc Trí cao hơn).'],['3 tướng hàng trước','Cuối mỗi hiệp, tướng Trí cao nhất gây 60% mưu lược lên toàn địch (thêm theo tổng lượng hồi binh của đội).']];
+const CURL=[
+[['Chu Du','Tiểu Kiều','Đại Kiều'],`"Đồng Tước Cung", đội được nhiều nguồn đồng thuận nhất mà bạn ráp đủ: Doc tổng hợp S1 xếp T0, lubo có 5 bản đều T0, 52pk xếp Top 2 mùa S1, Tencent News gọi là T0. Excel xếp T0.5, sgmdtx xếp T1.<br>• <b>Chu Du là động cơ.</b> Tự mang Ứng Biến Thắng Địch: mỗi khi <i>bất kỳ tướng nào</i> nhận trạng thái bất thường, có 70% xác suất đánh mưu lược lên 2 địch, tối đa 4 lần mỗi hiệp. Đủ 4 lần thì hồi binh cả đội.<br>• <b>Hai chị em Kiều vừa hồi vừa đặt trạng thái.</b> Đầu mỗi hiệp, Đại Kiều tăng 20% sát thương mà 2 địch phải nhận và hồi binh 2 đồng minh. Tiểu Kiều đặt Suy Yếu (địch giảm 70% sát thương gây ra) và hồi binh 2 đồng minh. Như vậy mỗi hiệp có hai nguồn hồi cộng thêm Suy Yếu, nên đội rất bền, và mỗi trạng thái đặt lên địch lại kích hoạt Chu Du.<br>• <b>Bài gốc:</b> Đại Kiều mang Bóc Lột Tàn Nhẫn và Chặn Đường Lương Địch. Chu Du mang Hiền Tài Phò Tá và Nói Cười Diệt Địch. Tiểu Kiều mang Lửa Rực Đốt Doanh và Liệu Sự Như Thần. Các chiến pháp này đều đặt trạng thái, hoặc ăn thêm sát thương khi địch có trạng thái.<br>• <b>Duyên:</b> Cố Khúc Xướng Họa (Chu Du + Tiểu Kiều) +4% tỉ lệ phát động. Ngô Cung Lãnh Bế (Đại Kiều + Tiểu Kiều) +20 Trí Lực.<br>• <b>Thao lược vàng:</b> Tương Tư Văn Phú của Đại Kiều khiến hiệu ứng bất lợi từ chiến pháp của Đại Kiều đánh lên toàn địch, đổi lại lượng hồi giảm.<br>• <b>Điểm yếu (theo 52pk):</b> thua đội Hổ Vệ (Tào Tháo, Điển Vi) và kết quả kém ổn định hơn khi các đội khắc chế xuất hiện. Cả đội là tướng Trí nên sợ đội binh đao dồn nhanh.<br>• <b>Nên kiếm:</b> Bóc Lột Tàn Nhẫn, Chặn Đường Lương Địch, Lửa Rực Đốt Doanh.`],
+[['Từ Thịnh','Đại Kiều','Tôn Sách'],`Đội Ngô thiên binh đao: Tôn Sách gây sát thương chính, Đại Kiều phụ thêm mưu lược, Từ Thịnh giữ đội.<br>• <b>Đại Kiều là lõi.</b> Tự mang Quốc Sắc chạy đầu mỗi hiệp: tăng 20% sát thương mà 2 địch phải nhận, đồng thời hồi binh cho 2 đồng minh. Vì vậy mỗi đòn của Tôn Sách được khuếch đại mà không mất slot chiến pháp nào.<br>• <b>Từ Thịnh làm khiên.</b> 3 hiệp đầu, cả đội có xác suất nhận Chống Đỡ trước mỗi đòn. Đầu hiệp 4, Từ Thịnh tự tăng Thống Lĩnh và đặt Lũ Lụt (−20 Thống) lên toàn địch, đúng lúc Tôn Sách đánh binh đao (binh đao bị Thống của địch giảm trừ).<br>• <b>Tôn Sách:</b> Uy Danh Hiển Hách cho Đảo Qua để tự hồi binh khi đánh. Trảm Tướng Đoạt Cờ nhắm địch Thống thấp nhất, đặt Cạn Lương (địch giảm 70% lượng hồi) và đánh thêm nếu mục tiêu đã có Cạn Lương.<br>• <b>Combo trạng thái:</b> Lũ Lụt và Cạn Lương đều là trạng thái bất lợi, nên kích hoạt Nói Cười Diệt Địch (Đại Kiều đánh thêm mưu lược, tối đa 3 lần mỗi hiệp) và cộng 25% sát thương cho Đánh Bất Ngờ.<br>• <b>Duyên Hinh Hương Trở Đậu</b> (Đại Kiều + Tôn Sách): mỗi người +20 Thống Lĩnh.<br>• <b>Điểm yếu:</b> chỉ có một người gánh sát thương. Tôn Sách bị Hết Kế hoặc Tước Vũ là đội mất nhịp, nên ưu tiên dồn Tốc cho Tôn Sách. Hai nguồn Chống Đỡ (Từ Thịnh tự mang và Đúc Giáp Hạ Khiên) có thể chồng nhau, vì Chống Đỡ chỉ giữ tối đa 2 lớp.`],
+[['Lưu Bị','Trương Phi','Hoàng Trung'],`Đây là đội "Cung Đào Viên" (Trung Nghĩa Cung): Thục binh đao, đánh liên tục và hồi binh đều. Đội có 5 nguồn đánh giá: Doc tổng hợp S1 T0, lubo T0 (7 bản), 52pk xếp Top 3 mùa S1, Excel T0.5, sgmdtx T1. Excel ghi đội này chỉ e đội Hổ Vệ (Tào Tháo, Hứa Chử, Điển Vi). 52pk ghi thêm là đội sợ Tước Vũ Khí (Lỗ Túc, Khuất Nhân Chi Binh).<br>• <b>Trương Phi mở trận.</b> Địch Lại Vạn Người gây binh đao lên toàn địch và đặt Sợ Hãi (địch nhận thêm 10% sát thương). Địch đã có Sợ Hãi còn có thể bị Kinh Sợ, tức mất lượt.<br>• <b>Hoàng Trung ăn theo.</b> Tự mang truy kích Định Quân Dương Uy, sau mỗi đòn đánh thường: giảm Võ và Tốc của mục tiêu, rồi đánh binh đao các địch <i>đang có trạng thái bất lợi</i>. Sợ Hãi của Trương Phi chính là điều kiện để đòn này trúng nhiều mục tiêu. Hợp với Không Thể Ngăn Chặn (tăng Phá Giáp và sát thương) và một chiến pháp truy kích.<br>• <b>Lưu Bị giữ đội.</b> Đầu trận tăng Thống cho toàn đội. Cuối mỗi hiệp hồi binh toàn đội, rồi hồi thêm cho tướng ít binh nhất. Thanh Nang Cấp Cứu xoá 3 trạng thái bất lợi và hồi binh mạnh.<br>• <b>Duyên:</b> Đào Viên Kết Nghĩa (Lưu Bị + Trương Phi) tự giải 1 trạng thái bất lợi ở hiệp 3. Ngũ Hổ Thượng Tướng (Trương Phi + Hoàng Trung) +10% Hội Tâm. Lão Đương Ích Tráng chỉ kích hoạt khi có đủ 2 thành viên, nên Hoàng Trung đi một mình thì không có.<br>• <b>Vạch Đường Chỉ Lối</b> trên Lưu Bị dùng đồng minh Võ cao nhất (Trương Phi) và Trí cao nhất (Lưu Bị) để quét toàn địch, nên hợp với đội này.<br>• <b>Nên kiếm:</b> Né Tránh Nhuệ Khí cho Lưu Bị đứng hàng trước, và Binh Quý Thần Tốc cho Hoàng Trung.`],
+[['Hoàng Cái','Chu Du','Tiểu Kiều'],`Đội Ngô mưu lược, xây quanh việc liên tục đặt trạng thái lên địch.<br>• <b>Chu Du là động cơ.</b> Tự mang Ứng Biến Thắng Địch: mỗi khi <i>bất kỳ tướng nào</i> nhận trạng thái bất thường, có 70% đánh mưu lược lên 2 địch, tối đa 4 lần mỗi hiệp. Đủ 4 lần thì hồi binh cả đội. Vì vậy mỗi trạng thái đội đặt ra đều thành thêm sát thương.<br>• <b>Hoàng Cái kích hoạt Khổ Nhục Kế.</b> Hoàng Cái tự giảm sát thương nhận, rồi cho đồng minh Trí cao nhất (Chu Du) đánh vào chính mình, sau đó gây mưu lược và Hỏa Công (−15 Trí) lên 2 địch. Nguồn xếp Hoàng Cái Full Tốc để ra đòn trước.<br>• <b>Tiểu Kiều:</b> Hương Trời đặt Suy Yếu (địch giảm 70% sát thương gây ra) và hồi binh 2 đồng minh.<br>• <b>Chiến pháp đặt trạng thái:</b> Phá Đê Diệt Địch (Lũ Lụt), Bó Tay Bất Lực (Hết Kế) và Lập Kế (giảm chỉ số) đều là thêm lần kích hoạt cho Chu Du.<br>• <b>Duyên:</b> Khổ Nhục Kế (Chu Du + Hoàng Cái) giảm 12% sát thương chủ động phải nhận, sau lần đầu bị đồng minh đánh (chính là kỹ năng của Hoàng Cái). Cố Khúc Xướng Họa (Chu Du + Tiểu Kiều) +4% tỉ lệ phát động.<br>• <b>Gắn chiến pháp:</b> Hiền Tài Phò Tá nên ở trên Chu Du để cộng dồn Kỳ Mưu. Thần Linh Giúp Sức trên Hoàng Cái để tự mang chủ động ra đều hơn. Hết Lòng Tương Trợ trên người đứng trước để hồi cho 2 đồng đội.<br>• <b>Điểm yếu:</b> cả đội đều là tướng Trí và máu mỏng, nên sợ đội có Tỉnh Táo (miễn khống chế) hoặc đội binh đao dồn nhanh.`],
+[['Vu Cấm','Tuân Úc','Quách Gia'],`Đây là đội tự ghép từ khung "Phú Quý Cung" Ngụy (Tào Tháo, Tuân Úc, Quách Gia), với Vu Cấm thay Tào Tháo. Độ tin cậy thấp hơn đội gốc.<br>• <b>Quách Gia là người gây sát thương.</b> Tự mang tăng tỉ lệ phát động chủ động cho bản thân và đồng minh Trí cao nhất (Tuân Úc, 120 Trí). Chiến pháp chủ động Quách Gia mang có cơ hội phát động lặp lại, nên đặt hai chiến pháp chủ động mưu lược mạnh nhất lên Quách Gia (Dùng Mưu Ly Gián, Một Kế Quyết Thắng).<br>• <b>Tuân Úc hỗ trợ.</b> Toàn đội tăng tỉ lệ Kỳ Mưu (mưu lược bạo kích +50%) và được hồi binh. Nên cho Tuân Úc mang hồi binh hoặc mưu lược. Chiến pháp binh đao (như Hỏa Vũ) <b>không hợp</b> với Tuân Úc vì chỉ có 37 Võ.<br>• <b>Vu Cấm đứng trước.</b> Tự tăng Thống. Lần đầu bị đánh mỗi hiệp, Vu Cấm khiến 2 địch nhận thêm sát thương và có xác suất Tước Vũ (không đánh thường được) kẻ tấn công. Nhìn Người Chọn Thế trên Vu Cấm (từ hiệp 3 bảo đảm Hội Tâm và Kỳ Mưu cho đòn kế tiếp của 2 đồng đội) hợp với hai mưu sĩ phía sau.<br>• <b>Duyên Ngũ Mưu Thần</b> (Tuân Úc + Quách Gia): +5% Xem Thấu, giảm 4% sát thương nhận.<br>• <b>Mất gì so với bản gốc:</b> thiếu Gian Hùng Loạn Thế của Tào Tháo (cả đội giảm 16% sát thương nhận và có Đảo Qua, Công Tâm). Vì vậy Vu Cấm nên mang giảm sát thương. Né Tránh Nhuệ Khí và Đúc Giáp Hạ Khiên đang nằm ở đội 1.`],
+[['Trương Lương','Thái Văn Cơ','Đổng Trác'],`Đây là đội Quần tự ghép (Trương Lương thay Điêu Thuyền), độ tin cậy thấp. Nên coi là đội thứ 5 để chiếm đất hoặc giữ thành, không phải đội PvP chủ lực.<br>• <b>Đổng Trác là lõi.</b> Tự mang Quyền Khuynh Triều Dã (chỉ huy) chạy mỗi hiệp: đoạt Thống Lĩnh của toàn bộ hai phe, rồi đánh cả binh đao và mưu lược lên toàn địch, mạnh dần theo Thống. Nên dồn Thống cho Đổng Trác (101 Võ / 87 Trí, nên hợp chiến pháp binh đao).<br>• <b>Trương Lương:</b> Yêu Võ cho Đảo Qua và Né Tránh, đánh binh đao 2 địch và đặt Yêu Thuật (giảm sát thương Hội Tâm và Kỳ Mưu của địch). Gắn Vườn Không Nhà Trống (khiêu khích toàn địch, tự tăng Thống) thì Trương Lương thành khiên hút đòn đánh thường. Lúc đó Né Tránh từ tự mang càng có giá trị.<br>• <b>Thái Văn Cơ:</b> hồi binh và đặt Chống Đỡ cho đồng đội, giữ cho khiên và Đổng Trác sống. Chiến pháp hồi binh hoặc tăng Thống (Uống Rượu Ca Hát, Như Tắm Gió Xuân) bù lại phần Thống bị Đổng Trác đoạt.<br>• <b>Nếu có gắn Khéo Lập Thiên Tai:</b> chiến pháp này đánh <i>cả phe mình</i>. Đội không có nguồn Hỏa Công, Lũ Lụt hay Bão Tố, nên phần khống chế thêm gần như không kích hoạt.<br>• <b>Duyên:</b> không có duyên nào kích hoạt. Hán Mạt Hưng Loạn của Đổng Trác cần Lữ Bố, Lý Nho hoặc Hoa Hùng.<br>• <b>Nên kiếm:</b> Điêu Thuyền hoặc Lý Nho để quay về đội Quần gốc.`],
+];
+const CUR={};for(const[a,t]of CURL)CUR[a.slice().sort().join('|')]=t;
+// ===== Phân tích đội =====
+const STS=['Sợ Hãi','Kinh Sợ','Tước Vũ','Hết Kế','Hỗn Loạn','Khiêu Khích','Suy Yếu','Cạn Lương','Lũ Lụt','Hỏa Công','Bão Tố','Yêu Thuật','Chảy Máu'];
+const CTRL=new Set(['Kinh Sợ','Tước Vũ','Hết Kế','Hỗn Loạn','Khiêu Khích','Suy Yếu','Cạn Lương']);
+const typOf=t=>{t=String(t||'');return /Chỉ huy/i.test(t)?'Chỉ huy':/Bị động/i.test(t)?'Bị động':/Truy kích/i.test(t)?'Truy kích':/Chủ động/i.test(t)?'Chủ động':''};
+function tagSk(desc){
+ const s=String(desc||''),r={B:false,M:false,heal:false,red:false,app:[],pay:[],gen:false,buff:false,clean:false,own:false,prep:false,shield:false};
+ r.B=/(\d+%|hệ số)[^.;]{0,30}binh đao|gây[^.;]{0,20}binh đao/i.test(s);
+ r.M=/(\d+%|hệ số)[^.;]{0,30}mưu lược|gây[^.;]{0,20}mưu lược/i.test(s);
+ r.heal=/hồi quân|hồi binh/i.test(s);
+ r.shield=/Chống Đỡ/.test(s);
+ r.red=/giảm[^.;]{0,30}sát thương (phải )?nhận|Chống Đỡ|Né Tránh/i.test(s);
+ r.buff=/tăng[^.;]{0,50}(tỉ lệ phát động|Hội Tâm|Kỳ Mưu|Phá Giáp|Xem Thấu|sát thương gây ra|sát thương chiến pháp|tỉ lệ Chủ Động|Chủ Động)/i.test(s);
+ r.clean=/x[oó]a[^.;]{0,20}(bất lợi|hiệu ứng)/i.test(s);
+ r.own=/hai phe/i.test(s);r.prep=/Chuẩn bị 1 hiệp/i.test(s);
+ for(const st of STS){const re=new RegExp(st,'g');let m;while((m=re.exec(s))){const pre=s.slice(Math.max(0,m.index-14),m.index);if(/(đang|đã|chưa) (có|bị) $/i.test(pre)){if(!r.pay.includes(st))r.pay.push(st)}else if(!r.app.includes(st))r.app.push(st)}}
+ r.gen=/(nhận|có|dính)[^.;]{0,12}(trạng thái|hiệu ứng) bất (lợi|thường)/i.test(s)&&!/x[oó]a[^.;]{0,6}\d? ?(trạng thái|hiệu ứng) bất lợi/i.test(s);
+ if(/Mục tiêu có hiệu ứng bất lợi|đang có trạng thái bất lợi/i.test(s))r.gen=true;
+ return r;
+}
+const mainStat=n=>{const st=HCI[n]?.st;if(!st)return null;const[w,z]=st;return w-z>=20?'Võ':z-w>=20?'Trí':w-z>=10?'Võ+':z-w>=10?'Trí+':'Cân'};
+function fit(n,sk){
+ const s=SCI[sk];if(!s)return['Tạm được','Chưa có dữ liệu chiến pháp này.'];
+ const t=tagSk(s.d),st=HCI[n]?.st;
+ if(!st)return['Tạm được','Chưa có chỉ số tướng để đối chiếu.'];
+ const[w,z,ts]=st;
+ if(t.B&&!t.M&&z-w>=20)return['Không hợp',`Sát thương binh đao ăn theo Võ Lực, mà ${n} thiên Trí (${z} Trí / ${w} Võ).`];
+ if(t.M&&!t.B&&w-z>=20)return['Không hợp',`Sát thương mưu lược ăn theo Trí Lực, mà ${n} thiên Võ (${w} Võ / ${z} Trí).`];
+ if(t.B&&!t.M&&z-w>=10)return['Tạm được',`Binh đao trên tướng hơi thiên Trí (${z} Trí / ${w} Võ).`];
+ if(t.M&&!t.B&&w-z>=10)return['Tạm được',`Mưu lược trên tướng hơi thiên Võ (${w} Võ / ${z} Trí).`];
+ if(/^Đồng minh[^.]{0,30}cao nhất gây|cho đồng minh[^.]{0,30}cao nhất gây/i.test(s.d))return['Hợp','Sát thương do đồng minh Võ/Trí cao nhất gây ra, không phụ thuộc chỉ số người mang.'];
+ if(/Thống Lĩnh/.test(s.d)&&(t.heal||t.red))return['Hợp',ts>=100?`Hiệu quả theo Thống Lĩnh, ${n} có ${ts} Thống.`:`Hiệu quả theo Thống Lĩnh; ${n} chỉ có ${ts} Thống nên hơi phí.`];
+ if(t.B)return['Hợp',`Binh đao hợp tướng ${w} Võ.`];
+ if(t.M)return['Hợp',`Mưu lược hợp tướng ${z} Trí.`];
+ return['Hợp','Chiến pháp hỗ trợ, không phụ thuộc hệ sát thương.'];
+}
+const lbl=v=>`<span class="lb lb-${v==='Hợp'?'ok':v==='Không hợp'?'bad':'mid'}">${v}</span>`;
+function analyze(x,team){
+ // team: [{n, sk:[...], h}]
+ const names=team.map(t=>t.n);
+ const items=[];
+ for(const t of team){const hc=HCI[t.n];
+  if(hc?.own)items.push({n:t.n,sk:hc.own,typ:typOf(hc.ownType),d:hc.ownDesc,own:true,tg:tagSk(hc.ownDesc)});
+  for(const s of t.sk){const c=SCI[s];items.push({n:t.n,sk:s,typ:c?.t||'',d:c?.d||'',q:c?.q,tg:tagSk(c?.d),fit:fit(t.n,s)})}}
+ const ph=[['Chỉ huy','Đầu trận (chỉ huy)'],['Bị động','Đầu trận, luôn có hiệu lực (bị động)'],['Chủ động','Mỗi hiệp, theo tỉ lệ phát động (chủ động)'],['Truy kích','Sau đánh thường (truy kích)']];
+ const by=k=>items.filter(i=>i.typ===k);
+ const nm=i=>`<b>${esc(i.sk)}</b> <span class="x">(${esc(i.n)}${i.own?', tự mang':''})</span>`;
+ const lst=f=>items.filter(f).map(i=>`${esc(i.sk)} (${esc(i.n)})`);
+ const B=lst(i=>i.tg.B),M=lst(i=>i.tg.M),H=lst(i=>i.tg.heal),R=lst(i=>i.tg.red),C=items.filter(i=>i.tg.app.some(s=>CTRL.has(s)));
+ const sh=items.filter(i=>i.tg.shield&&/(nhận|đặt)[^.;]{0,10}(\d lớp )?Chống Đỡ|lớp Chống Đỡ/.test(i.d));
+ const combos=[];
+ for(const p of items){if(!p.tg.pay.length&&!p.tg.gen)continue;
+  for(const a of items){if(a===p)continue;const hit=a.tg.app.filter(s=>p.tg.pay.includes(s)||(p.tg.gen));if(hit.length)combos.push(`${nm(a)} đặt <i>${esc(hit.join(', '))}</i> → kích hoạt ${nm(p)}`)}}
+ const comboU=[...new Set(combos)];
+ const warn=[];
+ const dmgB=B.length,dmgM=M.length;
+ const prof=dmgB&&dmgM?(Math.abs(dmgB-dmgM)<=1?'Lai hai hệ (binh đao và mưu lược)':dmgB>dmgM?'Thiên binh đao, có thêm mưu lược':'Thiên mưu lược, có thêm binh đao'):dmgB?'Thuần binh đao':dmgM?'Thuần mưu lược':'Ít nguồn sát thương';
+ if(!H.length)warn.push('Không có nguồn hồi binh nào: đánh dài sẽ hụt quân.');
+ if(!R.length)warn.push('Không có giảm sát thương, Chống Đỡ hay Né Tránh: dễ bị dồn chết tướng hàng trước.');
+ if(!C.length)warn.push('Không có khống chế: khó cắt nhịp đội địch.');
+ if(dmgB&&dmgM&&Math.abs(dmgB-dmgM)<=1)warn.push('Sát thương chia đều hai hệ: khó dồn chỉ số và thao lược cho một hệ.');
+ if(sh.length>=3)warn.push(`Có ${sh.length} nguồn Chống Đỡ, mà Chống Đỡ tối đa 2 lớp: nguồn thứ ba dễ bị thừa.`);
+ for(const i of items)if(i.tg.own)warn.push(`${esc(i.sk)} (${esc(i.n)}) tác động cả phe mình, cần chịu được.`);
+ for(const p of items)if((p.tg.pay.length||p.tg.gen)&&!(p.tg.pay.length&&p.tg.pay.every(z=>p.tg.app.includes(z)))&&!items.some(a=>a!==p&&a.tg.app.some(s=>p.tg.pay.includes(s)||p.tg.gen)))warn.push(`${esc(p.sk)} (${esc(p.n)}) cần địch đang có trạng thái${p.tg.pay.length?' '+esc(p.tg.pay.join(', ')):' bất lợi'}, nhưng đội chưa có nguồn đặt trạng thái đó.`);
+ for(const i of items)if(i.fit&&i.fit[0]==='Không hợp')warn.push(`${esc(i.sk)} trên ${esc(i.n)}: ${esc(i.fit[1])}`);
+ const refs=[];for(const i of items){const m=String(i.d).match(/đồng minh (Võ Lực|Trí Lực|Thống Lĩnh) cao nhất/g);if(m)for(const k of new Set(m)){const idx={'Võ Lực':0,'Trí Lực':1,'Thống Lĩnh':2}[k.replace('đồng minh ','').replace(' cao nhất','')];const best=names.filter(n=>HCI[n]?.st).sort((a,b)=>HCI[b].st[idx]-HCI[a].st[idx])[0];if(best)refs.push(`${esc(i.sk)} (${esc(i.n)}) nhắm "${esc(k)}" → trong đội này là <b>${esc(best)}</b> (${HCI[best].st[idx]}).`)}}
+ const bonds=(BD||[]).map(b=>({...b,hit:b.m.filter(m=>names.includes(m))})).filter(b=>b.hit.length>=2);
+ const facs=[...new Set(names.map(facOf))];
+ const order=names.filter(n=>HCI[n]?.st).sort((a,b)=>HCI[b].st[3]-HCI[a].st[3]);
+ const key=names.slice().sort().join('|');const cur=CUR[key];
+ const role=n=>{const h=HCI[n];return h?.role?.length?h.role.join(', '):''};
+ const heroLine=t=>{const h=HCI[t.n]||{};const st=h.st;const ms=mainStat(t.n);
+  const bk=(t.h&&t.h.books&&!t.sub)?t.h.books:(h.bk?.[0]?.[0]||'');
+  const pts=(t.h&&t.h.pts&&!t.sub)?t.h.pts:(h.pt?.[0]||'');let gear=(t.h&&t.h.gear&&!t.sub)?t.h.gear:(h.gr?.[0]||'');gear=gear.replace(/([a-zà-ỹ])([A-ZĐ])/g,'$1 / $2');
+  return `<div class="ah"><b style="color:${col(t.n)}">${esc(t.n)}</b> <span class="x">${esc(facOf(t.n))}${h.troop?' · '+esc(h.troop):''}${h.tier?' · '+esc(h.tier):''}${role(t.n)?' · '+esc(role(t.n)):''}</span>
+  ${st?`<div class="x">Chỉ số gốc: Võ ${st[0]} · Trí ${st[1]} · Thống ${st[2]} · Tốc ${st[3]}${ms?` → thiên <b>${ms.replace('+',' nhẹ')}</b>`:''}</div>`:''}
+  <div class="x"><b>Thao lược:</b> ${bk?esc(bk):'nguồn chưa ghi'}${h.bk&&h.bk.length>1?` <span class="note">(khác: ${esc(h.bk.slice(1).map(a=>a[0]).filter(s=>s!==bk).join(' / '))})</span>`:''}</div>
+  ${h.gold?`<div class="x"><b>Thao lược vàng riêng:</b> ${h.gold.map(([a,b])=>`${esc(a)} <span class="note">(${esc(b)})</span>`).join('; ')}</div>`:''}
+  ${pts||gear?`<div class="x">${pts?'<b>Cộng điểm:</b> '+esc(pts):''}${pts&&gear?' · ':''}${gear?'<b>Trang bị:</b> '+esc(gear):''}</div>`:''}</div>`};
+ const FB=formBlock(x,team);
+ return `<div class="ana">
+ ${cur?`<div class="cur"><b>Nhận định</b><p>${cur}</p></div>`:''}
+ ${FB.html}
+ <div class="agrid"><div><h4>Tóm tắt</h4><ul>
+  <li><b>Hệ sát thương:</b> ${esc(prof)}</li>
+  <li><b>Hồi binh:</b> ${H.length?esc(H.join('; ')):'<span class="badt">không có</span>'}</li>
+  <li><b>Giảm sát thương / Chống Đỡ / Né Tránh:</b> ${R.length?esc(R.join('; ')):'<span class="badt">không có</span>'}</li>
+  <li><b>Khống chế:</b> ${C.length?C.map(i=>`${esc(i.sk)} (${esc(i.tg.app.filter(s=>CTRL.has(s)).join(', '))})`).join('; '):'<span class="badt">không có</span>'}</li>
+  <li><b>Phe:</b> ${facs.length===1?`cả 3 tướng cùng phe ${esc(facs[0])}`:esc(facs.join(', '))}</li>
+  ${order.length?`<li><b>Thứ tự ra đòn (theo Tốc gốc):</b> ${order.map(n=>esc(n)+' '+HCI[n].st[3]).join(' → ')}</li>`:''}
+ </ul></div>
+ <div><h4>Bổ trợ trong đội</h4><ul>
+  ${bonds.map(b=>`<li><b>Duyên ${esc(b.n)}</b> (${esc(b.hit.join(' + '))}): ${esc(b.d)}</li>`).join('')}
+  ${comboU.slice(0,8).map(c=>`<li>${c}</li>`).join('')}
+  ${refs.map(r=>`<li>${r}</li>`).join('')}
+  ${!bonds.length&&!comboU.length&&!refs.length?'<li class="note">Không thấy combo trạng thái hay duyên nào kích hoạt.</li>':''}
+ </ul>${warn.length?`<h4>Cần lưu ý</h4><ul>${[...new Set(warn)].map(w=>`<li>${w}</li>`).join('')}</ul>`:''}</div></div>
+ <h4>Diễn biến theo thời điểm phát động</h4>
+ ${ph.map(([k,l])=>{const a=by(k);return a.length?`<div class="phase"><div class="pl">${l}</div>${a.map(i=>`<div class="pi">${i.fit?lbl(i.fit[0]):'<span class="lb lb-own">Tự mang</span>'} ${nm(i)}<div class="x">${esc(i.d)}</div>${i.fit?`<div class="x why">${esc(i.fit[1])}</div>`:''}</div>`).join('')}</div>`:''}).join('')}
+ <h4>Tướng, thao lược và cộng điểm</h4><div class="ahs">${team.map(heroLine).join('')}</div>
+ ${x.note?`<p class="vnote"><b>Ghi chú của nguồn:</b> ${esc(x.note)}</p>`:''}
+ </div>`;
+}
+
+// ===== Trận hình và vị trí =====
+const FX={'Cánh Cung':{F:1,zh:'箕形',fr:'giảm 6% sát thương phải nhận',bk:'tăng 12% sát thương gây ra',use:'1 tướng chịu đòn đứng trước, 2 tướng gây sát thương hoặc hỗ trợ đứng sau'},
+'Cánh Nhạn':{F:2,zh:'雁形',fr:'+20 Thống Lĩnh (mỗi tướng 40% bị nhắm)',bk:'tăng 15% sát thương gây ra (20% bị nhắm)',use:'2 tướng trụ đứng trước, 1 tướng dồn sát thương đứng sau'},
+'Mũi Dùi':{F:1,zh:'锥形',fr:'tăng 16% sát thương gây ra (60% bị nhắm)',bk:'giảm 5% sát thương phải nhận',use:'1 tướng vừa trụ vừa đánh (phản kích, hút đòn) đứng trước'},
+'Vảy Cá':{F:1,zh:'鱼鳞',fr:'+12% Né Tránh (60% bị nhắm)',bk:'+8% Hội Tâm và Kỳ Mưu',use:'tướng hàng trước có Né Tránh'},
+'Vuông Tròn':{F:2,zh:'方圆',fr:'giảm 5% sát thương phải nhận, 2 tướng chia đòn',bk:'+40% tỉ lệ Liên Kích',use:'tướng hàng sau cần Liên Kích (đánh thường nhiều lần)'},
+'Hàng Ngang':{F:3,zh:'一字',fr:'cả 3 giảm 8% sát thương phải nhận',bk:'',use:'mặc định, dùng khi chưa mở trận khác'}};
+const FRONTFX={1:'Thế trận 1 hàng trước: hàng trước phe mình giảm 12% sát thương nhận (theo Trí Lực), bị nhắm cố định 85%.',2:'Thế trận 2 hàng trước: tướng Thống thấp nhất tăng 20% sát thương lên hàng trước địch; mỗi hiệp thêm một đòn 160% lên 1–2 địch.',3:'Thế trận 3 hàng trước: cuối mỗi hiệp tướng Trí cao nhất gây 60% mưu lược toàn địch (thêm theo tổng lượng hồi binh).'};
+function formRec(x,names){
+ const k=tkey(names);const cnt={};const by={};
+ for(const y of L){if(!y.fc||!FX[y.fc]||tkey(y)!==k)continue;cnt[y.fc]=(cnt[y.fc]||0)+(SW[y.src]||0.5);(by[y.fc]??={})[y.src]=(by[y.fc][y.src]||0)+1}
+ let arr=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+ if(x.fc&&FX[x.fc]&&!arr.length)arr=[[x.fc,1]];
+ return{best:arr[0]?.[0]||null,alts:arr.slice(1).map(a=>a[0]),by,cnt}
+}
+function tankScore(n,sk){
+ const h=HCI[n]||{};const st=h.st||[80,80,90,60];const why=[];let s=st[2];
+ if((h.role||[]).some(r=>/Phòng ngự|Hàng trước/.test(r))){s+=25;why.push('vai trò phòng ngự')}
+ const all=[h.ownDesc||'',...sk.map(z=>SCI[z]?.d||'')].join(' ');
+ if(/Khiêu Khích/.test(all)&&!/Khiêu Khích (bị|đang)/.test(all)){s+=40;why.push('có Khiêu Khích kéo đòn')}
+ if(/tự (giảm|tăng)[^.]{0,30}(sát thương (phải )?nhận|Thống Lĩnh)|bản thân[^.]{0,30}giảm[^.]{0,20}sát thương|Như Tắm Gió Xuân|tự hồi quân/i.test(all)){s+=10;why.push('tự giảm sát thương hoặc tự hồi')}
+ if(/Đứng hàng sau: hệ số tăng/.test(h.ownDesc||'')){s-=40;why.push('tự mang mạnh hơn khi đứng sau')}
+ if(/hàng trước/.test(h.ownDesc||'')&&/Nếu đứng hàng trước/.test(h.ownDesc||'')){s+=15;why.push('tự mang có thưởng khi đứng trước')}
+ const main=Math.max(st[0],st[1]);if(main>=110&&!(h.role||[]).some(r=>/Phòng ngự/.test(r))){s-=15;why.push('chủ lực sát thương, nên giữ an toàn')}
+ return{n,s,ts:st[2],why}
+}
+function formBlock(x,team){
+ const names=team.map(t=>t.n);const fr=formRec(x,x.ott?x.heroes.map(h=>h.sub||h.n):names);
+ const f=fr.best||'Cánh Cung';const fx=FX[f]||FX['Cánh Cung'];
+ const sc=team.map(t=>tankScore(t.n,t.sk)).sort((a,b)=>b.s-a.s);
+ const front=sc.slice(0,fx.F),back=sc.slice(fx.F);
+ const src=fr.by[f]?Object.entries(fr.by[f]).map(([s0,c])=>`${SNAME[s0]}${c>1?' ×'+c:''}`).join(', '):'';
+ const pr=p=>`<b>${esc(p.n)}</b> <span class="x">(Thống ${p.ts}${p.why.length?'; '+esc(p.why.join(', ')):''})</span>`;
+ return{f,front:front.map(p=>p.n),back:back.map(p=>p.n),html:`<div class="formb"><h4>Trận hình và vị trí</h4>
+ <p><b>Trận ${esc(f)}</b> <span class="x">(${fx.zh})</span> ${fr.best?`<span class="note">· nguồn dùng: ${esc(src)}${fr.alts.length?' · trận khác từng dùng: '+esc(fr.alts.join(', ')):''}</span>`:'<span class="note">· nguồn chưa ghi trận cho bộ này, đề xuất mặc định</span>'}</p>
+ <div class="fgrid"><div class="frow"><div class="pl">Hàng trước (${fx.F})</div>${front.map(pr).join('<br>')}<div class="x">${esc(fx.fr)}</div></div>${back.length?`<div class="frow"><div class="pl">Hàng sau (${back.length})</div>${back.map(pr).join('<br>')}<div class="x">${esc(fx.bk)}</div></div>`:''}</div>
+ <p class="x">Trận này hợp khi: ${esc(fx.use)}. ${esc(FRONTFX[fx.F]||'')}</p>
+ <p class="note">Vị trí do thư viện tự xếp theo Thống Lĩnh, vai trò và hiệu ứng tự mang hay chiến pháp (Khiêu Khích, tự hồi, thưởng theo hàng). Các nguồn không ghi vị trí cụ thể, nên bạn hãy thử đổi nếu tướng hàng trước bị dồn chết quá sớm.</p></div>`};
+}
+
+function setKtab(k){try{sessionStorage.setItem('tqc-ktab',k)}catch(e){}document.querySelectorAll('.ktab').forEach(b=>b.setAttribute('aria-selected',b.dataset.ktab===k));$('khoH').hidden=k!=='H';$('khoS').hidden=k!=='S';const q=$(k==='H'?'hq':'sq');if(q&&document.activeElement?.classList?.contains('ktab'))q.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ktab');if(b)setKtab(b.dataset.ktab)});
+function route(){
+ const top0=()=>window.scrollTo(0,0);top0();requestAnimationFrame(top0);setTimeout(top0,60);
+ let id=(location.hash||'#doi-hinh').slice(1);if(id==='kho-tuong')id='kho';
+ const ok=['doi-hinh','kho','ke-hoach','tuong','cam-nang','kien-thuc'].includes(id)?id:'doi-hinh';
+ if(ok==='cam-nang')renderCN();
+ document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==ok);
+ document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(ok==='ke-hoach'){if(!plan.length&&owned.size)autoPlan();else renderPlan()}
+ if(ok==='tuong'){renderTier();if(!$('prof').innerHTML)renderProf()}
+ if(ok==='kho')renderKho();
+}
+function refreshOwned(){save();renderStats();renderOwnSum();renderList();if(!$('kho').hidden)renderKho();renderCombo()}
+
+document.addEventListener('toggle',e=>{const dd=e.target;if(!dd.matches||!dd.matches('details.anad')||!dd.open)return;const b=dd.querySelector('.anab');if(b.dataset.done)return;const k=dd.dataset.ana;let html='';
+ if(k[0]==='P'&&ANA[k])html=ANA[k]();else if(k[0]==='V'){const x=L.find(y=>y.id===k.slice(1));if(x)html=analyze(x,x.heroes.map(h=>{const sk=(h.sk||[]).map(z=>splitSk(z)[0]).filter(Boolean);if(sk.length<2&&h.opt)sk.push(...h.opt.slice(0,2-sk.length));return{n:h.n,sk,h}}))}
+ b.innerHTML=html;b.dataset.done=1},true);
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.src){src.has(t.dataset.src)?src.delete(t.dataset.src):src.add(t.dataset.src);if(!src.size)src.add(t.dataset.src);shown=60;renderSrc();renderList()}
+ else if(t.dataset.own){const n=t.dataset.own;owned.has(n)?owned.delete(n):owned.add(n);refreshOwned()}
+ else if(t.dataset.sk){const n=t.dataset.sk;mysk.has(n)?mysk.delete(n):mysk.add(n);refreshOwned()}
+ else if(t.dataset.kf){kf[t.dataset.kf]=t.dataset.v;renderKho()}
+ else if(t.dataset.add){if(plan.length>=5){alertBox('Kế hoạch đã đủ 5 đội. Bỏ bớt một đội ở tab Kế hoạch đội.');return}plan.push(t.dataset.add);save();t.disabled=true;t.textContent='Đã trong kế hoạch'}
+ else if(t.dataset.del){plan=plan.filter(x=>x!==t.dataset.del);save();renderPlan()}
+ else if(t.dataset.prof){renderProf(t.dataset.prof);$('prof').scrollIntoView({block:'nearest'})}
+ else if(t.dataset.q!==undefined&&t.tagName==='A'){$('q').value=t.dataset.q;shown=60;renderList()}
+ else if(t.id==='goAuto'){plan=[];save()}
+});
+function alertBox(m){const p=document.createElement('p');p.className='note';p.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;z-index:9';p.textContent=m;document.body.append(p);setTimeout(()=>p.remove(),3500)}
+['q','fHave','fTier','fPur'].forEach(id=>$(id).addEventListener('input',()=>{shown=60;renderList()}));
+$('hq').addEventListener('input',e=>{kf.hq=e.target.value;renderKho()});
+$('sq').addEventListener('input',e=>{kf.sk=e.target.value;renderKho()});
+$('vnOnly').addEventListener('change',e=>{kf.vn=e.target.checked;renderKho()});
+$('more').addEventListener('click',()=>{shown+=60;renderList()});
+$('pasteGo').addEventListener('click',()=>{
+ const hi=new Map(ALLH.map(n=>[fold(n),n])),si=new Map(SCAT.map(s=>[fold(s.n),s.n]));let nh=0,ns=0;const bad=[];
+ for(const raw of $('paste').value.split(/[,;\n•*]+/)){let k=fold(raw.replace(/^.*?:/,''));if(!k)continue;
+  if(hi.has(k)){owned.add(hi.get(k));nh++}else if(si.has(k)){mysk.add(si.get(k));ns++}else bad.push(raw.trim())}
+ $('pasteMsg').textContent=`Đã thêm ${nh} tướng, ${ns} chiến pháp.`+(bad.length?` Không nhận ra: ${bad.slice(0,12).join(', ')}`:'');
+ $('paste').value='';refreshOwned();
+});
+$('clearAll').addEventListener('click',()=>{owned.clear();mysk.clear();refreshOwned()});
+$('auto').addEventListener('click',autoPlan);
+$('season').addEventListener('change',e=>setSeason(e.target.value));
+$('planClear').addEventListener('click',()=>{plan=[];save();renderPlan()});
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>e.detail.setRows('#list',window._rows||[]));
+
+try{history.scrollRestoration='manual'}catch(e){}
+const inSeason=x=>(x.ss||['1']).includes(SEASON);
+function seasonNote(){const n=$('seasonNote');if(!n)return;n.hidden=SEASON==='1';
+ n.innerHTML=SEASON==='1'?'':/^[23]$/.test(SEASON)?`<b>Đang xem mùa S${SEASON}.</b> Đội S${SEASON} lấy từ cẩm nang Kim Hạo, bản Trung (sgmdtx.com, lubo.vn) và tier list 18183, 17173. Bản Việt có thể chỉnh sức mạnh, thêm tướng hoặc chiến pháp khác khi vào mùa mới, nên coi đây là bản chuẩn bị. Bảng tier tướng ở tab Tướng &amp; tier vẫn là của S1.`:`<b>Đang xem ${esc(SLAB[SEASON]||SEASON)}.</b> Đội lấy từ cẩm nang Kim Hạo. Kịch bản này chưa có ở bản Việt hiện tại và đa số đội chưa xếp tier, nên thư viện xếp theo số tướng bạn có. Tên chiến pháp có dấu * là bản dịch tham khảo.`}
+function setSeason(v){SEASON=v;L=LALL.filter(inSeason);CT=null;HT=null;OPT=null;plan=PLANS[SEASON]||[];shown=60;group();save();seasonNote();
+ renderStats();renderSrc();renderList();renderCombo();
+ const id=(location.hash||'#doi-hinh').slice(1);if(id==='ke-hoach'){if(!plan.length&&owned.size)autoPlan();else renderPlan()}if(id==='tuong')renderTier();if(id==='kho')renderKho()}
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('assets/heroes/map.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,pm])=>{PORT=pm;
+ LALL=d.L;L=LALL.filter(inSeason);FAC=d.FAC;KHG=d.KHG||null;DT=d.DT||[];HCAT=d.HC;SCAT=d.SC;BD=d.BD||[];
+ HCAT.forEach(h=>HCI[h.n]=h);SCAT.forEach(s=>SCI[s.n]=s);
+ const set=new Set([...HCAT.map(h=>h.n),...L.flatMap(x=>x.heroes.map(h=>h.n))]);TIERS.forEach(r=>r.slice(1).flat().forEach(n=>set.add(n)));set.delete(WILD);
+ ALLH=[...set];
+ for(const n of ALLH)if(!HCI[n]){const h={n,zh:'',fac:FAC[n]||'',troop:'',own:'',ownType:'',ownDesc:'',carry:[],cnt:L.filter(x=>x.heroes.some(y=>y.n===n)).length};HCAT.push(h);HCI[n]=h}
+ group();$('loading').remove();$('season').value=SEASON;seasonNote();
+ renderStats();renderOwnSum();renderSrc();renderList();renderKnow();renderCombo();route();
+ DESK.addEventListener('change',()=>{renderList();if($('heroGrid').innerHTML)renderKho();const h=$('prof').querySelector('h3');if(h)renderProf(h.textContent)});
+}).catch(err=>{$('loading').textContent='Không tải được dữ liệu: '+err.message});
+}
+
+(function(){const r=document.documentElement,b=document.getElementById('themeBtn');const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const set=t=>{r.dataset.theme=t;b.textContent=t==='dark'?'☀':'☾';try{localStorage.setItem('tqc-theme',t)}catch(e){}};let t=null;try{t=localStorage.getItem('tqc-theme')}catch(e){}if(t)set(t);else b.textContent=cur()==='dark'?'☀':'☾';b.onclick=()=>set(cur()==='dark'?'light':'dark');})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1130 @@
+{
+"d1": [
+{
+"stage": "Chuẩn bị",
+"cond": "Trước khi mở",
+"todo": "Đổi tài nguyên; chuẩn bị tối thiểu 300.000 đồng, 10.000 quân dự bị, 5 trang bị tím, 5 thú cưỡi tím, 40 sách.",
+"res": "Tài khoản ít đỏ ưu tiên đồng; giữ tài nguyên quan trọng.",
+"prio": "Rất cao"
+},
+{
+"stage": "A · Khởi động",
+"cond": "Cấp 1–9",
+"todo": "Dùng đội Đào Viên/công binh để khai khẩn 4 ô đất cấp 1 và 2 ô đất cấp 2.",
+"res": "Đội tạm lên khoảng cấp 9; giữ thể lực cho chủ lực.",
+"prio": "Cao"
+},
+{
+"stage": "A · Khởi động",
+"cond": "Sau khai khẩn",
+"todo": "Đặt lại chiến pháp, giải tán đội Đào Viên; chuyển sang đội mở đất chính.",
+"res": "Lấy lại nguồn lực chiến pháp.",
+"prio": "Cao"
+},
+{
+"stage": "A · Khởi động",
+"cond": "Cấp 7–8",
+"todo": "Dùng Viên–Đổng–Thái (hoặc đội Tôn Thái Thái) đánh 2 ô đất cấp 2.",
+"res": "Lên khoảng cấp 7; sợ vượt cấp có thể đánh thêm 4 ô đất cấp 3.",
+"prio": "Cao"
+},
+{
+"stage": "A · Khởi động",
+"cond": "Cấp 8–10",
+"todo": "Đánh 1 ô đất 4 ngoài thành và 2 ô đất 4 nội thành.",
+"res": "Ưu tiên đội thủ Tưởng Khâm; mục tiêu cấp 10.",
+"prio": "Rất cao"
+},
+{
+"stage": "A · Khởi động",
+"cond": "Cấp 10–12",
+"todo": "Đánh 2 ô đất 5 có quân thủ dễ theo hướng dẫn.",
+"res": "Chọn Mã Lương/Lưu Diệp tùy đội thủ; khoảng cấp 12.",
+"prio": "Cao"
+},
+{
+"stage": "A · Khởi động",
+"cond": "Cấp 12",
+"todo": "Dùng đội Đào Viên khai khẩn nốt 6 ô đất 3 trong thành, sau đó giải tán.",
+"res": "Hoàn thiện đất ban đầu nhưng không hao sức chủ lực.",
+"prio": "Trung bình"
+},
+{
+"stage": "B · Đất 5–6",
+"cond": "Cấp 12–20",
+"todo": "Dùng Viên Thiệu – Đổng Trác – Thái Văn Cơ liên tục đánh đất cấp 5.",
+"res": "Mốc số sao đỏ khác nhau: đủ sao đỏ 17, sao đỏ trung bình 18, ít đỏ 19, đội thay thế 20.",
+"prio": "Rất cao"
+},
+{
+"stage": "B · Đất 5–6",
+"cond": "Sau đất 5",
+"todo": "Tiếp tục dùng đội này đánh đất cấp 6 cho đến cấp 20.",
+"res": "Ưu tiên đất trong thành; chọn quân thủ Lưu Diệp rồi Tạng Bá.",
+"prio": "Rất cao"
+},
+{
+"stage": "B · Đất 5–6",
+"cond": "Cấp ~20",
+"todo": "Lấy/giữ một ô mỏ đá cấp 6 để đủ tài nguyên phát triển.",
+"res": "Không nâng đất theo cảm tính gây thiếu đá.",
+"prio": "Cao"
+},
+{
+"stage": "C · Chuyển đội",
+"cond": "Cấp 20",
+"todo": "Chuyển sang Tả Từ – Điền Phong – Trương Ninh (Tả–Điền–Ninh).",
+"res": "Đội này tiếp tục mở đất 6–9, đồng thời là nền đội 2 sau đó.",
+"prio": "Rất cao"
+},
+{
+"stage": "C · Đất 6–7",
+"cond": "Cấp 20–24",
+"todo": "Dùng Tả–Điền–Ninh tiếp tục đất 6 rồi đất 7 theo số sao đỏ.",
+"res": "Đủ sao đỏ đất 6→21; sao đỏ trung bình 22; ít đỏ 23; thay thế 24.",
+"prio": "Rất cao"
+},
+{
+"stage": "C · Đất 7",
+"cond": "Cấp 21–29",
+"todo": "Đánh đất cấp 7; kiểm tra quân thủ từng ô.",
+"res": "Ưu tiên Đặng Ngải; nếu không có xem Trình Phổ.",
+"prio": "Cao"
+},
+{
+"stage": "C · Đất 7",
+"cond": "Trước đất 8",
+"todo": "Thu thập mỏ tài nguyên cấp 7: 1 sắt, 1 gỗ, 2 đá (nếu không chơi Thần Hành).",
+"res": "Tránh kẹt nhiệm vụ do thiếu tài nguyên.",
+"prio": "Cao"
+},
+{
+"stage": "C · Đất 8",
+"cond": "Cấp 25–29",
+"todo": "Đánh đất cấp 8: nội thành trước, ngoại thành sau.",
+"res": "Ưu tiên Trương Cáp theo bảng; lưu ý nguy cơ hao quân.",
+"prio": "Rất cao"
+},
+{
+"stage": "C · Đất 9",
+"cond": "Cấp 30–32+",
+"todo": "Đánh thử đất 9 khi đủ cấp/số sao đỏ; ít đỏ nên chờ ngày 2 chuyển Thương Tân Hỏa.",
+"res": "Đủ sao đỏ ~30; sao đỏ trung bình ~32; ít đỏ phụ thuộc đội Thương Tân Hỏa.",
+"prio": "Rất cao"
+},
+{
+"stage": "C · Đất 9",
+"cond": "Chọn quân thủ",
+"todo": "Ưu tiên Trương Phi/Trương Cáp/Hứa Chử và những kèo dễ.",
+"res": "Tránh Điêu Thuyền; quan sát quân thủ và khắc chế thực tế.",
+"prio": "Rất cao"
+},
+{
+"stage": "D · Tài nguyên",
+"cond": "Trong ngày",
+"todo": "Phân bổ đất gỗ:sắt:đá theo tỷ lệ 3:3:4.",
+"res": "Không cần lạm dụng đất lương thực trước vượt ải.",
+"prio": "Cao"
+},
+{
+"stage": "D · Đội 2",
+"cond": "Sau mở đội 2",
+"todo": "Dành ba tướng đầy thể lực cho đội 2; chưa dùng kinh nghiệm Quân Diễn ngay.",
+"res": "Đọc chi tiết tab Đội 2.",
+"prio": "Cao"
+},
+{
+"stage": "D · Mốc tiến độ",
+"cond": "Trong 4 giờ",
+"todo": "Đối chiếu mốc cực hạn đội 1 cấp 29–30, phồn vinh ~27.000.",
+"res": "Mốc tham khảo của tác giả, không phải chuẩn bắt buộc.",
+"prio": "Trung bình"
+},
+{
+"stage": "D · Mốc tiến độ",
+"cond": "Cuối ngày",
+"todo": "Đội 1 mục tiêu cấp 32–33,5; đội 2 khoảng cấp 24.",
+"res": "Giữ thể lực và quân dự bị để chuyển sang ngày 2.",
+"prio": "Cao"
+}
+],
+"d2": [
+{
+"stage": "A · Đổi đội",
+"cond": "Sau mở khóa",
+"todo": "Mở Nhạn Hình Trận, đổi đội 1 sang Thương Tân Hỏa.",
+"res": "Đội hình: Khương Duy – Gia Cát Lượng SP – Lưu Bị.",
+"prio": "Rất cao"
+},
+{
+"stage": "A · Chọn đội",
+"cond": "Nếu chưa có đội",
+"todo": "Đội mạnh ưu tiên: Thương Tân Hỏa > Tả–Điền–Ninh > Tam Tiên > Cung Khổ Nhục.",
+"res": "Nếu chưa có đội mới, tiếp tục nuôi đội cũ đến khoảng cấp 35.",
+"prio": "Cao"
+},
+{
+"stage": "B · Đánh đất 9",
+"cond": "Khi đủ cấp",
+"todo": "Đánh đất cấp 9 bằng Thương Tân Hỏa; ưu tiên tìm ô ngoài thành thuận lợi.",
+"res": "Nhớ chờ Nhạn Hình Trận rồi mới áp dụng đội hình đầy đủ.",
+"prio": "Rất cao"
+},
+{
+"stage": "B · Đánh đất 9",
+"cond": "Cấp 35",
+"todo": "Dùng hết lượt thể lực hợp lý để lên khoảng cấp 35 bằng đất 9.",
+"res": "Đánh đội thủ dễ; tránh thất bại liên tục.",
+"prio": "Rất cao"
+},
+{
+"stage": "B · Đánh đất 9",
+"cond": "Cấp 35–39",
+"todo": "Tiếp tục cày đất 9, tiến tới cấp 39.",
+"res": "Đừng đốt thể lực vào kèo xấu.",
+"prio": "Rất cao"
+},
+{
+"stage": "C · Đánh đất 10",
+"cond": "Cấp 39+",
+"todo": "Tìm ô đất cấp 10 phù hợp, ưu tiên đội thủ Điển Vi.",
+"res": "Chọn đất dễ; tăng đất nội thành lên đất 10 sau khi đủ điều kiện.",
+"prio": "Cao"
+},
+{
+"stage": "C · Khai khẩn",
+"cond": "Cuối ngày",
+"todo": "Nâng cấp đất nội thành từ cấp 9 lên cấp 10.",
+"res": "Giữ ổn định nguồn gỗ, sắt và đá.",
+"prio": "Cao"
+},
+{
+"stage": "D · Đội 2",
+"cond": "Khi đội 1 cạn lực",
+"todo": "Luân chuyển đội 1 ↔ đội 2; đổi bằng ba tướng tím để chuyển tướng chính khi cần.",
+"res": "Tham khảo cơ chế đổi đội/hoàn trả thể lực của máy chủ.",
+"prio": "Cao"
+},
+{
+"stage": "D · Đội 2",
+"cond": "Trong ngày",
+"todo": "Dùng Quân Diễn tăng đội 2 tới khoảng cấp 25–26 rồi 29–31.",
+"res": "Nâng đất nội thành 7→8 rồi 8→9.",
+"prio": "Cao"
+},
+{
+"stage": "D · Tài nguyên",
+"cond": "Trước vượt ải",
+"todo": "Hạn chế đánh thêm đất lương thực chỉ để đầy lãnh địa.",
+"res": "Điều chỉnh tùy nhiệm vụ và nhu cầu thực tế.",
+"prio": "Trung bình"
+},
+{
+"stage": "D · Mốc tiến độ",
+"cond": "Cuối ngày",
+"todo": "Đội 1 mục tiêu ~39; đội 2 ~31.",
+"res": "Mốc extreme thuộc tài khoản nhiều đỏ.",
+"prio": "Cao"
+}
+],
+"d34": [
+{
+"stage": "Ngày 3 · Đất 11",
+"cond": "Thương Tân Hỏa cấp 40",
+"todo": "Bắt đầu thử đất cấp 11 nếu quân thủ phù hợp.",
+"res": "Không có đội Thương Tân Hỏa: khoảng cấp 42 mới thử.",
+"prio": "Rất cao"
+},
+{
+"stage": "Ngày 3 · Đất 12",
+"cond": "Thương Tân Hỏa cấp 41",
+"todo": "Bắt đầu thử đất cấp 12.",
+"res": "Không có Thương Tân Hỏa: khoảng cấp 45 mới thử.",
+"prio": "Rất cao"
+},
+{
+"stage": "Ngày 3 · Quân thủ",
+"cond": "Đất cấp 11–12",
+"todo": "Tìm quân thủ Hứa Chử, tránh Lữ Mông theo hướng dẫn.",
+"res": "Khắc chế tùy đội và hệ chiến pháp của máy chủ.",
+"prio": "Cao"
+},
+{
+"stage": "Ngày 3 · Viễn Chinh",
+"cond": "12:00–18:00",
+"todo": "Khi Thương Tân Hỏa đạt cấp 41–42, ưu tiên hoạt động Viễn Chinh.",
+"res": "Chưa đạt cấp 40 thì nâng cấp trước.",
+"prio": "Cao"
+},
+{
+"stage": "Ngày 3 · Viễn Chinh",
+"cond": "Khi chuyển hoạt động",
+"todo": "Gia Cát Lượng SP đổi chiến pháp Kỳ Chính Tương Sinh → Cuồng Phong Đại Tác.",
+"res": "Sau Viễn Chinh nhớ hoàn nguyên chiến pháp phù hợp PvE/PvP.",
+"prio": "Cao"
+},
+{
+"stage": "Ngày 3 · Binh thư",
+"cond": "Khi nhận được",
+"todo": "Tiếp tục tẩy binh thư, tối ưu chỉ số trước các kèo khó.",
+"res": "Ưu tiên: Né tránh > Tăng sát thương > Giảm sát thương > Trí lực > Thống suất.",
+"prio": "Cao"
+},
+{
+"stage": "Ngày 3 · Nội thành",
+"cond": "Trong ngày",
+"todo": "Hoàn thiện các ô đất cấp 12 trong nội thành nếu đủ lực.",
+"res": "Không đổi toàn bộ đất quá sớm khi đội còn yếu.",
+"prio": "Cao"
+},
+{
+"stage": "Ngày 4 · Công nghệ",
+"cond": "Trước nhiệm vụ 16",
+"todo": "Nghề Tư Thương/Trấn Quân: chỉ nâng công nghệ tài nguyên mỗi loại 1 cấp.",
+"res": "Đợi nhiệm vụ chính tuyến thứ 16 mới nâng rộng để tránh thiếu tài nguyên.",
+"prio": "Rất cao"
+},
+{
+"stage": "Ngày 4 · Tài nguyên",
+"cond": "Sau nhiệm vụ 16",
+"todo": "Nâng bổ sung công nghệ và đất theo mục tiêu phồn vinh.",
+"res": "Phân bổ ưu tiên gỗ/sắt/đá; xem lại tỷ lệ 3:3:4.",
+"prio": "Cao"
+},
+{
+"stage": "Ngày 4 · Phồn vinh",
+"cond": "Cuối ngày",
+"todo": "Đối chiếu mốc phồn vinh theo nghề trong tab Mốc cấp.",
+"res": "Khoảng 75k–89k trong bảng của tác giả.",
+"prio": "Trung bình"
+},
+{
+"stage": "Ngày 4 · Rủi ro",
+"cond": "Suốt ngày",
+"todo": "Tránh chậm nhịp ở server cạnh tranh cao; đất 9 dễ bị chiếm hết.",
+"res": "Nếu không theo được mốc cực hạn, ưu tiên bền vững hơn.",
+"prio": "Cao"
+}
+],
+"d2team": [
+{
+"time": "Ngày 1",
+"cond": "Sau mở đội 2",
+"todo": "Đưa 3 tướng đầy thể lực vào đội 2.",
+"res": "Không vội dùng kinh nghiệm Quân Diễn."
+},
+{
+"time": "Ngày 1",
+"cond": "Giai đoạn đầu",
+"todo": "Cho đội 2 nhận kinh nghiệm treo máy / ủy thác.",
+"res": "Tích kinh nghiệm thụ động."
+},
+{
+"time": "Ngày 1",
+"cond": "~19:00–20:00",
+"todo": "Tháo đội 3, chuyển Viên–Đổng–Thái sang huấn luyện.",
+"res": "Đội 1 lúc này đã đổi sang Tả–Điền–Ninh."
+},
+{
+"time": "Ngày 1",
+"cond": "Sau chuyển",
+"todo": "Cho đội 2 dùng kinh nghiệm Quân Diễn để lên khoảng cấp 16.",
+"res": "Tận dụng kinh nghiệm thay vì đánh hao binh lực."
+},
+{
+"time": "Ngày 1",
+"cond": "Cấp 16+",
+"todo": "Khai khẩn đất trong thành từ 3→4 và 4→5.",
+"res": "Dùng đất dễ; tránh tổn thất."
+},
+{
+"time": "Ngày 1",
+"cond": "Tiếp theo",
+"todo": "Cho 3 tướng khác đầy thể lực nhận kinh nghiệm treo máy.",
+"res": "Dự trữ đội 3."
+},
+{
+"time": "Ngày 1",
+"cond": "Trước ngủ",
+"todo": "Đưa 3 tướng tím vào đội 1, chuyển Tả–Điền–Ninh sang đội 2.",
+"res": "Thao tác theo cơ chế đổi đội hiện hành."
+},
+{
+"time": "Ngày 1",
+"cond": "Cuối ngày",
+"todo": "Dùng Quân Diễn đẩy lên 20–21, khai khẩn đất 6→7.",
+"res": "Đội 2 mục tiêu cấp 24."
+},
+{
+"time": "Ngày 1",
+"cond": "Nếu còn thể lực",
+"todo": "Quét/đánh đất ngoài thành cấp 7 dễ.",
+"res": "Giữ quân dự bị cho ngày 2."
+},
+{
+"time": "Ngày 2",
+"cond": "Đội 1 cạn lực",
+"todo": "Đưa tướng tím vào đội 1, chuyển Thương Tân Hỏa sang đội 2.",
+"res": "Không mặc định có cơ chế kế thừa thể lực nếu máy chủ khác."
+},
+{
+"time": "Ngày 2",
+"cond": "Đội 2 cấp 25–26",
+"todo": "Dùng Quân Diễn, khai khẩn đất 7→8 trong thành.",
+"res": "Sau đó chuyển tướng chính về đội 1."
+},
+{
+"time": "Ngày 2",
+"cond": "Lặp lại chu kỳ",
+"todo": "Khi đội 1 hết thể lực, đổi đội và Quân Diễn bổ sung.",
+"res": "Không hao nguồn lực nếu thao tác đúng cơ chế."
+},
+{
+"time": "Ngày 2",
+"cond": "Cấp 29–31",
+"todo": "Đẩy đội 2 lên 29+, khai khẩn đất 8→9.",
+"res": "Cuối ngày mục tiêu khoảng cấp 31."
+},
+{
+"time": "Ngày 3",
+"cond": "Hết bảo hộ tân thủ",
+"todo": "Đội 1: Thương Tân Hỏa; đội 2: Tả–Điền–Ninh.",
+"res": "Nếu đội hình chưa đủ tướng, cần phương án thay thế."
+},
+{
+"time": "Ngày 3",
+"cond": "Khi cần chia chiến pháp",
+"todo": "Luân phiên Chiết Xung Ngự Vũ giữa hai đội.",
+"res": "Kiểm tra quy tắc hoàn trả khi đổi chiến pháp."
+}
+],
+"moc1": [
+[
+"Số sao đỏ",
+"Đánh đất 5 đến cấp",
+"Đánh đất 7 đến cấp",
+"Đánh đất 9 từ cấp",
+"Ngày 2",
+"Ghi chú"
+],
+[
+"Đủ sao đỏ / cao",
+"17",
+"21",
+"25",
+"30",
+"Đổi Thương Tân Hỏa",
+"Đội đất 9 tốt, ưu tiên quân thủ dễ"
+],
+[
+"Đủ sao đỏ / thấp",
+"17",
+"21",
+"26",
+"30–31",
+"Đổi Thương Tân Hỏa",
+"Thận trọng khi vượt cấp"
+],
+[
+"Sao đỏ trung bình",
+"18",
+"22",
+"27",
+"32",
+"Đổi khi đủ điều kiện",
+"Không nên cố đúng mốc đủ sao đỏ"
+],
+[
+"Ít đỏ / trắng",
+"19",
+"23",
+"28",
+"Ngày 2",
+"Chờ đội Thương Tân Hỏa",
+"Ưu tiên hao quân thấp"
+],
+[
+"Không đủ Viên–Đổng–Thái",
+"20",
+"24",
+"29",
+"Tùy đội",
+"Dùng đội thay thế",
+"Đừng áp ngưỡng cứng"
+]
+],
+"phonvinh": [
+[
+"Nghề",
+"Tên Hán",
+"Mức đầu tư",
+"Ghi chú"
+],
+[
+"Tư Thương",
+"司仓",
+"89.000",
+"Đủ sao đỏ",
+"Ưu thế tích đất/tài nguyên"
+],
+[
+"Trấn Quân",
+"镇军",
+"85.000",
+"Đủ sao đỏ",
+"Kiểm soát nâng công nghệ"
+],
+[
+"Thần Hành",
+"神行",
+"80.000",
+"Đủ sao đỏ",
+"Mốc theo ảnh"
+],
+[
+"Kỳ Tá",
+"奇佐",
+"80.000",
+"Đủ sao đỏ",
+"Mốc theo ảnh"
+],
+[
+"Thanh Nang",
+"青囊",
+"78.000",
+"Đủ sao đỏ",
+"Mốc theo ảnh"
+],
+[
+"Thiên Công",
+"天工",
+"75.000",
+"Đủ sao đỏ",
+"Mốc theo ảnh"
+]
+],
+"mocngay": [
+[
+"Thời gian",
+"Đội 1 (cấp)",
+"Đất nên đánh",
+"Trọng tâm",
+"Phồn vinh",
+"Điều kiện"
+],
+[
+"4 giờ đầu ngày 1",
+"29–30",
+"Đất 5–9",
+"Khai hoang cấp nhanh",
+"27000",
+"Cực hạn"
+],
+[
+"Cuối ngày 1",
+"32–33,5",
+"Đất 9",
+"Sắp chuyển chủ lực",
+"Phụ thuộc số sao đỏ"
+],
+[
+"Cuối ngày 2",
+"~39",
+"Đất 9–10",
+"Thương Tân Hỏa",
+"Đã có Nhạn Hình"
+],
+[
+"Ngày 3",
+"40–45+",
+"Đất 11–12",
+"Viễn Chinh và binh thư",
+"Theo thực lực"
+],
+[
+"Cuối ngày 4",
+"Tiếp tục tối ưu",
+"Đất 12",
+"Tài nguyên và phồn vinh",
+"75.000–89.000",
+"Theo nghề/ngưỡng"
+]
+],
+"theomua": [
+[
+"S1 • Mở đất",
+"Cấp 1–10",
+"Dùng đội phụ lấy 4 ô cấp 1. Chuyển đội chính lấy 4 ô cấp 2, sau đó đánh 2 ô cấp 4 ngoài thành có Sa Ma Kha.",
+"Đội phụ giữ thể lực cho chủ lực. Kiểm tra quân còn lại sau từng trận."
+],
+[
+"S1 • Ngày 1",
+"Cấp 10–20",
+"Đánh đất 5, ưu tiên trong thành. Đội đầy sao đỏ thử đất 6 từ cấp 17, đội chưa tăng sao từ cấp 19. Nhắm Lưu Diệp.",
+"Cấp 20 chuyển sang Cung Khổ Nhục nếu đủ tướng."
+],
+[
+"S1 • Ngày 1",
+"Đất 7 → 8",
+"Đất 7 ở cấp 23–24, nhắm Trình Phổ hoặc Chân Lạc. Đất 8 ở cấp 27–29, cân nhắc Trương Phi hoặc Hứa Chử.",
+"Mốc thấp cho đội nhiều sao đỏ. Hao quân cao thì quay lại đất dễ hơn."
+],
+[
+"S1 • Ngày 2",
+"Đất 9",
+"Thử Đặng Ngải hoặc Trương Phi. Nguồn đề xuất cấp 32 khi đầy sao đỏ, cấp 35 khi chưa tăng sao.",
+"Mục tiêu cuối ngày 1 là cấp 30–33."
+],
+[
+"S2 • Chuẩn bị",
+"Cửa hàng mùa",
+"Nguồn gợi ý 300–400 nghìn đồng, 10.000 quân, 5 ngựa tím, 5 trang bị tím và 40 sách.",
+"Tùy số điểm và vật phẩm có trên máy chủ."
+],
+[
+"S2 • Ngày 1",
+"Đất 5 → 7",
+"Cấp 12 luyện trên đất 5. Cấp 17–19 thử đất 6, cấp 20 đổi đội. Đội yếu có thể đồn 1 gỗ, 1 sắt, 2 đá ở đất 6 để mở doanh trại.",
+"Đất 7 ưu tiên Trình Phổ hoặc Chân Lạc."
+],
+[
+"S2 • Ngày 2",
+"Đất 9",
+"Đội chưa tăng sao chờ cấp 35 và điều chỉnh binh thư. Đội đầy sao đỏ có thể thử cấp 32.",
+"Đặng Ngải hoặc Trương Phi."
+],
+[
+"S3 • Ngày 1",
+"Đất 6 → 8",
+"Ưu tiên Lưu Diệp với 3 tướng tím khi thử đất 6. Đổi đội ở cấp 20. Đất 7 ở cấp 23–24, sau đó luyện đất 8.",
+"Cuối ngày 1 tham khảo cấp 30–33."
+],
+[
+"S3 • Ngày 2",
+"Đổi chủ lực",
+"Cấp 35 cân nhắc Tào Tháo – Lục Tốn – Tôn Quyền và chỉnh binh thư trước khi đánh đất 9.",
+"Xem tab đồng thời để chọn đội sau ngày 9."
+],
+[
+"S4 • Bản 1.7",
+"Lộ trình 4 ngày",
+"Bấm vào đây để xem hướng dẫn S4 đã Việt hóa, bao gồm tiến độ, đội phụ, mốc cấp và chú giải.",
+"Bản ngày 24/01/2026."
+],
+[
+"S5–S16 • 2.6",
+"Mở đất",
+"Đội phụ lấy 4 ô cấp 1 và 2 ô cấp 2. Đội Nam Man lấy 2 ô cấp 2 rồi chuyển sang 1 ô cấp 4 bên ngoài và 2 ô cấp 4 trong thành.",
+"Bản 31/07/2026. Kiểm tra điều kiện mở tướng."
+],
+[
+"S5–S16",
+"Đất 5 → 6",
+"Luyện trên đất 5 đến cấp 15 nếu đầy sao đỏ, 16 nếu trung bình và 17 nếu ít sao. Đất 6 ưu tiên Tào Chân, Lưu Diệp rồi Tang Bá.",
+"Ưu tiên trong thành. Đồn 1 ô đá cấp 6."
+],
+[
+"S5–S16",
+"Đất 7",
+"Đổi sang Tả Từ – Điền Phong – Trương Ninh ở cấp 21–22, 22–23 hoặc 23–24 theo độ đỏ giảm dần.",
+"Ưu tiên Đặng Ngải, sau đó Trình Phổ. Đồn 1 sắt, 1 gỗ, 2 đá."
+],
+[
+"S5–S16",
+"Đất 8 → 9",
+"Đất 8 từ cấp 24–29 tùy sao và trang bị. Đất 9 ở cấp 30–32 với đội mạnh. Đội ít sao chờ cấp 33 và trận Cánh Nhạn ngày 2.",
+"Ưu tiên sát thương binh đao. Tránh Lữ Mông khi mới lên đất 9."
+],
+[
+"S5–S16",
+"Ngày 2",
+"Khi đã mở Cánh Nhạn và có Gia Cát Lượng SP, cân nhắc đổi đội Nam Man. Luyện đất 9 đến cấp 39 trước khi mở 10.",
+"Đất 10 ưu tiên Điển Vi. Theo dõi thương binh."
+]
+],
+"trangbi": [
+[
+"Hỗ trợ đi trước",
+"Hoàng Cái • Trương Phi • Tiểu Kiều",
+"Ưu tiên thuộc tính chính và Tiên công. Kiểm tra thứ tự hành động sau khi đổi trang bị.",
+"Cần ra tay trước chủ lực để hỗ trợ hoặc khống chế."
+],
+[
+"Chủ lực binh đao",
+"Hoàng Trung • Mã Siêu • Tôn Thượng Hương",
+"Ưu tiên Võ lực và Tiên công. Đọc loại sát thương trước khi chọn hiệu ứng.",
+"Đánh thường và truy kích dùng hiệu ứng khác nhau."
+],
+[
+"Chủ lực mưu lược",
+"Chu Du • Gia Cát Lượng • Lục Tốn",
+"Trí lực + Tiên công khi cần ra tay sớm. Chọn Trí lực + Thống khi cần chống chịu.",
+"Xem tốc độ đối thủ thường gặp."
+],
+[
+"Hỗ trợ chỉ huy",
+"Tào Tháo • Từ Thịnh • Lưu Bị",
+"Ưu tiên Trí lực và Thống. Giữ đúng thứ tự Thống theo đội hình đội.",
+"Kiểm tra lại sau khi thay ngựa."
+],
+[
+"Thần Uy",
+"Binh đao",
+"Tăng 1 Võ lực khi thỏa điều kiện gây sát thương binh đao. Tối đa 10 tầng đến hết trận.",
+"Thần Phong tăng 5% sát thương đánh thường."
+],
+[
+"Đoạt Chí",
+"Mưu lược",
+"Sau khi gây sát thương mưu lược, có 30% cơ hội giảm 6 Thống của mục tiêu trong 1 lượt.",
+"Quyết Cơ tăng 3% sát thương chiến pháp chủ động."
+],
+[
+"Tĩnh Tâm",
+"Lượt 1",
+"Miễn hỗn loạn trong lượt đầu.",
+"Cùng Đổ tăng 3% sát thương truy kích."
+],
+[
+"Phi Công",
+"Lượt 2",
+"Giảm 10% hội tâm và kỳ mưu của 1 địch ngẫu nhiên trong 2 lượt.",
+"Đả Ma tăng 3% sát thương binh đao."
+],
+[
+"Viện Cứu",
+"Lượt 2",
+"Hồi quân cho 1 đồng minh ngẫu nhiên, tỷ lệ trị liệu 35%.",
+"Linh Quang tăng 3% sát thương mưu lược."
+],
+[
+"Tiên Ngự",
+"Lượt 2",
+"Nhận 1 tầng chống đỡ.",
+"Khắc Kỷ tăng 2% tỷ lệ hội tâm và kỳ mưu."
+],
+[
+"Vô Úy",
+"Lượt 2",
+"Miễn tước vũ khí trong lượt 2.",
+"Thủ Tâm tăng 4% sát thương hội tâm và kỳ mưu."
+],
+[
+"Thần Xạ",
+"Lượt 4",
+"Nhận trạng thái chắc chắn đánh trúng trong 1 lượt.",
+"Thiết Bích giảm 2% sát thương phải chịu."
+],
+[
+"Người mới",
+"Khai hoang là gì?",
+"Chiếm đất tài nguyên, luyện đội và nâng thành chính. Chuẩn bị đội giao chiến trước khi hết giai đoạn phát triển.",
+"Chọn mốc theo mùa và kiểm tra hao quân."
+],
+[
+"Binh thư",
+"Hiệu ứng trùng",
+"Theo nguồn, binh thư cùng tên trong đội không cộng dồn, ngoại trừ Binh Lệnh.",
+"Kiểm tra mô tả phiên bản VN trước khi dùng."
+],
+[
+"Khống chế",
+"Hỗn loạn",
+"Nguồn ghi nhận chiến pháp chỉ huy và bị động không chịu tác động của hỗn loạn.",
+"Đối chiếu báo cáo chiến đấu."
+],
+[
+"Giảm sát thương",
+"Ví dụ 20% và 30%",
+"Nếu hai hiệu ứng áp dụng lần lượt, 20% + 30% × 80% = 44%.",
+"Ví dụ minh họa theo công thức nguồn."
+]
+],
+"dienvo": [
+[
+"Điều kiện",
+"Không có Kim Thư và công nghệ",
+"So thuộc tính gốc và hệ số kỹ năng trước khi chọn chủ lực. Đừng mang nguyên thứ tự xếp hạng ngoài chiến trường vào Diễn Võ.",
+"Xem quy tắc mùa đang chơi."
+],
+[
+"Xây đội",
+"Phe và binh chủng",
+"Ưu tiên thưởng cùng phe hoặc cùng binh chủng nếu không phải bỏ vai trò chống chịu.",
+"Chọn tướng tuyến trước đủ sức chịu đòn."
+],
+[
+"Giảm sát thương",
+"Đầu trận",
+"Cân nhắc Né Tránh Nhuệ Khí hoặc Đúc Giáp Hạ Khiên. Khi dùng Bóc Lột Tàn Nhẫn, kiểm tra điều kiện trạng thái bất lợi.",
+"Bấm để mở Meta."
+]
+],
+"gloss": [
+[
+"问鼎赛季",
+"Mùa Vấn Đỉnh",
+"Mùa giải",
+"Tên phân đoạn mùa giải trong ảnh"
+],
+[
+"极限开荒",
+"Khai hoang cực hạn",
+"Lối chơi",
+"Đẩy cấp tối đa theo lộ trình giàu tài nguyên / số sao đỏ cao"
+],
+[
+"全红 / 白板",
+"Đủ sao đỏ / trắng",
+"Tài khoản",
+"Chỉ mức tiến bậc đỏ của tướng"
+],
+[
+"一队 / 二队",
+"Đội 1 / đội 2",
+"Đội hình",
+"Hai đội phát triển song song, không nhất thiết cùng vai trò"
+],
+[
+"菜园董",
+"Viên–Đổng–Thái",
+"Đội hình",
+"Viên Thiệu + Đổng Trác + Thái Văn Cơ"
+],
+[
+"左田宁",
+"Tả–Điền–Ninh",
+"Đội hình",
+"Tả Từ + Điền Phong + Trương Ninh"
+],
+[
+"薪火枪",
+"Thương Tân Hỏa",
+"Đội hình",
+"Khương Duy + Gia Cát Lượng SP + Lưu Bị"
+],
+[
+"桃园",
+"Đào Viên",
+"Đội hình",
+"Đội khai khẩn tạm ở đầu game"
+],
+[
+"三仙",
+"Tam Tiên",
+"Đội hình",
+"Đội thay thế, không có đội hình chi tiết trong ảnh"
+],
+[
+"箕形阵",
+"Cơ Hình Trận",
+"Trận pháp",
+"Đội Viên–Đổng–Thái và Tả–Điền–Ninh"
+],
+[
+"雁形阵",
+"Nhạn Hình Trận",
+"Trận pháp",
+"Điều kiện chuyển sang Thương Tân Hỏa khai hoang"
+],
+[
+"军演",
+"Quân Diễn",
+"Cơ chế",
+"Nguồn kinh nghiệm dùng nâng tướng/đội"
+],
+[
+"挂机",
+"Treo máy / ủy thác",
+"Cơ chế",
+"Nhận kinh nghiệm thụ động"
+],
+[
+"远征",
+"Viễn Chinh",
+"Hoạt động",
+"Chỉnh riêng chiến pháp để vượt ải"
+],
+[
+"兵书",
+"Binh thư",
+"Trang bị/khả năng",
+"Nâng cấp, tẩy lại chỉ số khi đủ cấp"
+],
+[
+"体力",
+"Thể lực",
+"Tài nguyên",
+"Cần kiểm soát để tránh hụt nhịp khai hoang"
+],
+[
+"繁荣度",
+"Phồn vinh",
+"Tiến độ",
+"Điểm mở rộng và phát triển"
+],
+[
+"内城 / 外城",
+"Nội thành / Ngoại thành",
+"Vị trí đất",
+"Vị trí quân thủ và nhiệm vụ có thể khác"
+],
+[
+"开荒",
+"Khai hoang",
+"Tiến độ",
+"Đánh chiếm đất mới"
+],
+[
+"开垦",
+"Khai khẩn/nâng đất",
+"Tiến độ",
+"Nâng cấp đất đã sở hữu"
+],
+[
+"统率",
+"Thống suất",
+"Chỉ số",
+"Tăng phòng thủ/khả năng chịu đòn"
+],
+[
+"智力",
+"Trí lực",
+"Chỉ số",
+"Dùng cho tướng trí lực/mưu lược"
+],
+[
+"先攻",
+"Tiên công",
+"Chỉ số",
+"Thứ tự ra tay theo cơ chế game"
+],
+[
+"折冲御侮",
+"Chiết Xung Ngự Vũ",
+"Chiến pháp",
+"Chiến pháp dùng chung ở nhiều đội"
+],
+[
+"胜敌益强",
+"Thắng Địch Ích Cường",
+"Chiến pháp",
+"Xuất hiện ở Viên–Đổng–Thái và Khương Duy"
+],
+[
+"运筹帷幄",
+"Vận Trù Duy Ác",
+"Chiến pháp",
+"Đề xuất cho Điền Phong"
+],
+[
+"料事如神",
+"Liệu Sự Như Thần",
+"Chiến pháp",
+"Đề xuất cho Điền Phong"
+],
+[
+"黄天惑心",
+"Hoàng Thiên Hoặc Tâm",
+"Chiến pháp",
+"Chiến pháp thứ hai của Trương Ninh trong ảnh"
+],
+[
+"指点乾坤",
+"Chỉ Điểm Càn Khôn",
+"Chiến pháp",
+"Đề xuất cho Thái Văn Cơ"
+],
+[
+"惩前毖后",
+"Trừng Tiền Tì Hậu",
+"Chiến pháp",
+"Đề xuất cho Khương Duy"
+],
+[
+"奇正相生",
+"Kỳ Chính Tương Sinh",
+"Chiến pháp",
+"Đề xuất cho Gia Cát Lượng SP"
+],
+[
+"狂风大作",
+"Cuồng Phong Đại Tác",
+"Chiến pháp",
+"Thay thế tạm cho Viễn Chinh"
+],
+[
+"空城计",
+"Không Thành Kế",
+"Chiến pháp",
+"Chiến pháp của Lưu Bị"
+],
+[
+"金城汤池",
+"Kim Thành Thang Trì",
+"Chiến pháp",
+"Xuất hiện ở Tả Từ/Lưu Bị"
+]
+],
+"qt_map": [
+[
+"Kịch bản",
+"File Kim Hạo",
+"Nguồn quốc tế",
+"Đối chiếu theo tên kịch bản"
+],
+[
+"Nghiệp Chú Sơn Hà",
+"W2",
+"S4 • W1",
+"Tên tab ghi W1, đầu trang ghi W6. Chưa quy đổi."
+],
+[
+"Nam Quận",
+"W3",
+"S5 • W2",
+"So lộ trình 5 đội và thời điểm thay đội."
+],
+[
+"Hưng Hán",
+"W1",
+"S6 • W3",
+"Kiểm tra điều kiện mở tướng trước khi áp dụng."
+],
+[
+"Trần Thương",
+"W7",
+"S7 • W4",
+"Nguồn 03/12/2026 • Bản 4.0. Xem phương án bên dưới."
+]
+],
+"qt_note": "Chiến pháp Ảnh dùng riêng cho Tào Phi, Lục Tốn và Tôn Thượng Hương. Kiểm tra số bản trước khi xếp đội.",
+"trthuong": [
+{
+"pos": "Thành chính",
+"team": "Đội 1 • Yển Nguyệt",
+"h": [
+"Chu Du SP",
+"Gia Cát Cẩn",
+"Gia Cát Lượng"
+],
+"sk": [
+[
+"Càng Thắng Càng Mạnh",
+"Chiết Xung Ngự Vũ",
+"Tiễn Mặc Tùy Địch"
+],
+[
+"Hiểu Rõ Thực Hư",
+"Duệ Lự Hợp Đồ",
+"Vượt Khó Diệt Địch"
+]
+]
+},
+{
+"pos": "Thành chính",
+"team": "Đội 2 • Cánh Nhạn",
+"h": [
+"Tư Mã Ý",
+"Tào Phi",
+"Hách Chiêu"
+],
+"sk": [
+[
+"Phòng Bị Từ Sớm",
+"Ảnh • Chiết Xung Ngự Vũ",
+"Kim Thành"
+],
+[
+"Tiềm Long Tại Uyên",
+"Vững Như Núi",
+"Bộ Bộ Vi Doanh"
+]
+]
+},
+{
+"pos": "Thành chính",
+"team": "Đội 3 • Hình Quạt",
+"h": [
+"Lục Kháng",
+"Tôn Quyền",
+"Lục Tốn"
+],
+"sk": [
+[
+"Bóc Lột Tàn Nhẫn",
+"Gió Giúp Lửa Bùng",
+"Ảnh • Hiểu Rõ Thực Hư"
+],
+[
+"Thanh Nang Cấp Cứu",
+"Khéo Dùng Thiên Tai cấp 1",
+"Rút Đao Tương Hướng"
+]
+]
+},
+{
+"pos": "Cận vệ",
+"team": "Đội 1 • Vuông Tròn",
+"h": [
+"Gia Cát Lượng SP",
+"Mã Đằng",
+"Mã Vân Lộc"
+],
+"sk": [
+[
+"Né Tránh Nhuệ Khí",
+"Tỏa Nhuệ Chiết Phong",
+"Không Thể Ngăn Chặn"
+],
+[
+"Không Thành Kế",
+"Đúc Giáp Hạ Khiên",
+"Thiết Kỵ Càn Quét"
+]
+]
+},
+{
+"pos": "Cận vệ",
+"team": "Đội 2 • Vuông Tròn",
+"h": [
+"Tiểu Kiều",
+"Ngô Quốc Thái",
+"Tôn Thượng Hương"
+],
+"sk": [
+[
+"Ngự Địch Lâm Tiền",
+"Điều Hòa Âm Dương",
+"Ảnh • Không Thể Ngăn Chặn"
+],
+[
+"Chí Lớn Vượt Khó",
+"Đồng Lòng Vượt Khó",
+"Quét Sạch Quân Thù"
+]
+]
+},
+{
+"pos": "Cận vệ",
+"team": "Đội 3 • Hình Quạt",
+"h": [
+"Tả Từ",
+"Trương Ninh",
+"Tôn Kiên"
+],
+"sk": [
+[
+"Lấy Tĩnh Chế Động",
+"Lửa Rực Đốt Doanh",
+"Đột Kích Linh Hoạt"
+],
+[
+"Hết Lòng Tương Trợ",
+"Hoàng Thiên Họa Tâm",
+"Nước Dìm Bảy Quân"
+]
+]
+}
+]
+}

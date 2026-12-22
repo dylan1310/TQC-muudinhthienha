@@ -1,0 +1,32 @@
+# Ghi chú dự án
+
+## Nguồn
+- Doc 1 `15giREzX8...`: 20 đội S1 (src `doc1`). Doc 2 `1kJdYYYJ...`: tier tướng, trận pháp (src `doc2`).
+- Excel `10gf1N3CP...`: 25 đội + kèo đấu (src `xlsx`).
+- lubo.vn/lineups?season=S1|S2|S3 (src `lubo`), catalog 111 tướng / 140 chiến pháp (HC/SC).
+- sgmdtx.com/zhenfa: JSON nhúng trong chunk Next.js, tiếng Trung đã dịch (src `sg`); /wj/<tên> chỉ số tướng, /zf/<tên> mô tả chiến pháp.
+- Cẩm nang Kim Hạo, Google Sheet `1op4Z6crMwNucjKk2oYS93L4JZQYp1fPyx4HEkJcBYhE` (src `kh`, 593 đội). Đọc từng tab bằng
+  `https://docs.google.com/spreadsheets/d/ID/gviz/tq?tqx=out:csv&headers=0&gid=GID`.
+- WEB tier (trong index.html): 52pk, Tencent News (S1), 18183 (S2 Ngô/Thục), 17173 (S2, S3).
+
+## Quy ước dữ liệu (data.json)
+- `L`: đội hình {id, src, name, tier, tv, form, fc, ss[mùa], heroes[{n, sk[], pts, books, troop, trait, prio}], note, grp, sub}.
+- `fc` chỉ dùng 6 trận bản Việt: Hàng Ngang, Cánh Cung, Cánh Nhạn, Vuông Tròn, Mũi Dùi, Vảy Cá.
+  Quy đổi: Hình Quạt/Cơ Hình → Cánh Cung; Hình Chóp/Trùy Hình → Mũi Dùi; Chữ Nhất/Nhất Tự → Hàng Ngang; Nhạn Hành/Nhạn Hình → Cánh Nhạn; Ngư Lân → Vảy Cá; Phương Viên → Vuông Tròn. Yển Nguyệt, Hình Móc giữ tên, không dùng để gợi ý.
+- Mùa `ss`: 1/2/3, W1–W4 (quốc tế), CN-S4a…CN-S19 (bản Trung), VN-CD, VN-TT (Vương Nghiệp).
+- `FAC` phe, `HC`/`SC` catalog tướng/chiến pháp, `BD` duyên, `DT` 5 đội đồng thời, `KHG` cẩm nang khai hoang.
+
+## Logic chính (index.html)
+- Tier đồng thuận: mỗi nguồn góp tier tốt nhất 1 lần cho bộ 3; trọng số SW = {doc1:1, xlsx:1, kh:1, web:0.9, sg:0.8, lubo:0.6, doc2:0.5}.
+- Tier là trọng số cao nhất (yêu cầu người dùng); đội 1 = tier cao nhất.
+- Kế hoạch (autoPlan): tìm bộ 5 đội không trùng tướng, ưu tiên đủ đội rồi tổng tier tốt nhất; thay tướng thiếu bằng tướng cùng phe/binh chủng (phạt 0,5 bậc).
+- Chiến pháp thay thế chọn theo combo với đồng đội (bestSub, cSyn).
+- localStorage: tqc-season, tqc-plans, tqc-theme, tqc-khdone, kho tướng/chiến pháp.
+
+## Thiết kế
+- Người dùng dùng chế độ tối: mọi màu qua biến `light-dark()`.
+- Phong cách Tam Quốc (giấy, sơn mài, ấn 謀定). Không cuộn ngang ở 400px, nút ≥44px.
+- Giao diện tiếng Việt.
+
+## Kho của người dùng (21/12/2026)
+20 tướng: Ngô Đại Kiều, Tiểu Kiều, Chu Du, Tôn Sách, Từ Thịnh, Hoàng Cái, Lữ Mông, Thái Sử Từ; Thục Lưu Bị, Trương Phi, Hoàng Nguyệt Anh, Hoàng Trung; Ngụy Quách Gia, Tuân Úc, Vu Cấm, Hạ Hầu Uyên; Quần Đổng Trác, Thái Văn Cơ, Trương Lương, Nhan Lương. (38 chiến pháp: xem `site/index.html` phần kho mặc định.)

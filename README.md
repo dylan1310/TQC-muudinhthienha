@@ -1,0 +1,23 @@
+# Thư viện đội hình Mưu Định (Tam Quốc Mưu Định Thiên Hạ)
+
+Trang tĩnh: `site/index.html` + `site/data.json`. Bản online: https://claude.ai/artifact/Rw7EwQ7AUP24cP8v3dSzqe
+
+## Chạy thử
+```
+cd site && python3 -m http.server 8766
+# mở http://localhost:8766/index.html
+```
+(Phải chạy qua server vì trang fetch data.json.)
+
+## Thư mục
+- `site/` — trang và dữ liệu đang chạy.
+- `scripts/` — script đã dùng để lấy, dịch và gộp dữ liệu (đường dẫn trong script trỏ /tmp/..., cần sửa lại khi chạy).
+  - `lubo_parse.py`, `lubo2.py`: lubo.vn (S1, S2/S3).
+  - `sg.js`, `tr.py`, `s23.py` (+ `s23_desc.txt`): sgmdtx.com, bảng dịch Trung→Việt.
+  - `unify.py`, `unify2.py`, `match.py`, `enrich.py`, `build.py`: gộp nguồn thành data.json.
+  - `khparse.py`, `khdata.py`, `khguide.py`: cẩm nang Kim Hạo (Google Sheet) → L, DT, KHG.
+  - `*.js`: các khối JS đã chèn vào index.html (combo, kế hoạch, cẩm nang...), giữ để tham khảo.
+- `sources/raw/` — dữ liệu gốc đã tải: `kh/` (CSV từng tab sheet Kim Hạo), `lubo/`, `lubo2/`, `sg/`.
+- `sources/parsed/` — dữ liệu trung gian (JSON).
+- `tools-cdp/cdp.mjs` — chụp màn hình bằng Chrome DevTools: `node cdp.mjs URL W H out.png "jsExpr" [mobile=1]`, thêm `DARK=1` để chụp chế độ tối.
+- `docs/NOTES.md` — ghi chú thiết kế, nguồn, quy ước.

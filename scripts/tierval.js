@@ -1,0 +1,1 @@
+const tierVal=y=>{if(y.tv==null)return null;const n=(String(y.tier||'').match(/\d+(?:\.\d+)?/g)||[]).map(Number);let v=n.length?n.reduce((p,c)=>p+c,0)/n.length:y.tv;if(/\+$/.test(y.tier))v-=0.05;if(/-$/.test(y.tier))v+=0.05;return v};
