@@ -1,6 +1,10 @@
 # Thư viện đội hình Mưu Định (Tam Quốc Mưu Định Thiên Hạ)
 
-Trang tĩnh: `site/index.html` + `site/data.json`. Bản online: https://claude.ai/artifact/Rw7EwQ7AUP24cP8v3dSzqe
+Trang tĩnh: `site/index.html` + `site/data.json`.
+
+**Web:** https://dylan1310.github.io/TQC-muudinhthienha/ (tự deploy thư mục `site/` qua GitHub Pages mỗi lần push lên `main`).
+
+Ảnh chân dung tướng (`site/assets/heroes/`, chỉ hiện trên desktop) lấy từ lubo.vn, bản quyền thuộc lubo.vn. `sources/raw/` không đưa lên git.
 
 ## Chạy thử
 ```
