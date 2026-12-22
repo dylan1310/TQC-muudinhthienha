@@ -717,6 +717,13 @@ button.wc{cursor:pointer}button.wc:hover{border-color:var(--gold2)}
 .stag .sB{border-color:#c0562e;color:light-dark(#9a3a17,#f3a07c)}.stag .sM{border-color:#5a6fd0;color:light-dark(#3446a8,#a3b2ff)}
 .stag .sC{border-color:#9b4fc0;color:light-dark(#76309a,#d3a4ef)}.stag .sH{border-color:#2f9a5c;color:light-dark(#1f7444,#86dba8)}.stag .sD{border-color:#8a7a4a;color:light-dark(#6a5a2a,#e0cf96)}
 .card .skb{font-size:12.5px;padding:3px 10px;min-height:28px;margin-left:auto}
+.kcin{border:1px solid var(--gold2);border-radius:10px;padding:8px 12px;margin:10px 0;background:color-mix(in srgb,var(--card) 80%,transparent)}
+.kcin>summary{cursor:pointer;font-weight:700;color:var(--gold)}
+.kcf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.kcf>div{display:flex;flex-direction:column;gap:6px}
+.kcf input{min-height:36px;font-size:14px}.kcf input[data-kci^=h]{font-weight:700;border-color:var(--gold2)}
+.kcerr{color:#e5533d;font-weight:600;font-size:13.5px}
+.kcsk{border-left:3px solid var(--gold2);padding-left:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1055,7 +1062,7 @@ function card(g){
  const title=g.names[0]||g.heroes.join(' · ');const sub=g.names[0]?g.heroes.join(' · '):'';
  const srcT=g.srcs.map(s=>SRC[s]).join(', ');
  const FM=facMaj(g.heroes);
- return `<article class="card${oc===3?(bc>=50?' full':' fullh'):''}${FM&&FM.n===3?' fc3':''}${gt&&gt.t==='T0'?' t0g':''}" style="--fc:${FM?FACC[FM.f]:'var(--gold2)'}"><div class="top"><span class="tier ${tcls(gt?.tv)}" title="Tier đồng thuận: ${esc(tierWhy(gt))}"><small>Tier</small>${esc(bt)}</span><div class="ttl"><h3>${esc(title)}</h3>${sub?`<p class="tsub">${esc(sub)}</p>`:''}<div class="badges"><span class="bd ${oc===3?'bd-ok':oc===2?'bd-mid':'bd-no'}">${oc===3?'✓ Đủ 3 tướng':'Có '+oc+'/3 tướng'}</span>${oc===3?`<span class="bd bd-cp${bc<50?' lo':''}" title="Tỉ lệ chiến pháp bạn đã có, ở biến thể khớp nhất${bc<50?'. Dưới 50%: đủ tướng nhưng chưa xây được bài gốc':''}">CP có ${bc}%<i style="--p:${bc}%"></i></span>`:''}${FM?`<span class="bd bdf" title="${FM.n===3?'Cả 3 tướng cùng phe':'2/3 tướng cùng phe'}">${FM.n===3?'Thuần ':''}${esc(FM.f)}</span>`:''}<span class="bd" title="${esc(srcT)}">${g.srcs.length} nguồn · ${g.items.length} biến thể</span><a class="btn skb" href="#cam-nang" data-kcgo="${esc(JSON.stringify(vis[0].heroes.map(h=>({n:h.n,sk:h.sk||[]}))))}" title="Mở bảng Khắc chế: đội này dễ bị khắc bởi gì, và khắc được ai">So kèo →</a></div></div></div>${styleTags(vis[0])}<div class="trio">${g.heroes.map(n=>heroBlock(g,n)).join('')}</div><details class="more"><summary>Xem ${vis.length} cách xếp chi tiết</summary><p class="note srcl">Nguồn: ${esc(srcT)}</p>${vis.map(x=>variant(x)).join('')}</details></article>`;
+ return `<article class="card${oc===3?(bc>=50?' full':' fullh'):''}${FM&&FM.n===3?' fc3':''}${gt&&gt.t==='T0'?' t0g':''}" style="--fc:${FM?FACC[FM.f]:'var(--gold2)'}"><div class="top"><span class="tier ${tcls(gt?.tv)}" title="Tier đồng thuận: ${esc(tierWhy(gt))}"><small>Tier</small>${esc(bt)}</span><div class="ttl"><h3>${esc(title)}</h3>${sub?`<p class="tsub">${esc(sub)}</p>`:''}<div class="badges"><span class="bd ${oc===3?'bd-ok':oc===2?'bd-mid':'bd-no'}">${oc===3?'✓ Đủ 3 tướng':'Có '+oc+'/3 tướng'}</span>${oc===3?`<span class="bd bd-cp${bc<50?' lo':''}" title="Tỉ lệ chiến pháp bạn đã có, ở biến thể khớp nhất${bc<50?'. Dưới 50%: đủ tướng nhưng chưa xây được bài gốc':''}">CP có ${bc}%<i style="--p:${bc}%"></i></span>`:''}${FM?`<span class="bd bdf" title="${FM.n===3?'Cả 3 tướng cùng phe':'2/3 tướng cùng phe'}">${FM.n===3?'Thuần ':''}${esc(FM.f)}</span>`:''}<span class="bd" title="${esc(srcT)}">${g.srcs.length} nguồn · ${g.items.length} biến thể</span><a class="btn skb" href="#cam-nang" data-kcl="${esc('Đội đang xem: '+title)}" data-kcgo="${esc(JSON.stringify(vis[0].heroes.map(h=>({n:h.n,sk:h.sk||[]}))))}" title="Mở bảng Khắc chế: đội này dễ bị khắc bởi gì, và khắc được ai">So kèo →</a></div></div></div>${styleTags(vis[0])}<div class="trio">${g.heroes.map(n=>heroBlock(g,n)).join('')}</div><details class="more"><summary>Xem ${vis.length} cách xếp chi tiết</summary><p class="note srcl">Nguồn: ${esc(srcT)}</p>${vis.map(x=>variant(x)).join('')}</details></article>`;
 }
 function renderList(){
  const f=filtered();
@@ -1103,7 +1110,7 @@ function heroCnt(){const m={};for(const x of L)for(const h of x.heroes)m[h.n]=(m
 function renderHB(){
  $('hbF').innerHTML=[['','Tất cả'],['Ngụy','Ngụy'],['Thục','Thục'],['Ngô','Ngô'],['Quần','Quần']].map(([v,l])=>`<button data-hbf="${v}" aria-pressed="${hb.f===v}" style="--c:${FACC[v]||'var(--red)'}">${l}</button>`).join('');
  const C=heroCnt(),q=fold(hb.q);
- let hs=HCAT.filter(h=>(!hb.f||h.fac===hb.f)&&(!hb.own||owned.has(h.n))&&(!q||fold(h.n+' '+h.zh+' '+(h.own||'')).includes(q)));
+ let hs=HCAT.filter(h=>(!hb.f||h.fac===hb.f)&&(!hb.own||owned.has(h.n))&&(!q||fold(h.n+' '+h.zh+' '+(h.own||'')+' '+Object.keys(HAL).filter(k=>HAL[k]===h.n).join(' ')).includes(q)));
  hs.forEach(h=>{h._c=C[h.n]||0;h._t=tierOfH(h.n)});
  hs.sort(hb.s==='a'?(x,y)=>x.n.localeCompare(y.n,'vi'):hb.s==='t'?(x,y)=>(tierNum(x._t)-tierNum(y._t))||(y._c-x._c):(x,y)=>(y._c-x._c)||x.n.localeCompare(y.n,'vi'));
  $('hbC').textContent=`${hs.length} võ tướng · ${owned.size} trong kho · số "đội meta" đếm theo mùa đang chọn`;
@@ -1777,13 +1784,36 @@ function kcScore(atk,def){const m=def.clean.length?.6:1;let sc=0;const hit=[];
 let KCP=null,KCK='';
 function kcPool(){const key=SEASON+'|'+owned.size+'|'+L.length;if(KCP&&KCK===key)return KCP;const m=new Map();for(const x of L){if(x.heroes.some(h=>h.n===WILD))continue;const k=tkey(x),o=m.get(k);if(!o||(x.tv??9)<(o.tv??9))m.set(k,x)}
  KCK=key;return KCP=[...m.values()].map(x=>{const I=tItems(x.heroes);return{x,I,w:weakOf(I),T:trioTier(x),own:x.heroes.every(h=>has(h.n))}}).sort((a,b)=>(a.T?.tv??9)-(b.T?.tv??9))}
-let kcT='',kcMine=true,KCX=null;try{kcT=sessionStorage.getItem('tqc-kc')||'';KCX=JSON.parse(sessionStorage.getItem('tqc-kcx')||'null')}catch(_){}
+let kcT='',kcMine=true,KCX=null,KCL='Đội của bạn';try{kcT=sessionStorage.getItem('tqc-kc')||'';KCX=JSON.parse(sessionStorage.getItem('tqc-kcx')||'null');KCL=sessionStorage.getItem('tqc-kcl')||KCL}catch(_){}
+const HAL={'la bo':'Lữ Bố','lu bu':'Lữ Bố','lu bo':'Lữ Bố'};
+function kcForm(isMy){
+ const X=isMy&&KCX?KCX:[];
+ const v=(i,j)=>esc(j<0?(X[i]?.n||''):(X[i]&&!X[i].auto?(X[i].sk||[])[j]||'':''));
+ return `<details class="kcin"${KCL==='Đội tự nhập'&&isMy?'':' open'}><summary>Tự nhập đội đối thủ <span class="note">(gặp đội lạ ngoài danh sách: gõ 3 tướng, chiến pháp có thể bỏ trống)</span></summary>
+ <div class="kcf">${[0,1,2].map(i=>`<div><input list="dlH" data-kci="h${i}" placeholder="Tướng ${i+1}" value="${v(i,-1)}" autocomplete="off"><input list="dlS" data-kci="s${i}0" placeholder="Chiến pháp 1" value="${v(i,0)}" autocomplete="off"><input list="dlS" data-kci="s${i}1" placeholder="Chiến pháp 2" value="${v(i,1)}" autocomplete="off"></div>`).join('')}</div>
+ <p><button class="btn pri" data-kcrun>Tìm đội khắc</button> <span class="note">Bỏ trống chiến pháp = lấy 2 chiêu tướng đó hay mang nhất trong dữ liệu.</span> <span class="kcerr" id="kcErr" role="alert"></span></p>
+ <datalist id="dlH">${HCAT.map(h=>`<option value="${esc(h.n)}">${esc(h.zh||'')}</option>`).join('')}</datalist><datalist id="dlS">${SCAT.map(c=>`<option value="${esc(c.n)}">${esc((c.q||'')+' · '+(c.t||''))}</option>`).join('')}</datalist></details>`}
+function kcRun(){
+ const g=k=>(document.querySelector(`[data-kci="${k}"]`)?.value||'').trim();
+ const fh=t=>{const f=fold(t),a=HAL[f];if(a)return a;const e=HCAT.find(h=>fold(h.n)===f||h.zh===t);if(e)return e.n;const p=HCAT.filter(h=>fold(h.n).includes(f));return p.length===1?p[0].n:undefined};
+ const fs=t=>{const f=fold(t);const e=SCAT.find(c=>fold(c.n)===f||c.zh===t);if(e)return e.n;const p=SCAT.filter(c=>fold(c.n).includes(f));return p.length===1?p[0].n:undefined};
+ const err=[],T=[];
+ for(let i=0;i<3;i++){const hn0=g('h'+i);if(!hn0){err.push(`Thiếu tướng ${i+1}`);continue}const n=fh(hn0);if(!n){err.push(`Không thấy tướng "${hn0}"`);continue}
+  if(T.some(t=>t.n===n)){err.push(`Trùng tướng ${n}`);continue}
+  const sk=[];for(const j of [0,1]){const t=g('s'+i+j);if(!t)continue;const c=fs(t);if(!c)err.push(`Không thấy chiến pháp "${t}"`);else if(!sk.includes(c))sk.push(c)}
+  let auto=false;if(!sk.length){auto=true;for(const[c]of heroFreq(n)){if(sk.length>=2)break;if(SCI[c]&&!T.some(t=>t.sk.includes(c)))sk.push(c)}}
+  T.push({n,sk,auto})}
+ if(err.length){$('kcErr').textContent=err.join(' · ');return}
+ KCX=T;KCL='Đội tự nhập';kcT='mine';try{sessionStorage.setItem('tqc-kc',kcT);sessionStorage.setItem('tqc-kcx',JSON.stringify(T));sessionStorage.setItem('tqc-kcl',KCL)}catch(_){}
+ renderCN();document.querySelector('.kcsk')?.scrollIntoView({block:'center',behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-kcrun]'))kcRun()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.kci){e.preventDefault();kcRun()}});
 function cnKC(){
  const P=kcPool();if(!P.length)return '<p class="note">Mùa này chưa có đội hình.</p>';
- const MY=KCX&&KCX.length===3?(()=>{const I=tItems(KCX);return{x:{name:'Đội của bạn (chiến pháp đang gán)',heroes:KCX},I,w:weakOf(I),T:null,own:true,my:1}})():null;
+ const MY=KCX&&KCX.length===3?(()=>{const I=tItems(KCX);return{x:{name:KCL,heroes:KCX},I,w:weakOf(I),T:null,own:true,my:1}})():null;
  const tg=(kcT==='mine'&&MY)||P.find(p=>tkey(p.x)===kcT)||P[0];
  const lab=p=>(p.my?'':(p.T?tLabel(p.T.tv):p.x.tier||'–')+' · ')+(p.x.name?p.x.name+' — ':'')+p.x.heroes.map(h=>h.n).join(', ');
- const opts=(MY?`<option value="mine"${tg===MY?' selected':''}>${esc('Đội của bạn — '+KCX.map(h=>h.n).join(', '))}</option>`:'')+P.slice(0,80).map(p=>`<option value="${esc(tkey(p.x))}"${p===tg?' selected':''}>${esc(lab(p))}</option>`).join('');
+ const opts=(MY?`<option value="mine"${tg===MY?' selected':''}>${esc(KCL+' — '+KCX.map(h=>h.n).join(', '))}</option>`:'')+P.slice(0,80).map(p=>`<option value="${esc(tkey(p.x))}"${p===tg?' selected':''}>${esc(lab(p))}</option>`).join('');
  const sk=i=>`${esc(i.sk)} <span class="x">(${esc(i.n)})</span>`;
  const wk=tg.w.W.filter(w=>w.v>=.3).map(w=>`<div class="kcw"><div class="kcwh"><b>${esc(KCN(w.s))}</b><span class="kcbar"><i style="--p:${Math.round(w.v*100)}%"></i></span></div><div class="note">${esc(KCD[w.s]||'')} · ${esc(w.why)}</div>${w.src.length?`<div class="x">Bị ảnh hưởng: ${w.src.slice(0,4).map(sk).join(', ')}</div>`:''}</div>`).join('');
  const all=P.filter(p=>p!==tg&&tkey(p.x)!==tkey(tg.x)).map(p=>{const a=kcScore(p.I,tg.w),b=kcScore(tg.I,p.w);return{p,a,b,net:a.sc-.5*b.sc}}).filter(r=>r.a.hit.length&&r.net>0).sort((q,r)=>r.net-q.net);
@@ -1795,6 +1825,8 @@ function cnKC(){
   `<span class="kcbar"><i style="--p:${Math.round(r.net/mx*100)}%"></i></span>`]);
  return `<p class="note kcdis">Bảng này <b>suy ra từ cơ chế</b>: đọc trạng thái mỗi chiến pháp đặt lên địch (Hết Kế, Tước Vũ Khí, Cạn Lương…) rồi so với điểm yếu của đội đối thủ. Không phải thống kê thắng thua, chưa tính sao đỏ, thao lược, Tốc và tỉ lệ phát động. Dùng để định hướng chọn đội đánh, không phải kết quả chắc chắn.</p>
  <div class="kcp"><label>Đội đối thủ <select id="kcSel">${opts}</select></label><button class="chip" data-kcm aria-pressed="${kcMine}">Chỉ đội tôi đủ tướng (${mine.length})</button></div>
+ ${kcForm(tg===MY)}
+ ${tg===MY?`<p class="note kcsk">Chiến pháp đang tính: ${KCX.map(h=>`<b>${esc(h.n)}</b>: ${esc((h.sk||[]).join(', ')||'chỉ chiêu tự mang')}${h.auto?(h.sk?.length?' <i>(tự điền chiêu hay dùng nhất)</i>':' <i>(mùa này chưa có dữ liệu chiến pháp hay mang)</i>'):''}`).join(' · ')}</p>`:''}
  <h4 class="h4c">Đội này sợ gì</h4><div class="kcws">${wk||'<p class="note">Không thấy điểm yếu rõ.</p>'}</div>
  ${tg.w.clean.length?`<p class="note">Đội này có giải khống chế (${tg.w.clean.slice(0,3).map(sk).join(', ')}): khống chế bị tính giảm 40%.</p>`:''}
  <h4 class="h4c">Đội khắc được ${kcMine&&mine.length?'(bạn đủ tướng)':'(mọi đội trong mùa)'}</h4>
@@ -1802,7 +1834,7 @@ function cnKC(){
  ${rows.length?tbl(['Tier','Đội','Đòn khắc','Bị khắc ngược bởi','Mức khắc'],rows,'kct'):'<p class="note">Không tìm thấy đội có trạng thái nhắm đúng điểm yếu.</p>'}
  <p class="note">"Mức khắc" = điểm yếu của đối thủ mà đội bạn đánh trúng, trừ một nửa phần đội đối thủ đánh trúng lại đội bạn. Hai nguồn cùng một trạng thái được tính mạnh hơn.</p>`}
 document.addEventListener('change',e=>{if(e.target.id==='kcSel'){kcT=e.target.value;try{sessionStorage.setItem('tqc-kc',kcT)}catch(_){}renderCN()}});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-kcgo]');if(!b)return;KCX=JSON.parse(b.dataset.kcgo);kcT='mine';cnTab='kc';try{sessionStorage.setItem('tqc-kc',kcT);sessionStorage.setItem('tqc-kcx',b.dataset.kcgo);sessionStorage.setItem('tqc-cn','kc')}catch(_){}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-kcgo]');if(!b)return;KCX=JSON.parse(b.dataset.kcgo);KCL=b.dataset.kcl||'Đội của bạn';kcT='mine';cnTab='kc';try{sessionStorage.setItem('tqc-kc',kcT);sessionStorage.setItem('tqc-kcx',b.dataset.kcgo);sessionStorage.setItem('tqc-kcl',KCL);sessionStorage.setItem('tqc-cn','kc')}catch(_){}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-kcm]');if(!b)return;kcMine=!kcMine;renderCN()});
 
 // ===== Trận hình và vị trí =====
@@ -1889,7 +1921,7 @@ $('hbF').addEventListener('click',e=>{const b=e.target.closest('[data-hbf]');if(
 (function(){const I=$('gs'),R=$('gsr');let A=[],k=-1;
  const go=o=>{R.hidden=true;I.value='';I.blur();if(o.t==='h'){location.hash='#tuong';setTimeout(()=>{renderProf(o.n);$('prof').scrollTop=0},0)}else{location.hash='#doi-hinh';setTimeout(()=>{$('q').value=o.q;shown=60;renderList();$('list').scrollIntoView({block:'start'})},0)}};
  const draw=()=>{const q=fold(I.value);if(!q){R.hidden=true;return}
-  const sc=(t,z)=>{const f=fold(t);return f.startsWith(q)?0:f.includes(q)?1:z&&z.includes(I.value.trim())?1:9};
+  const sc=(t,z)=>{const f=fold(t);return f.startsWith(q)?0:f.includes(q)?1:(z&&z.includes(I.value.trim()))||HAL[q]===t?1:9};
   const H=HCAT.map(h=>[sc(h.n,h.zh),h]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||(b[1].cnt-a[1].cnt)).slice(0,6).map(a=>({t:'h',n:a[1].n,h:`${miniAv(a[1].n)}<span>${esc(a[1].n)}${a[1].zh?` <span class="note">${esc(a[1].zh)}</span>`:''}</span><small>${esc(a[1].fac||'')} · ${a[1].cnt} đội</small>`}));
   const S=SCAT.map(s=>[sc(s.n,s.zh),s]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||(b[1].cnt-a[1].cnt)).slice(0,6).map(a=>({t:'s',q:a[1].n,h:`<span class="gsk ${QC[a[1].q]||''}">${TYG[a[1].t]||'?'}</span><span>${esc(a[1].n)}</span><small>${esc(a[1].q||'')} · ${a[1].cnt} đội${mysk.has(a[1].n)?' · ✓ có':''}</small>`}));
   const D=G.filter(g=>g.names[0]&&fold(g.names.join(' ')).includes(q)).slice(0,5).map(g=>({t:'d',q:g.names[0],h:`<span>${esc(g.names[0])}</span><small>${esc(g.heroes.join(' · '))}</small>`}));
