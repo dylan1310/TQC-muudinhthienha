@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%238b1a1a%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23f3d27a%22 font-family=%22serif%22%3E%E8%AC%80%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thư viện đội hình Mưu Định</title>
 <meta name="claude:search" content="Thư viện tra cứu đội hình cho game Tam Quốc Mưu Định Thiên Hạ (Tam Quốc Chí Chiến Lược), gộp từ nhiều nguồn: tài liệu cộng đồng, bảng Excel, lubo.vn và sgmdtx.com. Người dùng đánh dấu tướng và chiến pháp đang có (kho giống lubo.vn), lọc đội hình xây được, tự xếp đội có thay chiến pháp thiếu, xem chiến pháp hay dùng nhất cho từng tướng và lập kế hoạch nhiều đội không trùng tướng, trùng chiến pháp. Giao diện băng đỏ sơn mài, thẻ đội hình ba tướng tô màu theo phe.">
@@ -744,7 +745,7 @@ button.wc{cursor:pointer}button.wc:hover{border-color:var(--gold2)}
  <div class="wrap">
   <div class="kick">三國 · 謀定天下</div>
   <h1>Thư viện đội hình Mưu Định</h1>
-  <p>Gộp từ 5 nguồn về Tam Quốc Mưu Định Thiên Hạ, mùa S1 (thêm S2, S3 bản Trung để chuẩn bị mùa mới). Đánh dấu tướng và chiến pháp bạn đang có, rồi lọc đội hình xây được và tự xếp nhiều đội không trùng tướng, không trùng chiến pháp.</p>
+  <p>Gộp nhiều nguồn về Tam Quốc Mưu Định Thiên Hạ, đội hình mọi mùa S1 đến S19 và các kịch bản (chọn mùa ở ô trên). Đánh dấu tướng và chiến pháp bạn đang có, rồi lọc đội hình xây được và tự xếp nhiều đội không trùng tướng, không trùng chiến pháp.</p>
   <div class="stats" id="stats"></div>
  </div>
 </header>
@@ -835,7 +836,7 @@ button.wc{cursor:pointer}button.wc:hover{border-color:var(--gold2)}
   <h2>Tướng &amp; tier</h2>
   <div class="two hb2">
    <div>
-    <div class="hbar"><input id="hbq" type="search" placeholder="Tìm tướng (Lã Bố, 呂布, Lu Bu, tên chiêu tự mang…)" aria-label="Tìm tướng"><div class="fp" id="hbF"></div><label><input type="checkbox" id="hbOwn"> Chỉ tướng trong kho</label><select id="hbS" aria-label="Sắp xếp"><option value="m">Phổ biến meta</option><option value="t">Theo tier</option><option value="a">A → Z</option></select></div>
+    <div class="hbar"><input id="hbq" type="search" placeholder="Tên tướng, chữ Hán hoặc chiêu tự mang" aria-label="Tìm tướng"><div class="fp" id="hbF"></div><label><input type="checkbox" id="hbOwn"> Chỉ tướng trong kho</label><select id="hbS" aria-label="Sắp xếp"><option value="m">Phổ biến meta</option><option value="t">Theo tier</option><option value="a">A → Z</option></select></div>
     <p class="note" id="hbC"></p>
     <div class="hgrid" id="hbG"></div>
     <details class="tierbox"><summary>Bảng tier S1 &amp; tướng cốt lõi</summary>
@@ -986,7 +987,7 @@ function renderOwnSum(){
 function skCov(x){let a=0,b=0;for(const h of x.heroes)for(const s of h.sk||[]){b++;if(splitSk(s).some(o=>mysk.has(o)))a++}return[a,b]}
 function filtered(){
  const q=fold($('q').value),hv=$('fHave').value,tm=+$('fTier').value,pu=$('fPur').value;
- const terms=q.split(/\s*,\s*|\s{2,}/).filter(Boolean).map(t=>HAL[t]?fold(HAL[t]):t);
+ const terms=q.split(/\s*,\s*|\s{2,}/).filter(Boolean).map(t=>{const r=resolveHero(t);return r?fold(r):t});
  return G.map(g=>{
   let items=g.items.filter(x=>src.has(x.src)&&(tm>=9||(x.tv!=null&&x.tv<=tm))&&(!pu||x.purpose===pu||(pu!=='PvP'&&x.purpose==='Dùng chung')));
   if(hv==='full')items=items.filter(x=>{const[a,b]=skCov(x);return b>0&&a===b});
@@ -1041,7 +1042,7 @@ function heroDetail(h){
  if(h.books)x.push(`<span class="x">Thao lược: ${esc(h.books)}</span>`);
  if(h.pts)x.push(`<span class="x">Cộng điểm: ${esc(h.pts)}</span>`);
  if(h.gear)x.push(`<span class="x">Trang bị/ưu tiên: ${esc(h.gear)}</span>`);
- if(h.troop)x.push(`<span class="x">Binh chủng: ${esc(h.troop)}${h.trait?' · đặc tính '+esc(h.trait):''}</span>`);
+ if(h.troop)x.push(`<span class="x">Binh chủng: ${esc(h.troop)}${h.trait?' · Đặc tính: '+esc(h.trait):''}</span>`);
  if(h.prio)x.push(`<span class="x">Ưu tiên trang bị: ${esc(h.prio)}</span>`);
  return `<div style="--c:${col(h.n)}">${x.join('<br>')}</div>`;
 }
@@ -1049,7 +1050,7 @@ function varTable(x){
  const H=x.heroes,v=(h,k)=>(h[k]||'').toString().trim();
  const R=[['Chiến pháp 1',h=>h.sk&&h.sk[0]?skPill(h.sk[0],0,'span'):''],['Chiến pháp 2',h=>(h.sk||[]).slice(1).map(s=>skPill(s,0,'span')).join('')],
   ['Chọn thêm',h=>h.opt&&h.opt.length?h.opt.map(skTag).join(', '):''],['Tự mang',h=>esc(v(h,'own'))],['Thay thế',h=>esc(v(h,'alt'))],
-  ['Cộng điểm','pts'],['Thao lược','books'],['Binh chủng','troop'],['Đặc tính binh','trait'],['Ưu tiên','prio'],['Trang bị','gear']];
+  ['Cộng điểm','pts'],['Thao lược','books'],['Binh chủng','troop'],['Đặc tính','trait'],['Ưu tiên','prio'],['Trang bị','gear']];
  const rows=R.map(([lab,f])=>{const g=typeof f==='string'?(h=>esc(v(h,f))):f;const c=H.map(g);if(!c.some(Boolean))return'';
   if(typeof f==='string'&&c[0]&&!c.slice(1).some(Boolean))return `<tr><th>${lab}</th><td colspan="${H.length}" class="vall">${c[0]}</td></tr>`;
   return `<tr><th>${lab}</th>${c.map(t=>`<td>${t||'<span class="x">–</span>'}</td>`).join('')}</tr>`}).join('');
@@ -1122,13 +1123,15 @@ function hpic(n){const fc=FACC[facOf(n)]||'var(--mute)';const p=portrait(n,'hpic
 function heroCnt(){const m={};for(const x of L)for(const h of x.heroes)m[h.n]=(m[h.n]||0)+1;return m}
 function renderHB(){
  $('hbF').innerHTML=[['','Tất cả'],['Ngụy','Ngụy'],['Thục','Thục'],['Ngô','Ngô'],['Quần','Quần']].map(([v,l])=>`<button data-hbf="${v}" aria-pressed="${hb.f===v}" style="--c:${FACC[v]||'var(--red)'}">${l}</button>`).join('');
- const C=heroCnt(),q=fold(hb.q);
- let hs=HCAT.filter(h=>(!hb.f||h.fac===hb.f)&&(!hb.own||owned.has(h.n))&&(!q||fold(h.n+' '+h.zh+' '+(h.own||'')+' '+Object.keys(HAL).filter(k=>HAL[k]===h.n).join(' ')).includes(q)));
+ const C=heroCnt(),q=fold(hb.q),qr=hb.q.trim()&&resolveHero(hb.q);
+ let hs=HCAT.filter(h=>(!hb.f||h.fac===hb.f)&&(!hb.own||owned.has(h.n))&&(!q||h.n===qr||fold(h.n+' '+h.zh+' '+(h.own||'')).includes(q)));
  hs.forEach(h=>{h._c=C[h.n]||0;h._t=tierOfH(h.n)});
  hs.sort(hb.s==='a'?(x,y)=>x.n.localeCompare(y.n,'vi'):hb.s==='t'?(x,y)=>(tierNum(x._t)-tierNum(y._t))||(y._c-x._c):(x,y)=>(y._c-x._c)||x.n.localeCompare(y.n,'vi'));
  $('hbC').textContent=`${hs.length} võ tướng · ${owned.size} trong kho · số "đội meta" đếm theo mùa đang chọn`;
  $('hbG').innerHTML=hs.map(h=>`<button class="hc2${owned.has(h.n)?' own':''}${h.n===PROFN?' sel':''}" data-prof="${esc(h.n)}" style="--c:${FACC[h.fac]||'var(--mute)'}" title="${owned.has(h.n)?'Có trong kho · ':''}Bấm xem hồ sơ"><span class="hring">${hpic(h.n)}${h.fac?`<span class="hfac">${esc(h.fac)}</span>`:''}</span><b>${esc(h.n)}</b><span class="hm">${h._c} đội meta${h._t?` · <span class="tierc">${esc(h._t)}</span>`:''}</span>${h.own?`<span class="hdv"></span><span class="hsl">Tự mang</span><span class="hsk">${esc(h.own)}</span>`:''}</button>`).join('')||'<p>Không có tướng nào khớp.</p>';
 }
+const tNorm=v=>tBase(v)||v;
+const gNorm=v=>String(v).replace(/(\p{Ll})(\p{Lu})/gu,'$1 / $2').replace(/\s*\/\s*/g,' / ').replace(/Võ Lực/g,'Võ').replace(/Trí Lực/g,'Trí').replace(/Thống Lĩnh/g,'Thống').replace(/Tốc Độ/g,'Tốc');
 function heroFreq(n,pool=L){const sk={};for(const x of pool)for(const h of x.heroes)if(h.n===n)for(const s of h.sk||[])for(const p of splitSk(s))sk[p]=(sk[p]||0)+1;return Object.entries(sk).sort((a,b)=>b[1]-a[1])}
 function renderProf(n){
  n=n||PROFN||(owned.size?[...owned][0]:'Tôn Kiên');PROFN=n;
@@ -1138,9 +1141,9 @@ function renderProf(n){
  const top=(o,k)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,k);
  const cnt=(k,f)=>{const m={};for(const x of its)for(const h of x.heroes)if(h.n===n&&h[k]){const v=f(String(h[k]).replace(/\s+/g,' ').trim());if(v)m[v]=(m[v]||0)+1}return top(m,5)};
  const hc=HCI[n]||{},fac=facOf(n),fc=FACC[fac]||'var(--mute)',tr=tierOfH(n),own=owned.has(n);
- const tro=cnt('troop',v=>v.split(/[\/,(]/)[0].trim()),pts=cnt('pts',nPt),bks=cnt('books',nBk),grs=cnt('gear',v=>v.replace(/([a-zà-ỹ])([A-ZĐ])/g,'$1 / $2').replace(/\s*\/\s*/g,' / '));
+ const tro=cnt('troop',v=>tNorm(v.split(/[\/,(·]/)[0].trim())),pts=cnt('pts',nPt),bks=cnt('books',nBk),grs=cnt('gear',gNorm);
  const wc=(arr,f=v=>v)=>arr.map(([v,c])=>`<span class="wc">${esc(f(v))}${c!=null?` <i>(${c})</i>`:''}</span>`).join('');
- const bq=v=>v.split(' · ').map(x=>'《'+x+'》').join(' ');
+ const bq=v=>v.split(' · ').map(x=>/^\p{Ll}/u.test(x)?x:'《'+x+'》').join(' ');
  const rows=[['Binh chủng',tro.length?wc(tro):hc.troop?wc([[hc.troop,null]]):''],['Cộng điểm',pts.length?wc(pts):hc.pt?.length?wc(hc.pt.map(p=>[nPt(p),null])):''],['Thao lược',bks.length?wc(bks,bq):hc.bk?.length?wc(hc.bk.map(([b,c])=>[b,c]),bq):''],['Trang bị',grs.length?wc(grs):hc.gr?.length?wc(hc.gr.map(g=>[g.replace(/([a-zà-ỹ])([A-ZĐ])/g,'$1 / $2'),null])):'']].filter(r=>r[1]);
  const sk=heroFreq(n,PROFALL?LALL:L).slice(0,10),pt=top(pa,8),bs=BD.filter(b=>b.m.includes(n));
  const stl=['Võ','Trí','Thống','Tốc'];
@@ -1380,7 +1383,7 @@ function cnCD(){
  const top=(o,k)=>Object.entries(o[k]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([v,c])=>`${E(v)}${c>1?` <small class="note">×${c}</small>`:''}`).join('<br>');
  const rows=[...M.values()].filter(o=>!q||fold(o.n).includes(q)).sort((a,b)=>(has(b.n)-has(a.n))||b.c-a.c);
  return `<div class="cn2"><div class="panel"><h3>Cách đọc cột Cộng điểm</h3><ul><li><b>Toàn Trí / Toàn Võ / Toàn Thống / Toàn Tốc:</b> dồn hết điểm tự do vào chỉ số đó.</li><li><b>"30 Tốc, còn lại Võ"</b> hoặc <b>"Tốc 120, còn lại Thống"</b>: cộng chỉ số đầu đến mốc ghi, phần còn lại dồn vào chỉ số sau. Mốc Tốc dùng để ra đòn trước tướng nhất định.</li><li><b>"Thống #1 Trí toàn bộ"</b>: giữ tướng này có Thống cao nhất đội (thứ tự #1, #2, #3 giữa 3 tướng), rồi dồn hết vào Trí. Nhiều chiến pháp nhắm "tướng Thống cao nhất", và tướng hàng trước cần Thống cao để chịu đòn. Trang bị và ngựa có thể làm đổi thứ tự này, nên kiểm tra lại sau khi thay.</li><li><b>"Tốc #1"</b>: giữ tướng này nhanh nhất đội để ra đòn trước.</li></ul></div>
- <div class="panel"><h3>Thao lược và ưu tiên trang bị</h3><ul><li><b>Thao lược</b> ghi theo dạng 《Sách chính》《Sách phụ 1》《Sách phụ 2》. Dấu * là tên dịch tham khảo, cần đối chiếu trong game.</li><li>Thao lược cùng tên trong một đội không cộng dồn, trừ Binh Lệnh.</li><li>Khi tẩy binh thư, ưu tiên: Né tránh > Tăng sát thương > Giảm sát thương > Trí > Thống (cẩm nang khai hoang, ngày 3).</li><li><b>Ưu tiên</b> là chỉ số chính cho trang bị và ngựa, ví dụ "Trí / Tiên công" = ưu tiên Trí rồi Tốc ra đòn.</li><li><b>Đặc tính</b> là đặc tính binh chủng tiến giai nên chọn (dấu * là tên dịch).</li></ul></div></div>
+ <div class="panel"><h3>Thao lược và ưu tiên trang bị</h3><ul><li><b>Thao lược</b> ghi theo dạng 《Sách chính》《Sách phụ 1》《Sách phụ 2》. Dấu * là tên dịch tham khảo, cần đối chiếu trong game.</li><li>Thao lược cùng tên trong một đội không cộng dồn, trừ Binh Lệnh.</li><li>Khi tẩy binh thư, ưu tiên: Né tránh > Tăng sát thương > Giảm sát thương > Trí > Thống (cẩm nang khai hoang, ngày 3).</li><li><b>Ưu tiên</b> là chỉ số chính cho trang bị và ngựa, ví dụ "Trí / Tiên công" = ưu tiên Trí rồi Tốc ra đòn.</li><li><b>Đặc tính</b> là các đặc tính nên chọn, gộp mọi dòng "Đặc tính" trong sheet (dấu · ngăn các dòng, dấu / là lựa chọn thay thế, dấu * là tên dịch).</li><li><b>Thao lược</b> có nhiều ô thì dấu · ngăn từng ô, dấu / là sách thay thế; chữ thường như "tăng sát thương" là dòng phụ nên chọn khi tẩy.</li></ul></div></div>
  <div class="flt"><input type="search" id="cdq" placeholder="Tìm tướng" value="${E($('cdq')?.value||'')}"><label class="ckbox"><input type="checkbox" id="cdall" ${all?'checked':''}> Gộp mọi mùa và kịch bản</label></div>
  <p class="note">${rows.length} tướng xuất hiện trong ${pool.length} đội của cẩm nang${all?'':' ở mùa đang chọn ('+E(SLAB[SEASON]||SEASON)+')'}. Mỗi ô ghi 2 cách dùng phổ biến nhất, ×N là số đội dùng. Tướng bạn có xếp trước.</p>
  ${tbl(['Tướng','Cộng điểm','Thao lược','Binh chủng / Đặc tính','Ưu tiên trang bị'],rows.slice(0,150).map(o=>[`${hn(o.n)}<div class="note">${o.c} đội</div>`,top(o,'pts'),top(o,'bk'),top(o,'tr')+(Object.keys(o.tt).length?'<div class="note">'+top(o,'tt')+'</div>':''),top(o,'pr')]),'cdt')}`;
@@ -1660,7 +1663,7 @@ function autoPlan(){
  dfs(0,used0,[],0);
  const pick=best.pick.slice().sort((p,q)=>CC.find(c=>p.startsWith(c.x.id)).r-CC.find(c=>q.startsWith(c.x.id)).r);
  const O0=ovrOf(),O1={};keep.forEach(p=>{if(O0[p])O1[p]=O0[p]});
- plan=[...keep,...pick];OVR[SEASON]=O1;saveOvr();save();renderPlan();
+ {const out=[],q=pick.slice();const OLD=plan.slice(0,5);for(let i=0;i<5;i++){if(OLD[i]&&PN.has(OLD[i]))out.push(OLD[i]);else if(q.length)out.push(q.shift())}keep.forEach(p=>{if(!out.includes(p))out.push(p)});plan=[...out,...q]}OVR[SEASON]=O1;saveOvr();save();renderPlan();
  if(!pick.length)$('planSum').innerHTML='<h3>Kiểm tra</h3><p>Kho tướng hiện chưa đủ 3 tướng cho đội nào. Thử lọc "Thiếu tối đa 1 tướng" ở tab Đội hình.</p>';
 }
 const GLOSS=[['Hội Tâm','Khi gây binh đao, có xác suất tăng 50% sát thương lần đó.'],['Kỳ Mưu','Khi gây mưu lược, có xác suất tăng 50% sát thương lần đó.'],['Phá Giáp','Khi gây binh đao, bỏ qua một phần Thống Lĩnh của mục tiêu.'],['Xem Thấu','Khi gây mưu lược, bỏ qua một phần Trí Lực của mục tiêu.'],['Đảo Qua','Gây binh đao thì hồi binh theo lượng sát thương.'],['Công Tâm','Gây mưu lược thì hồi binh theo lượng sát thương.'],['Liên Kích','Đánh thường thêm 1 lần.'],['Phản Kích','Bị đánh thường thì có xác suất đánh trả mạnh (không kích hoạt truy kích, tối đa 5 lần mỗi hiệp).'],['Né Tránh','Có xác suất vô hiệu một lần sát thương.'],['Tỉnh Táo','Miễn mọi khống chế.'],['Chống Đỡ','Giữ tối đa 2 lớp; khi nhận sát thương tiêu 1 lớp, sát thương lần đó còn 70–90%.'],['Lũ Lụt','Giảm 20 Thống Lĩnh.'],['Hỏa Công','Giảm 15 Trí Lực.'],['Bão Tố','Giảm 30 Tốc độ.'],['Sợ Hãi','Nhận thêm 10% sát thương.'],['Yêu Thuật','Sát thương Hội Tâm và Kỳ Mưu giảm 15%.'],['Kinh Sợ','Không thể hành động (khống chế).'],['Tước Vũ Khí','Không thể đánh thường (khống chế).'],['Hết Kế','Không thể phát động chiến pháp chủ động (khống chế).'],['Hỗn Loạn','Đánh thường, truy kích và chủ động chọn mục tiêu bừa ở cả hai phe (khống chế).'],['Khiêu Khích','Bị buộc đánh thường vào người khiêu khích (khống chế).'],['Suy Yếu','Sát thương cuối cùng gây ra giảm 70% (khống chế).'],['Cạn Lương','Hiệu quả hồi binh nhận được giảm 70% (khống chế).'],['1 tướng hàng trước','Hàng trước phe mình giảm 12% sát thương nhận (theo Trí Lực); tỉ lệ bị nhắm cố định 85%.'],['2 tướng hàng trước','Tướng Thống thấp nhất tăng 20% sát thương lên hàng trước địch; mỗi hiệp đánh 1–2 địch ngẫu nhiên 160% (hệ theo Võ hoặc Trí cao hơn).'],['3 tướng hàng trước','Cuối mỗi hiệp, tướng Trí cao nhất gây 60% mưu lược lên toàn địch (thêm theo tổng lượng hồi binh của đội).']];
@@ -1803,7 +1806,12 @@ let KCP=null,KCK='';
 function kcPool(){const key=SEASON+'|'+owned.size+'|'+L.length;if(KCP&&KCK===key)return KCP;const m=new Map();for(const x of L){if(x.heroes.some(h=>h.n===WILD))continue;const k=tkey(x),o=m.get(k);if(!o||(x.tv??9)<(o.tv??9))m.set(k,x)}
  KCK=key;return KCP=[...m.values()].map(x=>{const I=tItems(x.heroes);return{x,I,w:weakOf(I),T:trioTier(x),own:x.heroes.every(h=>has(h.n))}}).sort((a,b)=>(a.T?.tv??9)-(b.T?.tv??9))}
 let kcT='',kcMine=true,KCX=null,KCL='Đội của bạn';try{kcT=sessionStorage.getItem('tqc-kc')||'';KCX=JSON.parse(sessionStorage.getItem('tqc-kcx')||'null');KCL=sessionStorage.getItem('tqc-kcl')||KCL}catch(_){}
-const HAL={'la bo':'Lữ Bố','lu bu':'Lữ Bố','lu bo':'Lữ Bố'};
+const HAL={'la bo':'Lữ Bố','lu bu':'Lữ Bố','lu bo':'Lữ Bố','hach chieu':'Hác Chiêu'};
+const T2S={};{const t='丰豐乐樂乔喬云雲会會仓倉关關刘劉华華卢盧双雙吕呂坚堅备備宁寧宝寶师師庞龐张張当當术術杨楊权權渊淵瓒瓚盖蓋禄祿禅禪纯純练練绍紹统統维維肃肅腾騰获獲蝉蟬许許诩詡诸諸贾賈赵趙辽遼进進逊遜邓鄧邹鄒钟鍾银銀陆陸陈陳韦韋韩韓颜顏飞飛马馬鲁魯黄黃';for(let i=0;i<t.length;i+=2)T2S[t[i+1]]=t[i]}
+const t2s=v=>String(v||'').replace(/./gu,c=>T2S[c]||c);
+const aKey=t=>{let f=fold(t).replace(/\s+/g,' ');const m=f.match(/^(.+?)\s*sp$/);if(m)f='sp '+m[1];return f};
+// tên tướng: Việt có/không dấu, chữ Hán phồn/giản, 'X SP' = 'SP X', biệt danh trong HAL
+function resolveHero(t){const f=aKey(t);if(!f)return;if(HAL[f])return HAL[f];const z=t2s(String(t).trim());const e=HCAT.find(h=>fold(h.n)===f||(h.zh&&t2s(h.zh)===z));if(e)return e.n;const a=ALLH.find(n=>fold(n)===f);return a}
 function kcForm(isMy){
  const X=KCX||[];
  const v=(i,j)=>esc(j<0?(X[i]?.n||''):(X[i]&&!X[i].auto?(X[i].sk||[])[j]||'':''));
@@ -1813,7 +1821,7 @@ function kcForm(isMy){
  <datalist id="dlH">${HCAT.map(h=>`<option value="${esc(h.n)}">${esc(h.zh||'')}</option>`).join('')}</datalist><datalist id="dlS">${SCAT.map(c=>`<option value="${esc(c.n)}">${esc((c.q||'')+' · '+(c.t||''))}</option>`).join('')}</datalist></details>`}
 function kcRun(){
  const g=k=>(document.querySelector(`[data-kci="${k}"]`)?.value||'').trim();
- const fh=t=>{const f=fold(t),a=HAL[f];if(a)return a;const e=HCAT.find(h=>fold(h.n)===f||h.zh===t);if(e)return e.n;const p=HCAT.filter(h=>fold(h.n).includes(f));return p.length===1?p[0].n:p.length>1?{many:p.slice(0,5).map(h=>h.n)}:undefined};
+ const fh=t=>{const r=resolveHero(t);if(r)return r;const f=aKey(t);const p=HCAT.filter(h=>fold(h.n).includes(f));return p.length===1?p[0].n:p.length>1?{many:p.slice(0,5).map(h=>h.n)}:undefined};
  const fs=t=>{t=splitSk(t)[0]||'';const f=fold(t);const e=SCAT.find(c=>fold(c.n)===f||c.zh===t);if(e)return e.n;const p=SCAT.filter(c=>fold(c.n).includes(f));return p.length===1?p[0].n:p.length>1?{many:p.slice(0,4).map(c=>c.n)}:undefined};
  const err=[],T=[];
  for(let i=0;i<3;i++){const hn0=g('h'+i);if(!hn0){err.push(`Thiếu tướng ${i+1}`);continue}const n=fh(hn0);if(!n){err.push(`Không thấy tướng "${hn0}"`);continue}if(n.many){err.push(`"${hn0}" khớp nhiều tướng: ${n.many.join(', ')}… gõ rõ hơn`);continue}
@@ -1941,8 +1949,8 @@ $('hbF').addEventListener('click',e=>{const b=e.target.closest('[data-hbf]');if(
 (function(){const I=$('gs'),R=$('gsr');let A=[],k=-1;
  let GC=null,GK='';const gsCnt=()=>{const k=SEASON+'|'+L.length;if(GC&&GK===k)return GC;const h={},sk={};for(const x of L)for(const y of x.heroes){h[y.n]=(h[y.n]||0)+1;for(const z of y.sk||[])for(const p of splitSk(z))sk[p]=(sk[p]||0)+1}GK=k;return GC={h,s:sk}};
  const go=o=>{R.hidden=true;I.value='';I.blur();if(o.t==='h'){location.hash='#tuong';setTimeout(()=>{renderProf(o.n);$('prof').scrollTop=0},0)}else{location.hash='#doi-hinh';setTimeout(()=>{$('q').value=o.q;$('fHave').value='all';$('fTier').value='9';$('fPur').value='';Object.keys(SRC).forEach(k=>src.add(k));renderSrc();shown=60;renderList();setTimeout(()=>{const y=$('list').getBoundingClientRect().top+scrollY-120;window.scrollTo({top:y,behavior:'smooth'})},150)},0)}};
- const draw=()=>{const q=fold(I.value);if(!q){R.hidden=true;return}
-  const sc=(t,z)=>{const f=fold(t);return f.startsWith(q)?0:f.includes(q)?1:(z&&z.includes(I.value.trim()))||HAL[q]===t?1:9};
+ const draw=()=>{const q=fold(I.value);if(!q){R.hidden=true;return}const qr=resolveHero(I.value);
+  const sc=(t,z)=>{const f=fold(t);return f.startsWith(q)?0:f.includes(q)?1:(z&&t2s(z).includes(t2s(I.value.trim())))||qr===t?1:9};
   const HC=gsCnt();const H=HCAT.map(h=>{const a=sc(h.n,h.zh),b=h.own?sc(h.own)+0.5:9;return[Math.min(a,b),h,b<a]}).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||((HC.h[b[1].n]||0)-(HC.h[a[1].n]||0))).slice(0,6).map(a=>({t:'h',n:a[1].n,h:`${miniAv(a[1].n)}<span>${esc(a[1].n)}${a[1].zh?` <span class="note">${esc(a[1].zh)}</span>`:''}${a[2]?`<br><span class="note">tự mang: ${esc(a[1].own)}</span>`:''}</span><small>${esc(a[1].fac||'')} · ${HC.h[a[1].n]||0} đội</small>`}));
   const S=SCAT.map(s=>[sc(s.n,s.zh),s]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||((HC.s[b[1].n]||0)-(HC.s[a[1].n]||0))).slice(0,6).map(a=>({t:'s',q:a[1].n,h:`<span class="gsk ${QC[a[1].q]||''}">${TYG[a[1].t]||'?'}</span><span>${esc(a[1].n)}</span><small>${a[1].stub?'chưa có dữ liệu':esc(a[1].q||'')} · ${HC.s[a[1].n]||0} cách xếp${mysk.has(a[1].n)?' · ✓ có':''}</small>`}));
   const D=G.filter(g=>g.names[0]&&fold(g.names.join(' ')).includes(q)).slice(0,5).map(g=>({t:'d',q:g.names[0],h:`<span>${esc(g.names[0])}</span><small>${esc(g.heroes.join(' · '))}</small>`}));
@@ -2002,7 +2010,7 @@ $('more').addEventListener('click',()=>{shown+=60;renderList()});
 $('pasteGo').addEventListener('click',()=>{
  const hi=new Map(ALLH.map(n=>[fold(n),n])),si=new Map(SCAT.map(s=>[fold(s.n),s.n]));let nh=0,ns=0;const bad=[];
  for(const raw of $('paste').value.split(/[,;\n•*]+/)){let k=fold(raw.replace(/^.*?:/,''));if(!k)continue;
-  if(hi.has(k)){owned.add(hi.get(k));nh++}else if(si.has(k)){mysk.add(si.get(k));ns++}else bad.push(raw.trim())}
+  const rh=hi.get(k)||resolveHero(raw.replace(/^.*?:/,''));if(rh){owned.add(rh);nh++}else if(si.has(k)){mysk.add(si.get(k));ns++}else bad.push(raw.trim())}
  $('pasteMsg').textContent=`Đã thêm ${nh} tướng, ${ns} chiến pháp.`+(bad.length?` Không nhận ra: ${bad.slice(0,12).join(', ')}`:'');
  $('paste').value='';refreshOwned();
 });
