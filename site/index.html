@@ -488,7 +488,7 @@ footer .seal{font:400 22px "Ma Shan Zheng",serif;color:var(--red);letter-spacing
 .pmore{display:flex;flex-direction:column;gap:6px;padding:12px 16px 14px}
 .pmore>details.anad{margin:0}.pmore>details:not(.anad){border:1px solid var(--line);border-radius:6px;padding:7px 12px;background:var(--card)}
 .pmore>details>summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--link)}
-.pmore .tsrc{margin:0}.pmore .tsrc p{margin:6px 0 0}
+.pmore .tsrc{margin:0}.pmore>.psim{align-self:flex-start;font-size:13.5px;padding:6px 12px}.pmore .tsrc p{margin:6px 0 0}
 .palt[open]{border-color:var(--gold2)}
 .pal{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .pa{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"t h b" "t i b";column-gap:10px;align-items:center;padding:6px 8px;border-radius:5px;background:var(--skbg)}
@@ -1630,6 +1630,7 @@ function renderPlan(){
  <div class="pmore">
   <details class="palt" data-alt="${i}" data-k="alt${i}"><summary>⇄ Đổi đội khác</summary><div class="palb"></div></details>
   <details class="anad" data-ana="P${i}" data-k="ana${i}"><summary>Phân tích đội</summary><div class="anab"></div></details>
+  <a class="btn psim" href="#mo-phong" data-simplan="${i}" title="Chép đội này vào ô đội A tự tạo của Mô phỏng (có thể chỉnh tiếp), rồi cho đấu thử">▶ Mô phỏng đội này</a>
   <details class="tsrc" data-k="src${i}"><summary>Nguồn và bộ gốc</summary>${T?`<p>${esc(tierWhy(T))} · điểm ${T.tv.toFixed(2)} (càng nhỏ càng mạnh)${x.subNote?` · đổi tướng nên tính ${esc(tLabel(T.tv+0.3))}`:''}${tt&&tt.pen?` · thay ${ns}, thiếu ${nm} chiến pháp nên trừ ${String(tt.pen.toFixed(2)).replace('.',',')} → ${esc(tt.t)} (mỗi ô thay 0,08, mỗi ô thiếu 0,12)`:''}</p>`:''}<p>Bộ chiến pháp gốc: ${orig}</p><p>Hàng trước: ${esc(FB.front.join(', '))}${FB.back.length?' · Hàng sau: '+esc(FB.back.join(', ')):''} (xếp theo Thống Lĩnh và vai trò; xem thêm ở Phân tích đội)</p></details>
  </div></article>`}).join('')+(A.length<5?`<article class="slot pteam padd"><details class="palt" data-alt="${A.length}" data-k="altnew"><summary>+ Thêm Đội ${A.length+1}</summary><div class="palb"></div></details></article>`:''):'<div class="slot"><p>Chưa có đội nào. Bấm "Tự xếp 5 đội" hoặc thêm từ tab Đội hình.</p></div><article class="slot pteam padd"><details class="palt" data-alt="0" data-k="altnew"><summary>+ Thêm Đội 1</summary><div class="palb"></div></details></article>';
  OPEN.forEach(k=>{const d=document.querySelector(`#plan details[data-k="${k}"]`);if(d)d.open=true});
@@ -2143,8 +2144,8 @@ function simMany(TA,TB,N){const S={n:N,win:0,draw:0,loss:0,hpA:0,hpB:0,dmg:{},he
  S.log=log;return S}
 const teamDmg=(S,s)=>Object.entries(S.dmg).filter(([k])=>k.startsWith(s+'|')).reduce((a,[,v])=>a+v,0)/S.n;
 // ---- giao diện ----
-let SIMS={A:'',B:''},SIMX=null,SIMOFF={},SIMKT={},SIMRES='',SIMTLR='',MPKC='',SIMRUN=false,mpTab='dau';
-const mpReset=()=>{SIMRES=SIMTLR=MPKC=SIMOPTR='';SIMOPT=null};let SIMOPTR='',SIMOPT=null;
+let SIMS={A:'',B:''},SIMX=null,SIMOFF={},SIMKT={},SIMRES='',MPKC='',SIMRUN=false,mpTab='dau';
+const mpReset=()=>{SIMRES=MPKC=SIMOPTR='';SIMOPT=null};let SIMOPTR='',SIMOPT=null;
 let SIMC={A:null,B:null};
 try{SIMC=JSON.parse(sessionStorage.getItem('tqc-simc')||'null')||SIMC;SIMS=JSON.parse(sessionStorage.getItem('tqc-sims')||'null')||SIMS;SIMX=JSON.parse(sessionStorage.getItem('tqc-simx')||'null');mpTab=sessionStorage.getItem('tqc-mp')||'dau'}catch(_){}
 for(const sd of['A','B'])if(SIMS['p'+sd]==null&&SIMS[sd]&&SIMS[sd]!=='c'+sd)SIMS['p'+sd]=SIMS[sd];
@@ -2310,26 +2311,10 @@ function optRender(){const O=SIMOPT;if(!O)return'';const f=x=>(x>0?'+':'')+x.toF
  ${O.combo?`<div class="simcombo"><b>Gói ghép ${O.combo.items.length} thay đổi:</b> ${Math.round(O.base.w)}% → <b>${Math.round(O.combo.w)}%</b> <span class="note">(${f(O.combo.w-O.base.w)} điểm)</span><ul>${O.combo.items.map(c=>`<li>${esc(c.lab)}${c.wn?' <span class="note">⚠</span>':''}</li>`).join('')}</ul><button class="btn pri" data-simap="combo">Áp dụng cả gói</button></div>`:''}
  ${rows.length?tbl(['Loại','Thay đổi (một thứ)','Điểm thắng mới','Chênh','Binh lực chênh',''],rows,'simt'):''}
  <p class="note">Bấm "Áp dụng" để chuyển đội ${sd} sang Tự tạo đội với thay đổi đó và chạy lại ${SIMN} trận. Gợi ý chỉ đúng với đối thủ đang chọn; đổi đối thủ thì nên tìm lại. Chênh dưới 3 điểm coi như nhiễu.</p></div>`}
-function simTL(){const{a,b}=simGet();if(a.inc)return;const PA=simPrep(a,'A'),PB=simPrep(b,'B');
- const opp=[tlOn(PB),...kcPool().filter(p=>tkey(p.x)!==a.k&&tkey(p.x)!==b.k).slice(0,4).map(p=>tlOn(simPrep({heroes:p.x.heroes,fc:p.x.fc,x:p.x},'X')))];const N=120;
- const ev=T=>{let w=0,hp=0,dm=0;const trig={};for(const O of opp){const S=simMany(T,O,N);w+=(S.win+.5*S.draw)/N;hp+=(S.hpA-S.hpB)/N/300;dm+=teamDmg(S,0);for(const[k,v]of Object.entries(S.trig))if(k.startsWith('0|'))bump(trig,k,v/N)}return{w:w/opp.length*100,hp:hp/opp.length,dm:dm/opp.length,trig}};
- const base=ev(tlOn(PA));const rows=[];
- const fmt=(x,u='')=>(x>0?'+':'')+x.toFixed(1).replace('.',',')+u;const fmtI=x=>(x>0?'+':'')+Math.round(x).toLocaleString('vi');
- for(const h of PA.heroes)for(const bk of h.books){if(!bk.t||bk.off||!Object.keys(bk.t.m||{}).length)continue;
-  const r=ev(tlOn(PA,(hh,b)=>hh.n===h.n&&b.t===bk.t));const dw=base.w-r.w,dh=base.hp-r.hp,dd=base.dm-r.dm;
-  const eff=Object.keys(base.trig).filter(k=>k.split('|')[1]!==h.n).map(k=>({k,d:(base.trig[k]||0)-(r.trig[k]||0)})).filter(z=>Math.abs(z.d)>=.15).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d)).slice(0,2);
-  const un=tlUns(bk.t.m);
-  rows.push([`<b>${esc(bk.t.n)}</b>${bk.t.ok?'':' <span class="note">*</span>'}<div class="note">${esc(bk.t.stat||'')}</div>`,esc(h.n),`<b class="${dw>=1?'goodt':dw<=-1?'badt':''}">${fmt(dw,' điểm')}</b>`,fmt(dh,'%'),fmtI(dd),eff.length?eff.map(z=>`${esc(z.k.split('|')[2])} (${esc(z.k.split('|')[1])}) ${fmt(z.d)} lần/trận`).join('<br>'):'<span class="note">–</span>',[bk.t.m.trade?'Có đánh đổi':'',un.length?'Phần không mô phỏng: '+un.join(', '):'',bk.t.note||''].filter(Boolean).map(esc).join('<br>')])}
- for(const h of PA.heroes){const g=goldOf(h.n).filter(t=>Object.keys(t.m||{}).length);const cur=h.books.find(b=>b.gold&&b.t&&!b.off);if(!cur||g.length<2)continue;
-  for(const alt of g){if(alt===cur.t)continue;const P2={...PA,heroes:PA.heroes.map(x=>x.n!==h.n?x:{...x,books:x.books.map(b=>b===cur?{...b,t:alt}:b)})};const r=ev(tlOn(P2));
-   rows.push([`Đổi ${esc(cur.t.n)} → <b>${esc(alt.n)}</b>`,esc(h.n),`<b class="${r.w-base.w>=1?'goodt':r.w-base.w<=-1?'badt':''}">${fmt(r.w-base.w,' điểm')}</b>`,fmt(r.hp-base.hp,'%'),fmtI(r.dm-base.dm),'<span class="note">–</span>',esc(alt.stat||'')])}}
- SIMTLR=`<h4 class="h4c">Thao lược của đội A đóng góp bao nhiêu</h4><p class="note">Điểm thắng trung bình của đội A (thắng = 1, hòa = 0,5) trước ${opp.length} đối thủ (đội B và ${opp.length-1} đội tier cao của mùa), mỗi cặp ${N} trận: <b>${base.w.toFixed(0)}%</b>. Mỗi dòng là phần đội <b>mất đi khi bỏ quyển đó</b> (dương = quyển có lợi). Cột "Ảnh hưởng chiêu đồng đội" cho thấy quyển này làm chiêu của tướng khác kích hoạt nhiều hơn hay ít hơn, ví dụ quyển tăng sát thương nhưng giảm xác suất đặt trạng thái sẽ làm chiêu "khi địch dính trạng thái" của đồng đội kích hoạt ít đi. Chênh dưới 2 điểm coi như nhiễu.</p>
- ${rows.length?tbl(['Thao lược','Tướng','Mất thắng nếu bỏ','Mất binh lực chênh','Mất sát thương','Ảnh hưởng chiêu đồng đội','Ghi chú'],rows,'simt'):'<p class="note">Đội A chưa có quyển nào có số liệu để mô phỏng.</p>'}`;
- const o=$('simOut');if(o)o.innerHTML=SIMTLR}
 function simBusy(fn,btn){if(SIMRUN)return;SIMRUN=true;const lab=btn?.textContent;if(btn){btn.disabled=true;btn.textContent='Đang chạy…'}const o=$('simOut');if(o){o.innerHTML='<p class="note simprog">Đang mô phỏng…</p>';const op=$('simOpt');if(op)op.innerHTML=''}
  setTimeout(()=>{try{fn()}finally{SIMRUN=false;if(btn&&btn.isConnected){btn.disabled=false;btn.textContent=lab}const o=$('simOut');if(o&&o.innerHTML)o.scrollIntoView({behavior:'smooth',block:'start'})}},30)}
 const simSave=()=>{try{sessionStorage.setItem('tqc-sims',JSON.stringify(SIMS))}catch(_){}};
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-simpool],[data-simrun],[data-simtl],[data-simgo],[data-simedit],[data-simmode],[data-simcopy],[data-simclr],[data-simswap],[data-simopt],[data-simap]');if(!t||t.disabled)return;const D=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-simpool],[data-simrun],[data-simgo],[data-simplan],[data-simedit],[data-simmode],[data-simcopy],[data-simclr],[data-simswap],[data-simopt],[data-simap]');if(!t||t.disabled)return;const D=t.dataset;
  const upd=()=>{simcSave();simSave();mpReset();renderMP()};const blank=()=>({fc:'',h:[blankH(),blankH(),blankH()]});
  if(D.simpool!=null){const[sd,v]=D.simpool.split('|');SIMS['k'+sd]=v;simSave();renderMP();return}
  if(D.simedit){const sd=D.simedit;SIMC[sd]=simcFrom(simGet()[sd==='A'?'a':'b']);SIMS[sd]='c'+sd;upd();return}
@@ -2341,8 +2326,11 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  if(D.simopt){simOpt(D.simopt,t);return}
  if(D.simap){const O=SIMOPT;if(!O)return;const it=D.simap==='combo'?O.combo:O.list[+D.simap];if(!it)return;const sd=O.side;SIMC[sd]=JSON.parse(JSON.stringify(it.s));SIMS[sd]='c'+sd;upd();
   toast(`Đã áp dụng cho đội ${sd}: ${esc(it.items?it.items.length+' thay đổi':it.lab)}`);simBusy(simRun,document.querySelector('[data-simrun]'));return}
- if(t.dataset.simgo!=null){SIMX=JSON.parse(t.dataset.simgo);SIMS.A='ana';mpReset();simSave();mpTab='tl';try{sessionStorage.setItem('tqc-simx',t.dataset.simgo);sessionStorage.setItem('tqc-mp','tl')}catch(_){}return}
- simBusy(t.dataset.simrun!=null?simRun:simTL,t)});
+ if(D.simplan!=null){const it=LASTA&&LASTA[+D.simplan];if(!it)return;const{x,team}=it;const hs=team.map(({h,slots})=>({n:h.n,sk:slots.map(z=>z.got).filter(Boolean),books:(h.books&&!h.sub)?h.books:''}));
+  SIMC.A=simcFrom({heroes:hs,fc:formBlock(x,hs).f});SIMS.A='cA';simcSave();mpReset();simSave();mpTab='dau';try{sessionStorage.setItem('tqc-mp','dau')}catch(_){}
+  toast(`Đã chép Đội ${+D.simplan+1} vào đội A tự tạo. Chọn đội B rồi bấm Chạy.`);return}
+ if(t.dataset.simgo!=null){SIMX=JSON.parse(t.dataset.simgo);SIMS.A='ana';mpReset();simSave();mpTab='dau';try{sessionStorage.setItem('tqc-simx',t.dataset.simgo);sessionStorage.setItem('tqc-mp','dau')}catch(_){}return}
+ simBusy(simRun,t)});
 document.addEventListener('change',e=>{const d=e.target.dataset||{};
  if(d.simsel){const sd=d.simsel,v=e.target.value;SIMS[sd]=v;SIMS['p'+sd]=v;mpReset();simSave();renderMP()}
  else if(d.simc){const[sd,i,f]=d.simc.split('|');const C=SIMC[sd];if(!C)return;const h=C.h[+i];const v=e.target.value;
@@ -2352,10 +2340,9 @@ document.addEventListener('change',e=>{const d=e.target.dataset||{};
  else if(d.simbk){SIMOFF[d.simbk]=!e.target.checked;mpReset();renderMP()}
  else if(d.simkt){SIMKT[d.simkt]=e.target.value;mpReset();renderMP()}});
 // ===== Menu Mô phỏng (tách khỏi Cẩm nang) =====
-const MPT=[['dau','Đấu 2 đội'],['kc','Khắc chế'],['tl','Thao lược'],['cach','Cách tính']];
+const MPT=[['dau','Đấu 2 đội'],['kc','Khắc chế'],['cach','Cách tính']];
 const MPD={dau:'Chọn đội có sẵn hoặc tự tạo đội cho mỗi bên, cho hai đội đánh nhau nhiều trận, rồi xem máy gợi ý nên đổi tướng, chiến pháp, thao lược hay trận hình.',
  kc:'Đội A lần lượt đấu với mọi đội của mùa: thấy đội nào A thắng chắc, đội nào khắc A.',
- tl:'Bỏ từng quyển thao lược của đội A để xem đội mất gì, và thử đổi Kim Thư khác.',
  cach:'Máy đọc chiến pháp và tính trận thế nào, cùng phần chiêu máy chưa đọc được.'};
 const MPKCN=40,MPKCM=80;
 function mpIntro(){return `<p class="note kcdis"><b>Mô phỏng tương đối.</b> Máy đọc mô tả từng chiến pháp (tỉ lệ phát động lấy từ MDTH Wiki, thiếu thì ước 40%) và cho các đội đánh nhiều trận × 8 hiệp. Sát thương, hồi binh, chỉ số tướng (chỉ số gốc + 50 điểm vào chỉ số chính, không sao đỏ, không trang bị) đều là ước lượng. Dùng để <b>so sánh</b> hai lựa chọn với nhau, không phải tỉ lệ thắng thật.</p>`}
@@ -2384,9 +2371,6 @@ function renderMP(){const tabs=$('mpTabs'),body=$('mpBody');if(!tabs||!body)retu
  else if(mpTab==='kc'){const n=Math.min(MPKCM,kcPool().filter(p=>tkey(p.x)!==a.k).length);
   h+=`<div class="simgrid">${simSide('A',a,PA,TA)}<div class="panel"><h3>Quét cả mùa</h3><p class="note">Đội A đấu với ${n} đội tier cao nhất mùa này, mỗi cặp ${MPKCN} trận (mất vài giây). Kết quả chia 3 nhóm: đội khắc A, đội ngang tay, đội A thắng chắc. Bấm "Đấu thử" để xem chi tiết một cặp ở tab Đấu 2 đội.</p>
   <p class="simbtn"><button class="btn pri" data-mpkc${a.inc?' disabled':''}>Quét ${n} đội</button></p><p class="note">Bảng <a href="#cam-nang" data-cn="kc">Cẩm nang → Khắc chế</a> suy khắc chế từ cơ chế trạng thái; ở đây là kết quả đánh thử.</p></div></div><div id="simOut">${MPKC}</div>`}
- else if(mpTab==='tl'){
-  h+=`<div class="simgrid">${simSide('A',a,PA,TA)}<div class="panel"><h3>Đối thủ để đo</h3><p class="note">Đội B (<b>${esc(b.lab)}</b>, đổi ở tab Đấu 2 đội) và 4 đội tier cao nhất mùa, mỗi cặp 120 trận.</p>
-  <p class="simbtn"><button class="btn pri" data-simtl${a.inc?' disabled':''}>Đánh giá thao lược của đội A</button></p><p class="note">Hiệu ứng, chỉ số và nguồn của từng quyển: <a href="#cam-nang" data-cn="tl">Cẩm nang → Thao lược</a>.</p></div></div><div id="simOut">${SIMTLR}</div>`}
  else{const PB=simPrep(b,'B'),TB=tlOn(PB);h+=mpCach(TA,TB)}
  body.innerHTML=mpIntro()+h}
 function mpKC(){const{a}=simGet();if(a.inc)return;const TA=tlOn(simPrep(a,'A'));
@@ -2419,7 +2403,7 @@ function tlBlock(team,items){
    const lose=[m.stAbs&&`xác suất ${Object.keys(m.stAbs).join(', ')} còn ${Object.values(m.stAbs).map(v=>Math.round(v*100)+'%').join(', ')}`,m.heal<0&&`hồi binh giảm ${Math.round(-m.heal*100)}%`,m.ownCoef&&m.ownCoef<1&&`hệ số chiêu tự mang còn ${Math.round(m.ownCoef*100)}%`,m.weakMul&&m.weakMul<1&&`Suy Yếu chỉ còn ${Math.round(m.weakMul*100)}% hiệu quả`,m.ownPrep&&'chiêu tự mang chậm thêm 1 hiệp',m.dmg<0&&`sát thương giảm ${Math.round(-m.dmg*100)}%`,m.noPurs&&'không thể phát động truy kích'].filter(Boolean);
    if(lose.length)warn.push(`<b>${esc(b.t.n)}</b> (${esc(t.n)}) đổi lấy ${esc(b.t.stat||'')} nhưng ${esc(lose.join(', '))}.${f.length&&(m.stAbs||m.ownCoef||m.ownPrep)?` Trạng thái của ${esc(t.n)} đang nuôi ${esc(f.join(', '))}: bớt trạng thái thì các chiêu này kích hoạt ít đi.`:''}${m.heal<0&&!items.some(i=>i.n!==t.n&&i.tg.heal)?' Đội không còn nguồn hồi nào khác.':''}`)}}
  if(!rows.length)return '';
- return `<h4>Thao lược và đánh đổi</h4><ul>${rows.join('')}</ul>${warn.length?`<ul>${warn.map(w=>`<li>⚠ ${w}</li>`).join('')}</ul>`:''}<p><a class="note" href="#mo-phong" data-simgo="${esc(JSON.stringify(team.map(t=>({n:t.n,sk:t.sk,books:(t.h&&t.h.books&&!t.sub)?t.h.books:'',pts:t.h?.pts}))))}">Mô phỏng đội này và đo từng quyển thao lược →</a> <span class="note">Số liệu thao lược có dấu * chưa kiểm chứng chéo.</span></p>`}
+ return `<h4>Thao lược và đánh đổi</h4><ul>${rows.join('')}</ul>${warn.length?`<ul>${warn.map(w=>`<li>⚠ ${w}</li>`).join('')}</ul>`:''}<p><a class="note" href="#mo-phong" data-simgo="${esc(JSON.stringify(team.map(t=>({n:t.n,sk:t.sk,books:(t.h&&t.h.books&&!t.sub)?t.h.books:'',pts:t.h?.pts}))))}">Mô phỏng đội này (đấu 2 đội) →</a> <span class="note">Số liệu thao lược có dấu * chưa kiểm chứng chéo.</span></p>`}
 
 // ===== Tra cứu thao lược =====
 let TLQ='',TLF='';
