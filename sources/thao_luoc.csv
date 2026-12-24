@@ -1,46 +1,46 @@
 ﻿Phẩm chất,Tên Hán Việt,Tên gốc,Tướng sở hữu,Nhóm,Hiệu ứng,Ghi chú
-Vàng,Đông Quan Hán Ký,东观汉记,Tôn Quyền (孙权),Tăng sát thương,Nếu võ lực bản thân cao nhất đội: sát thương gây ra +12%,
-Vàng,Hậu Chủ,后主,Tôn Quyền (孙权),Tăng sát thương,Nếu trí lực bản thân cao nhất đội: sát thương gây ra +12%,
-Vàng,Bá Vương Truyện,霸王传,Tôn Sách (孙策),Giải trạng thái xấu,"Hiệp lẻ, sau khi phát động thành công chiến pháp chủ động: xóa ngẫu nhiên 1 trạng thái xấu của bản thân",
-Vàng,Vô Cụ,无惧,Tôn Sách (孙策),Khống chế,"Hiệp lẻ, sau khi phát động thành công chiến pháp chủ động: 60% gây Sợ Hãi lên 1 địch ngẫu nhiên, 2 hiệp",
-Vàng,Võ Nữ Truyện,武女传,Tôn Thượng Hương (孙尚香),Đánh thường,Tỷ lệ liên kích của bản thân +12%,
+Vàng,Đông Quan Hán Ký,东观汉记,Tôn Quyền (孙权),Giảm sát thương,"Sau khi phát động chiến pháp chủ động: toàn quân ta chịu sát thương -5%, 2 hiệp",Hiệu ứng cập nhật 11/09/2024
+Vàng,Hậu Chủ,后主,Tôn Quyền (孙权),Giải trạng thái xấu,"Hiệp chẵn, trước khi hành động: xóa ngẫu nhiên 1 trạng thái xấu của bản thân",Hiệu ứng cập nhật 31/07/2024
+Vàng,Bá Vương Truyện,霸王传,Tôn Sách (孙策),Giải trạng thái xấu,Sau khi phát động thành công chiến pháp chủ động: 65% xóa ngẫu nhiên 1 trạng thái xấu của bản thân,Hiệu ứng cập nhật 31/07/2024
+Vàng,Vô Cụ,无惧,Tôn Sách (孙策),Khống chế,"Sau khi phát động thành công chiến pháp chủ động: 40% (chịu ảnh hưởng của võ lực) gây Sợ Hãi lên 1 địch ngẫu nhiên, 2 hiệp",Hiệu ứng cập nhật 24/12/2025
+Vàng,Võ Nữ Truyện,武女传,Tôn Thượng Hương (孙尚香),Tăng sát thương / Đánh thường,"Sát thương gây ra +5%, tỷ lệ liên kích của bản thân +12%",Hiệu ứng cập nhật 11/09/2024
 Vàng,Quan Văn,官文,Tiểu Kiều (小乔),Tăng sát thương,"Mỗi hiệp, lần hồi phục đầu tiên của mỗi nữ tướng trong đội gây 100% sát thương mưu lược lên 1 địch ngẫu nhiên",
-Vàng,Công Cẩn Tín,公瑾信,Tiểu Kiều (小乔),Sửa chiến pháp tự mang,"Thiên Hương (天香): tỷ lệ phát động +20%, nhưng hiệu quả hồi phục -75%",
+Vàng,Công Cẩn Tín,公瑾信,Tiểu Kiều (小乔),Sửa chiến pháp tự mang,"Thiên Hương (天香): tỷ lệ phát động +15%, nhưng hiệu quả hồi phục -50%",Hiệu ứng cập nhật 04/02/2026
 Vàng,Tương Tư Văn Phú,相思文赋,Đại Kiều (大乔),Sửa chiến pháp tự mang,"Quốc Sắc (国色): trạng thái xấu đổi thành tác dụng lên toàn bộ địch, nhưng hiệu quả hồi phục -50%",
 Vàng,Trị Quốc Luận,治国论,Lỗ Túc (鲁肃),Giảm sát thương / Khống chế,"Sát thương phải chịu -7%. Mỗi hiệp, lần đầu phát động chiến pháp chủ động gây Cạn Lương lên 1 địch ngẫu nhiên, 2 hiệp",
 Vàng,Sơn Lâm Đoạt Ký,山林夺记,Cam Ninh (甘宁),Giảm sát thương / Đánh thường,"Sát thương binh nhận phải chịu -5%, đảo qua +5%. Trước khi đánh thường có 60% gây 30% sát thương mưu lược lên 1 địch ngẫu nhiên",
 Vàng,Kiếp Thuật,劫术,Cam Ninh (甘宁),Đánh thường,Không thể phát động chiến pháp truy kích. Cuối hiệp có 30% đánh thường thêm 1 lần vào địch ít binh lực nhất,
-Vàng,Hỏa Kế,火计,Chu Du (周瑜),Khống chế,"Mỗi hiệp khi hành động có 60% gây Hỏa Công lên 1 địch ngẫu nhiên, 2 hiệp",
+Vàng,Hỏa Kế,火计,Chu Du (周瑜),Sửa chiến pháp tự mang,"Khi địch bị gây Hỏa Công: 35% kích hoạt Chế Thắng (制胜), tối đa 2 lần mỗi hiệp, không tính vào giới hạn số lần kích hoạt của Lâm Cơ Chế Thắng (临机制胜)",Hiệu ứng cập nhật 29/10/2025
 Vàng,Hổ Thần,虎臣,Trình Phổ (程普),Hồi phục / Giảm sát thương,"Lần đầu binh lực dưới 50%: hồi binh lực bản thân (tỷ lệ trị liệu 200%, chịu thêm ảnh hưởng của thống soái) và sát thương phải chịu -12%",
 Vàng,Khuyến Học,劝学,Lữ Mông (吕蒙),Giảm sát thương / Thuộc tính,"Sát thương mưu lược phải chịu -6%. Sau khi hiệp 3 kết thúc, trí lực +30",
 Vàng,Súc Lực,蓄力,Thái Sử Từ (太史慈),Truy kích,Hiệp chẵn: tỷ lệ phát động chiến pháp truy kích của bản thân +15%,
 Vàng,Kiên Quyết,坚决,Hoàng Cái (黄盖),Giảm sát thương,"Sau khi chịu sát thương từ đồng đội: sát thương phải chịu -12%, 2 hiệp",
-Vàng,Võ Liệt,武烈,Tôn Kiên (孙坚),Sửa chiến pháp tự mang,Võ Liệt Phá Lỗ (武烈破虏): sát thương binh nhận chịu thêm ảnh hưởng của thống soái bản thân,
+Vàng,Võ Liệt,武烈,Tôn Kiên (孙坚),Giảm sát thương,Sát thương binh nhận phải chịu -8% (chịu ảnh hưởng của thống soái),Hiệu ứng cập nhật 31/07/2024
 Vàng,Nghi Thành,疑城,Từ Thịnh (徐盛),Giảm sát thương / Khống chế,"Hiệp 1 gây Hồng Thủy lên 1 địch ngẫu nhiên, 2 hiệp. Khi toàn quân ta chịu sát thương từ nguồn đang dính Hồng Thủy, lần đó giảm 8%",
-Vàng,Quốc Chí Hán Thư,国志汉书,Lưu Bị (刘备),Trận doanh,Nếu quân ta chưa kích hoạt cộng thêm trận doanh quốc gia: toàn quân nhận 50% cộng thêm trận doanh Thục,
+Vàng,Quốc Chí Hán Thư,国志汉书,Lưu Bị (刘备),Tăng sát thương,"Đồng đội sau mỗi lần gây trạng thái bất thường: sát thương gây ra +4%, 2 hiệp, cộng dồn 4 lần",Hiệu ứng cập nhật 26/08/2026
 Vàng,Nhân Nghĩa Luận,仁义论,Lưu Bị (刘备),Hồi phục / Giảm sát thương,"Đầu trận, các tướng đã kích hoạt duyên phận: hiệu quả trị liệu nhận được +8%, sát thương phải chịu -3%",
 Vàng,Vương Dự,王预,Quan Vũ (关羽),Chủ động,"Sau khi chịu sát thương mưu lược: 50% tăng 4% tỷ lệ phát động chiến pháp chủ động, 2 hiệp, cộng dồn 2 lần",
-Vàng,Thủy Sư,水师,Quan Vũ (关羽),Tăng sát thương / Khống chế,"Trước khi gây sát thương binh nhận: 50% gây Hồng Thủy lên mục tiêu; nếu mục tiêu đã có Hồng Thủy, sát thương lần đó +6%",
+Vàng,Ngạo Thượng,傲上,Quan Vũ (关羽),Tăng sát thương / Sửa chiến pháp tự mang,Sát thương lên địch có binh lực cao hơn bản thân +10%. Uy Chấn Hoa Hạ (威震华夏): số lượng đào binh gây ra trên địch có binh lực cao hơn bản thân +30%,Thay cho Thủy Sư (水师) từ 29/10/2025
 Vàng,Tân Đình Hầu Đao Minh,新亭侯刀铭,Trương Phi (张飞),Sửa chiến pháp tự mang,"Vạn Nhân Chi Địch (万人之敌): tỷ lệ phát động lên 100%, nhưng tỷ lệ gây Chấn Nhiếp giảm còn 12%, hệ số sát thương binh nhận -35%",
-Vàng,Xuất Sư Biểu,出师表,Gia Cát Lượng (诸葛亮),Hồi phục,Đầu hiệp lẻ: công tâm +6%. Đầu hiệp chẵn: hiệu quả trị liệu nhận được +9%,
+Vàng,Xuất Sư Biểu,出师表,Gia Cát Lượng (诸葛亮),Tăng sát thương / Giảm sát thương,Hiệp lẻ: 2 địch ngẫu nhiên chịu sát thương +12%. Hiệp chẵn: 2 người ngẫu nhiên quân ta chịu sát thương -12%,Hiệu ứng cập nhật 06/11/2024
 Vàng,Trượng Kiếm Hành,仗剑行,Từ Thứ (徐庶),Tăng sát thương / Thuộc tính,"Đầu trận, võ lực tăng bằng 25% trí lực. Sau khi gây sát thương mưu lược, sát thương binh nhận lần kế tiếp +40%",
 Vàng,Văn Công,文功,Từ Thứ (徐庶),Sửa chiến pháp tự mang,"Chiết Tiết Học Vấn (折节学问): sát thương binh nhận chuyển thành mưu lược, sát thương chiến pháp này +10%",
 Vàng,Cung Thuật,弓术,Hoàng Trung (黄忠),Truy kích,"Cuối mỗi hiệp, nếu bản thân đánh thường dưới 2 lần trong hiệp: tỷ lệ phát động và sát thương truy kích +25%, 1 hiệp",
 Vàng,Cơ Quan Thuật,机关术,Hoàng Nguyệt Anh (黄月英),Khống chế,"Đầu mỗi hiệp, đồng đội có thống soái cao nhất có 35% khiêu khích toàn bộ địch",
 Vàng,Thần Dũng,神勇,Triệu Vân (赵云),Né tránh / Đảo qua,Né tránh và đảo qua của bản thân +5%,
-Vàng,Thiết Kỵ Lệnh,铁骑令,Mã Siêu (马超),Hội tâm,Hiệp lẻ: tỷ lệ hội tâm của bản thân +12%,
+Vàng,Thiết Kỵ Lệnh,铁骑令,Mã Siêu (马超),Hội tâm,"Tỷ lệ hội tâm +6%, sát thương hội tâm +10%",Hiệu ứng cập nhật 31/07/2024
 Vàng,Mã Thuật,马术,Mã Siêu (马超),Hội tâm / Sửa chiến pháp tự mang,"Sát thương hội tâm +15%. Tung Mã Hoành Thương (纵马横枪): sát thương truy kích thêm (追伤) +180%, nhưng mỗi hiệp chỉ kích hoạt 1 lần",
 Vàng,Long Ngâm,龙吟,Quan Bình (关平),Khống chế,"Hiệp 1: gây Sợ Hãi lên toàn bộ địch, 2 hiệp",
 Vàng,Trung Liệt,忠烈,Chu Thương (周仓),Thuộc tính / Sửa chiến pháp tự mang,Thống soái +15. Trung Liệt Dũng Mãnh (忠烈勇猛): tỷ lệ gây trạng thái bất thường +20%,
 Vàng,Mạnh Đức Tân Thư (quyển thượng),孟德新书 上卷,Tào Tháo (曹操),Chủ động,Sát thương chiến pháp chủ động của toàn quân ta +5%,
-Vàng,Mạnh Đức Tân Thư (quyển hạ),孟德新书 下卷,Tào Tháo (曹操),Phản kích / Đánh thường,Đồng đội thống soái cao nhất: phản kích +10%. Đồng đội võ lực cao nhất: sát thương đánh thường +10%,
+Vàng,Mạnh Đức Tân Thư (quyển hạ),孟德新书 下卷,Tào Tháo (曹操),Thuộc tính / Đánh thường,"Toàn quân ta trước mỗi lần đánh thường: thuộc tính cao nhất +8 (chịu ảnh hưởng của trí lực), cộng dồn 3 lần, đến hết hiệp",Hiệu ứng cập nhật 26/08/2026
 Vàng,Chứng Nam Quyển Tông,证南卷宗,Hứa Chử (许褚),Truy kích,"Tỷ lệ phát động truy kích +5%, sát thương truy kích +12%",
 Vàng,Chiến Thư,战书,Hứa Chử (许褚),Hội tâm,3 hiệp đầu: tỷ lệ hội tâm của bản thân +15%,
 Vàng,Chiết Võ,折武,Điển Vi (典韦),Thuộc tính / Phản kích,"Võ lực +10, sát thương phản kích +20%",
-Vàng,Ngự Chiến,御战,Điển Vi (典韦),Phá giáp / Phản kích,"Phá giáp +7%, sát thương phản kích +10%",
+Vàng,Ngự Chiến,御战,Điển Vi (典韦),Phản kích,"Mỗi hiệp, sau lần đầu chịu sát thương mưu lược: 30% (chịu ảnh hưởng của võ lực) phản kích nguồn sát thương 1 lần",Hiệu ứng cập nhật 20/05/2026
 Vàng,Thập Thắng Luận,十胜论,Quách Gia (郭嘉),Giảm sát thương,Sát thương phải chịu từ chiến pháp chủ động và truy kích -12%,
 Vàng,Trì Quân,持军,Vu Cấm (于禁),Giảm sát thương,"Sát thương phải chịu -8%. Sau khi gây Tước Vũ Khí, sát thương mục tiêu gây ra -10%, 1 hiệp",
-Vàng,Phục Hán,复汉,Tuân Úc (荀彧),Kỳ mưu,Tỷ lệ kỳ mưu của toàn quân ta +6%,
+Vàng,Phục Hán,复汉,Tuân Úc (荀彧),Kỳ mưu,"Người trí lực cao nhất quân ta: tỷ lệ kỳ mưu +6%, sát thương kỳ mưu +10%",Hiệu ứng cập nhật 31/07/2024
 Vàng,Cơ Biến,机变,Trương Cáp (张郃),Thuộc tính / Chủ động,"Võ lực +15, tỷ lệ phát động chiến pháp chủ động +3%",
 Vàng,Tế Hà Luận,济河论,Đặng Ngải (邓艾),Phá giáp / Khám phá,"Đầu mỗi hiệp: 2 đồng đội +3% phá giáp và khám phá, kéo dài đến hết trận, cộng dồn được",
 Vàng,Phá Quân,破军,Từ Hoảng (徐晃),Chủ động / Phá giáp,"Sát thương chiến pháp chủ động +6%, phá giáp +6%",
@@ -54,21 +54,85 @@ Vàng,Khiếu Trận,叫阵,Lữ Bố (吕布),Giảm sát thương,"Sát thươ
 Vàng,Vô Song,无双,Lữ Bố (吕布),Giảm sát thương / Phản kích,"Sát thương binh nhận phải chịu -5%, phản kích +20%",
 Vàng,Hồ Già Thập Bát Phách,胡笳十八拍,Thái Văn Cơ (蔡文姬),Sửa chiến pháp tự mang,"Bi Phẫn Thi (悲愤诗): tỷ lệ phát động +10%, sau khi phát động giảm 30 trí lực của 2 địch ngẫu nhiên, 1 hiệp; nhưng hiệu quả trị liệu -20%",
 Vàng,Thế Gia,世家,Viên Thiệu (袁绍),Trận doanh,Nếu quân ta chưa kích hoạt cộng thêm trận doanh quốc gia: toàn quân nhận 50% cộng thêm trận doanh Quần,
-Vàng,Tí Hộ,庇护,Lý Nho (李儒),Chống đỡ / Thuộc tính,"Đầu trận: nhận 2 tầng chống đỡ, thống soái +12",
-Vàng,Thái Bình Đạo Pháp,太平道法,Trương Giác (张角),Kỳ mưu,"Sau khi phát động chiến pháp chủ động: kỳ mưu +4%, tối đa 8 lần","Có 3 bản cùng tên, đây là bản 1"
-Vàng,Thần Võ,神武,Hoa Hùng (华雄),Truy kích,"Sau khi phát động thành công truy kích: 12% miễn nhiễm Cạn Kế, 2 hiệp",
+Vàng,Tí Hộ,庇护,Lý Nho (李儒),Chống đỡ / Đảo qua / Công tâm,"Đầu trận: bản thân nhận 2 tầng chống đỡ, 2 đồng đội +6% đảo qua và công tâm",Hiệu ứng cập nhật 31/07/2024
+Vàng,Thái Bình Đạo Pháp,太平道法,Trương Giác (张角),Kỳ mưu / Mưu lược,"Sau khi phát động chiến pháp chủ động: tỷ lệ kỳ mưu và sát thương mưu lược gây ra +4%, tối đa 6 lần","Có 3 bản cùng tên, đây là bản 1. Hiệu ứng cập nhật 24/12/2025"
+Vàng,Thần Võ,神武,Hoa Hùng (华雄),Truy kích,"Sau khi phát động thành công truy kích: 16% miễn nhiễm Cạn Kế, 2 hiệp",Hiệu ứng cập nhật 31/07/2024
 Vàng,Võ Thượng,武上,Nhan Lương (颜良),Truy kích / Phá giáp,"Bản thân và đồng đội võ lực cao nhất: sát thương truy kích +10%, phá giáp +6%",
 Vàng,Võ Hạ,武下,Văn Xú (文丑),Truy kích / Giảm sát thương,"Bản thân và đồng đội võ lực cao nhất, sau khi phát động thành công truy kích: sát thương phải chịu -7%, 2 hiệp, cộng dồn 2 lần",
 Vàng,Thanh Nang Kinh,青囊经,Hoa Đà (华佗),Hồi phục / Tăng sát thương,"Sau khi trị liệu: sát thương mục tiêu gây ra +6%, 2 hiệp, tối đa 2 lần",
 Vàng,Ngũ Cầm Hí,五禽戏,Hoa Đà (华佗),Chống đỡ,"Từ hiệp 4, đầu mỗi hiệp toàn quân ta có 25% nhận 1 tầng chống đỡ",
 Vàng,Tương Liên,相怜,Điêu Thuyền (貂蝉),Phá giáp,"Cuối mỗi hiệp: đồng đội võ lực cao nhất +9% phá giáp, 1 hiệp",
-Vàng,Họa Thủy,祸水,Điêu Thuyền (貂蝉),Sửa chiến pháp tự mang / Đánh thường,"Bế Nguyệt (闭月): sát thương gây ra -50%. Cuối mỗi hiệp, đồng đội võ lực cao nhất +30% liên kích, 1 hiệp",
+Vàng,Họa Thủy,祸水,Điêu Thuyền (貂蝉),Đánh thường,"Cuối mỗi hiệp: đồng đội võ lực cao nhất +30% liên kích, 1 hiệp",Hiệu ứng cập nhật 24/06/2025
 Vàng,Thảo Ký,草记,Bàng Đức (庞德),Sửa chiến pháp tự mang,Hãm Trận Đạo Nan (陷阵蹈难) phát động ở hiệp 2 và 4,
 Vàng,Tương Mã,相马,Bàng Đức (庞德),Thuộc tính,Kỵ binh quân ta: võ lực và tiên công +20,
-Vàng,Vương Thần,王臣,Đổng Trác (董卓),Thuộc tính / Sửa chiến pháp tự mang,"Thống soái +30. Quyền Khuynh Triều Dã (权倾朝野) chỉ đoạt từ địch và đồng đội có thống soái cao nhất, lượng đoạt +100%",
+Vàng,Vương Thần,王臣,Đổng Trác (董卓),Thuộc tính / Sửa chiến pháp tự mang,Thống soái +30. Quyền Khuynh Triều Dã (权倾朝野): lượng đoạt +60%,Hiệu ứng cập nhật 23/04/2025
 Vàng,Thế Tục,世俗,Trâu thị (邹氏),Sửa chiến pháp tự mang,"Cố Phán Sinh Tư (顾盼生姿): hiệu ứng Cố Phán chịu thêm ảnh hưởng của trí lực, hệ số hồi phục +20%",
 Vàng,Thái Bình Đạo Pháp,太平道法,Trương Lương (张梁),Sửa chiến pháp tự mang,"Yêu Vũ (妖武): né tránh +8%; phát động ở hiệp 1 sẽ gây Cạn Kế lên 1 địch ngẫu nhiên, 1 hiệp","Có 3 bản cùng tên, đây là bản 2"
-Vàng,Thái Bình Đạo Pháp,太平道法,Trương Bảo (张宝),Khống chế,"Sau khi toàn bộ địch dính trạng thái Yêu Thuật: tỷ lệ hội tâm và kỳ mưu của địch -10%, 2 hiệp","Có 3 bản cùng tên, đây là bản 3"
+Vàng,Thái Bình Đạo Pháp,太平道法,Trương Bảo (张宝),Tăng sát thương,"Sau khi toàn bộ địch dính trạng thái Yêu Thuật: địch chịu sát thương chiến pháp chủ động +10%, 2 hiệp","Có 3 bản cùng tên, đây là bản 3. Hiệu ứng cập nhật 29/10/2025"
+Vàng,Phi Tướng,飞将,Lữ Bố (吕布),Chủ động / Sửa chiến pháp tự mang,"Chiến pháp tự mang: tỷ lệ phát động +25%. Bản thân miễn nhiễm Cạn Kế, nhưng sát thương chiến pháp truy kích gây ra -100%","Thao lược Vấn Đỉnh, thêm 21/10/2026"
+Vàng,Đại Hiền Lương Sư,大贤良师,Trương Giác (张角),Sửa chiến pháp tự mang / Thuộc tính,"Hoàng Thiên Đương Lập (黄天当立): trước khi gây sát thương, nếu mục tiêu có trạng thái Yêu Thuật thì đoạt 10 trí lực của mục tiêu (chịu ảnh hưởng của trí lực), cộng dồn, đến hết trận",Thêm 21/10/2026
+Vàng,Lệ Huyền,砺弦,Thái Sử Từ (太史慈),Truy kích,"Sau khi chiến pháp truy kích không phát động do tỷ lệ: tỷ lệ phát động và sát thương truy kích +10%, cộng dồn 3 tầng, đến hết hiệp","Thao lược Vấn Đỉnh, thêm 20/05/2026"
+Vàng,Long Trung Đối,隆中对,Gia Cát Lượng (诸葛亮),Giảm sát thương / Sửa chiến pháp tự mang,"Khi bản thân ở hàng trước: sát thương phải chịu -12%. Thảo Thuyền Tá Tiễn (草船借箭): mỗi hiệp kích hoạt thêm được 3 lần, nhưng chỉ kích hoạt khi chịu sát thương","Thao lược Vấn Đỉnh, thêm 20/05/2026"
+Vàng,Thiên Đố,天妒,Quách Gia (郭嘉),Sửa chiến pháp tự mang,"Toán Vô Di Sách (算无遗策): sau khi cho chiến pháp chủ động phát động lại 1 lần, có 18% (chịu ảnh hưởng của trí lực) phát động thêm 1 lần nữa","Thao lược Vấn Đỉnh (trước là Tàng Phẩm), hiệu ứng cập nhật 20/05/2026"
+Vàng,Thiên Công Bí Lục,天工秘录,Hoàng Nguyệt Anh (黄月英),Mưu lược,"Hiệp lẻ: đồng đội trí lực cao nhất, sau lần đầu chịu sát thương, gây 100% sát thương mưu lược lên nguồn sát thương",Thêm 04/02/2026
+Vàng,Tháp Thượng Sách,榻上策,Lỗ Túc (鲁肃),Mưu lược,"Mỗi hiệp, sau lần đầu mỗi người quân ta phát động chiến pháp chủ động: 1 địch ngẫu nhiên chịu sát thương mưu lược +4%, cộng dồn 3 lần, 1 hiệp",Thêm 24/06/2025
+Vàng,Giải Vây,解围,Tào Nhân (曹仁),Giảm sát thương / Sửa chiến pháp tự mang,Sát thương phải chịu -5% (chịu ảnh hưởng của thống soái). Cố Trấn Tương Phàn (固镇襄樊): đổi chỗ hiệu ứng hiệp lẻ và hiệp chẵn,"Thao lược Tàng Phẩm, hiệu ứng cập nhật 01/04/2025"
+Vàng,Diệt Kế,灭计,Lý Nho (李儒),Sửa chiến pháp tự mang / Đảo qua / Công tâm,"Địch có trạng thái Trấm Độc (鸩毒), sau khi hồi binh lực: 50% tăng 1 tầng Trấm Độc. Giới hạn cộng dồn Trấm Độc tăng lên 8 tầng. Toàn bộ địch và ta +3% đảo qua và công tâm","Thao lược Tàng Phẩm, hiệu ứng cập nhật 01/04/2025"
+Vàng,Chuyên Chú,专注,Tôn Thượng Hương (孙尚香),Sửa chiến pháp tự mang,"Cung Yêu Cơ (弓腰姬): tỷ lệ chọn hàng sau +25%, nếu mục tiêu khác giới thì sát thương +18%","Thao lược Tàng Phẩm, hiệu ứng cập nhật 01/04/2025"
+Vàng,Trí Diễm,智焰,Chu Du (周瑜),Mưu lược / Khống chế,"Sát thương mưu lược +6%. Cứ sau 5 lần gây sát thương mưu lược: gây 1 trạng thái bất thường lên 2 địch ngẫu nhiên, 1 hiệp","Thao lược Tàng Phẩm, hiệu ứng cập nhật 01/04/2025"
+Vàng,Ly Gián,离间,Điêu Thuyền (貂蝉),Khống chế,"Cuối mỗi hiệp: 30% (chịu ảnh hưởng của thuộc tính cao nhất) khiến địch võ lực cao nhất và 1 đồng đội ngẫu nhiên của địch đó đánh thường nhau 1 lần, rồi cùng bị Hỗn Loạn 1 hiệp","Thao lược Tàng Phẩm, hiệu ứng cập nhật 24/06/2025"
+Vàng,Quỷ Đạo,诡道,Giả Hủ (贾诩),Khống chế,"Đầu hiệp 3: gây Hỗn Loạn lên 1 địch ngẫu nhiên, 2 hiệp","S2. Số liệu bản thử nghiệm 01/2024, cần kiểm tra"
+Vàng,Kỳ Chiến,奇战,Trương Liêu (张辽),,,S2. Chưa tìm được hiệu ứng
+Vàng,Quyền Lược,权略,Điền Phong (田丰),Sửa chiến pháp tự mang,Tiến Kế Trở Địch (荐计阻敌): tỷ lệ phát động +10%,S2
+Vàng,Phần Doanh,焚营,Lục Tốn (陆逊),Đảo qua / Công tâm,"Công tâm +5%. Khi gây Thiêu Đốt: thuộc tính cao nhất của mục tiêu -5% (chịu ảnh hưởng của trí lực), 1 hiệp",S2. Nhiều đội hình ghi tên là 焚粮 (Phần Lương)
+Vàng,Phong Tục Thông Nghĩa,风俗通义,Mã Vân Lộc (马云禄),Thuộc tính,Kỵ binh quân ta: thuộc tính cao nhất +5%,S2
+Vàng,Luận Võ,论武,Trần Cung (陈宫),Truy kích / Tăng sát thương,"Đồng đội võ lực cao nhất, sau mỗi lần truy kích thành công: sát thương gây ra +2%, tối đa 10 lần",S2
+Vàng,Trí Trì,智迟,Trần Cung (陈宫),Sửa chiến pháp tự mang,Tòng Kế (从计) của chiến pháp tự mang đổi thành tác dụng lên toàn bộ đồng đội,S2. Thao lược Vấn Đỉnh
+Vàng,Văn Thao,文韬,Pháp Chính (法正),Giảm sát thương,"Đầu trận: sát thương binh nhận do toàn bộ địch gây ra -10%, 4 hiệp",S2
+Vàng,Thời Sách,时策,Pháp Chính (法正),Sửa chiến pháp tự mang,"Sau khi địch kích hoạt Đổ Sự (睹事): 30% (chịu ảnh hưởng của trí lực) gây lại Đổ Sự, không kích hoạt tiếp lần nữa",S2. Thao lược Vấn Đỉnh
+Vàng,Đại Lược,大略,Tư Mã Ý (司马懿),Hồi phục / Giảm sát thương,"Sát thương phải chịu -5%. Lần đầu đạt 4 tầng và 8 tầng Bố Cục (布局): hồi binh lực toàn quân (tỷ lệ trị liệu 80%, chịu ảnh hưởng của trí lực)",S3
+Vàng,Đồng Đăng,同登,Nhạc Tiến (乐进),Giảm sát thương,Bản thân và 1 đồng đội ngẫu nhiên cùng hàng: sát thương mưu lược phải chịu -6%,S3
+Vàng,Mưu Lược,谋略,Bàng Thống (庞统),Sửa chiến pháp tự mang,"Liên Hoàn Kế (连环计) có hiệu lực ở mọi hiệp, nhưng sát thương lan truyền giảm 12%",S3
+Vàng,Hán Nữ Truyện,汉女传,Cam phu nhân (甘夫人),Né tránh,Né tránh +14%,S3
+Vàng,Bất Khuất,不屈,Chu Thái (周泰),Giảm sát thương,Bản thân và 1 đồng đội ngẫu nhiên cùng hàng: sát thương binh nhận phải chịu -6%,S3
+Vàng,Lịch Chiến,历战,Chu Thái (周泰),Hồi phục / Tăng sát thương,"Sau khi gánh sát thương thay đồng đội: sát thương lần kế tiếp của đồng đội đó +20%, 50% lượng sát thương này hồi binh lực cho bản thân",S3
+Vàng,Thư Tá,书佐,Công Tôn Toản (公孙瓒),Truy kích,Tỷ lệ phát động chiến pháp truy kích +7%,S3
+Vàng,Bạch Mã Nghĩa Tòng,白马义从,Công Tôn Toản (公孙瓒),Né tránh / Thuộc tính,"Sau mỗi lần né: võ lực và trí lực tăng bằng 2% tiên công, tối đa 8 lần",S3
+Vàng,Thái Thanh,太清,Tả Từ (左慈),Giảm sát thương,Vài hiệp đầu (nguồn khác ghi 3 hiệp): toàn quân chịu sát thương binh nhận giảm,S4. Thiếu số liệu
+Vàng,Cửu Đỉnh Đan Kinh,九鼎丹经,Tả Từ (左慈),Tăng sát thương,"Mỗi khi tiêu hao 1 tầng Vân Thân (云身): 2 đồng đội có sát thương gây ra +2%, cộng dồn, đến hết trận",S4
+Vàng,Quan Thị Gia Thư,关氏家书,Quan Ngân Bình (关银屏),Chủ động / Phá giáp,"Tướng họ Quan trong đội, 3 hiệp đầu: tỷ lệ phát động chiến pháp chủ động và phá giáp +10%","S4. Số liệu bản cũ, cần kiểm tra"
+Vàng,Hổ Uy,虎威,Quan Ngân Bình (关银屏),Khống chế,"Trước trận: gây Sợ Hãi lên toàn bộ địch, 2 hiệp","S4. Số liệu bản cũ, cần kiểm tra"
+Vàng,Thái Bình Kinh,太平经,Vu Cát (于吉),Sửa chiến pháp tự mang,Phong Cấp Vũ Hối (风急雨晦) khi phát động luôn cho đủ 2 hiệu ứng,S4
+Vàng,Báo Lược,豹略,Tào Thuần (曹纯),Giảm sát thương,Kỵ binh và thương binh quân ta: sát thương phải chịu giảm,S4. Thiếu số liệu
+Vàng,Tướng Uyển,将苑,Khương Duy (姜维),Giảm sát thương,Hiệp lẻ: toàn quân chịu sát thương binh nhận giảm (chịu ảnh hưởng của võ lực). Hiệp chẵn: chịu sát thương mưu lược giảm (chịu ảnh hưởng của trí lực),S5. Thiếu số liệu
+Vàng,Thục Võ Hưng Lược,蜀武兴略,Khương Duy (姜维),Trận doanh,"Tướng Thục trong đội: thuộc tính cao nhất tăng (chịu ảnh hưởng của trí lực), sát thương phải chịu giảm (chịu ảnh hưởng của võ lực)",S5. Thiếu số liệu
+Vàng,Từ Huệ,慈惠,Bộ Luyện Sư (步练师),Giảm sát thương / Thuộc tính,"Sát thương phải chịu giảm, tiên công tăng",S5. Thiếu số liệu
+Vàng,Kỳ Sách,奇策,Tuân Du (荀攸),Khống chế,"Cứ gây đủ 9 trạng thái bất thường: 50% (chịu ảnh hưởng của trí lực) gây ngẫu nhiên 1 trạng thái khống chế lên toàn bộ địch, 1 hiệp",S5
+Vàng,Tiết Nghĩa Phong Hoa,节义风华,Vương Dị (王异),Truy kích,"Cứ sau một số lần đánh thường: tỷ lệ phát động chiến pháp truy kích tăng, cộng dồn được",S6. Thiếu số liệu
+Vàng,Quy Đế Hiệu Thư,归帝号书,Viên Thuật (袁术),Trận doanh,Tướng Quần trong đội: sát thương phải chịu giảm trong vài hiệp (chịu ảnh hưởng của thống soái),S6. Thiếu số liệu
+Vàng,Thiết Kỵ Hùng Thao,铁骑雄韬,Mã Đằng (马腾),Tăng sát thương / Thuộc tính,Kỵ binh: tăng sát thương gây ra và tiên công,S6. Thiếu số liệu
+Vàng,Hán Tướng Chi Lược,汉将之略,Hoàng Phủ Tung (皇甫嵩),Giảm sát thương / Khống chế,Sát thương binh nhận phải chịu giảm. Đầu hiệp 1 có tỷ lệ (chịu ảnh hưởng của thống soái) gây Cạn Kế lên 2 địch ngẫu nhiên,S7. Thiếu số liệu
+Vàng,Trị Loạn Sách,治乱策,Chu Tuấn (朱儁),Tăng sát thương,Sau vài hiệp: sát thương gây ra tăng (chịu ảnh hưởng của trí lực và thống soái),S7. Thiếu số liệu
+Vàng,Hoàng Cân Thông Nghĩa,黄巾通义,Trương Ninh (张宁),Mưu lược,Sát thương mưu lược tăng. Sau khi gây sát thương có tỷ lệ gây Yêu Thuật (妖术) lên mục tiêu trong vài hiệp,S7. Thiếu số liệu
+Vàng,Chí Kế Hoàng Thiên,志继黄天,Trương Ninh (张宁),Chiến pháp chuẩn bị,"Khi quân ta phát động chiến pháp chuẩn bị: kích hoạt thêm 1 lần Thái Bình Dư Hưởng (太平余响), không làm giảm tỷ lệ kích hoạt",S7
+Vàng,Bát Trận,八阵,Gia Cát Lượng SP (神韬驭势·诸葛亮),Tăng sát thương / Giảm sát thương,"Toàn quân: vài hiệp đầu sát thương gây ra tăng, các hiệp sau sát thương phải chịu giảm (đều chịu ảnh hưởng của trí lực)",S8. Thiếu số liệu
+Vàng,Duệ Mẫn,睿敏,Trương Xuân Hoa (张春华),Giảm sát thương,Sát thương phải chịu giảm. Đầu trận: các tướng đã kích hoạt duyên phận nhận ngẫu nhiên 1 trạng thái Bố Trận (布阵),S8. Thiếu số liệu
+Vàng,Sự Quốc,事国,Trương Chiêu (张昭),Sửa chiến pháp tự mang,Trực Gián Cố Chính (直谏固政): tỷ lệ phát động tăng,S8. Thiếu số liệu
+Vàng,Thiên Tử,天子,Tào Phi (曹丕),Sửa chiến pháp tự mang,"Quyền Ngự Cửu Tích (权御九锡) đoạt trí lực của toàn bộ địch, nhưng lượng đoạt giảm 20%",S9
+Vàng,Hãm Trận,陷阵,Cao Thuận (高顺),Giảm sát thương,Thuẫn binh quân ta: chịu sát thương giảm khi nguồn sát thương có thống soái thấp hơn mình,S9. Thiếu số liệu
+Vàng,Liên Tập,连袭,Lăng Thống (凌统),Đánh thường,Tỷ lệ liên kích của toàn quân +8% (chịu ảnh hưởng của võ lực và tiên công),S9
+Vàng,Sóc Huyết Thư,槊血书,Ngụy Diên (魏延),Giảm sát thương / Khống chế,"Địch mỗi khi mất 1 tầng Chảy Máu: 50% (chịu ảnh hưởng của võ lực) bị Sợ Hãi 1 hiệp. Khi bản thân ở hàng trước: sát thương phải chịu -5%, thêm -3% cho mỗi tầng Chảy Máu trên nguồn sát thương",S10
+Vàng,Vãn Nguy,挽危,Biện phu nhân (卞夫人),Hồi phục,Khi quân ta nhận Tố Y (素衣): có tỷ lệ hồi binh lực (chịu ảnh hưởng của trí lực),S10. Thiếu số liệu
+Vàng,Bảo Nam Cảnh Thư,保南境书,Mạnh Hoạch (孟获),Giảm sát thương / Thuộc tính,Khi bản thân ở hàng trước: sát thương phải chịu -5% và thuộc tính cao nhất của toàn bộ địch -3% (chịu ảnh hưởng của thống soái),S11
+Vàng,Hỏa Duệ Tuyệt Nhận,火裔绝刃,Chúc Dung phu nhân (祝融夫人),Tăng sát thương / Sửa chiến pháp tự mang,Sát thương lên địch đang bị giảm thuộc tính +6%. Hiệu ứng đoạt của Nam Cương Liệt Nhận (南疆烈刃) chuyển sang đầu hiệp,S11
+Vàng,Gián Phạt Tấn Sớ,谏伐晋疏,Lục Kháng (陆抗),Sửa chiến pháp tự mang,Đầu hiệp 1: gây một số tầng Quyết Yển (决堰) lên địch có thống soái thấp nhất,S12. Thiếu số liệu
+Vàng,Minh Triết,明哲,Gia Cát Cẩn (诸葛瑾),Sửa chiến pháp tự mang,Khi đồng đội nhận Đốc Hành (笃行): bản thân cũng nhận 1 tầng,S12
+Vàng,Thảo Nghịch Toàn Thư,讨逆全书,Tôn Kiên bản Quần (群·孙坚),Binh nhận / Sửa chiến pháp tự mang,Sát thương binh nhận +7%. Mỗi lần Tru Hung Điễn Nghịch (诛凶殄逆) phát động: 35% (chịu ảnh hưởng của chênh lệch toàn thuộc tính) gây thêm 1 tầng Hung Nghịch (凶逆),S13
+Vàng,Vu Y Cổ Quyển,巫医古卷,Mộc Lộc đại vương (木鹿大王),Hồi phục / Giảm sát thương,"Sát thương phải chịu -5%. Khi phát động Khu Thú Ngự Tượng (驱兽御象): hồi binh lực 2 người ngẫu nhiên quân ta (tỷ lệ trị liệu 50%, chịu ảnh hưởng của trí lực)",S13
+Vàng,Mặc Địch Thiên Công,墨翟天工,Hách Chiêu (郝昭),Sửa chiến pháp tự mang,"Trước mỗi lần Thiên Cơ Trọng Thành (千机重城) gây sát thương: đoạt 5% giảm sát thương mưu lược của mục tiêu (chịu ảnh hưởng của thống soái), tối đa 3 tầng, 2 hiệp",S14
+Vàng,Lưu Tinh Chùy Phổ,流星锤谱,Vương Song (王双),Truy kích / Sửa chiến pháp tự mang,Tỷ lệ phát động chiến pháp truy kích +5%. Tỷ lệ gây sát thương lên địch ít binh lực nhất chịu thêm ảnh hưởng của võ lực,S14
+Vàng,Thế Liên,势连,Chu Du SP (神略冠世·周瑜),Tăng sát thương / Đảo qua / Công tâm,"Đầu trận: 2 địch ngẫu nhiên nhận 3 tầng Trì Trệ (迟滞). Mỗi khi gây 1 tầng Trì Trệ: bản thân và đồng đội hiệp phòng +1% sát thương gây ra và công tâm, tối đa 15 lần",S15
+Vàng,Từ Huấn,慈训,Ngô Quốc Thái (吴国太),Thuộc tính / Hồi phục,Nữ tướng quân ta: toàn thuộc tính tăng theo tỷ lệ. Mỗi lần kích hoạt Tí Hộ (庇护): hồi binh lực toàn quân (chịu ảnh hưởng của trí lực),S15. Thiếu số liệu
 Tím,Vương Đạo,王道,,Tăng sát thương,Sát thương gây ra +5%,
 Tím,Thời Lợi,时利,,Tăng sát thương,Sát thương lên mục tiêu đang có trạng thái xấu +8%,
 Tím,Huyền Cơ,玄机,,Tăng sát thương,Khi bản thân ở hàng sau: sát thương gây ra +6%,

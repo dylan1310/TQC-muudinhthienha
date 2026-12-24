@@ -8,7 +8,7 @@
 - Cẩm nang Kim Hạo, Google Sheet `1op4Z6crMwNucjKk2oYS93L4JZQYp1fPyx4HEkJcBYhE` (src `kh`, 593 đội). Đọc từng tab bằng
   `https://docs.google.com/spreadsheets/d/ID/gviz/tq?tqx=out:csv&headers=0&gid=GID`.
 - MDTH Wiki https://wikimdth2.netlify.app/ (src `wiki`): tỉ lệ phát động, mô tả chiến pháp, Kim Thư từng tướng.
-- Bảng tổng hợp thao lược của người dùng `sources/thao_luoc.csv` (src `xlsx`, gộp từ xlsx 2 sheet): nguồn chính cho hiệu ứng thao lược. Cột: Phẩm chất, Tên Hán Việt, Tên gốc, Tướng sở hữu (chỉ Vàng, ưu tiên hơn mọi suy đoán), Nhóm, Hiệu ứng, Ghi chú.
+- Bảng tổng hợp thao lược của người dùng `sources/thao_luoc.csv` (src `xlsx`, gộp từ xlsx 2 sheet): nguồn chính cho hiệu ứng thao lược. Cột: Phẩm chất, Tên Hán Việt, Tên gốc, Tướng sở hữu (chỉ Vàng, ưu tiên hơn mọi suy đoán), Nhóm, Hiệu ứng, Ghi chú. Tên tướng được quy về tên trong HC (`hname`, `HFIX` cho SP / bản Quần). Ghi chú "Thay cho X (...)" sẽ bỏ X khỏi thư viện. Khi sửa Hiệu ứng, nhớ sửa luôn hệ số mô phỏng `XM` trong `scripts/wiki_merge.py` (mod rỗng `{}` = chưa mô phỏng được).
 - Bài thao lược: jiaoyimao 191904, pp.cn 470452, tieba, Xiaomi, TapTap (dùng làm nguồn phụ / `alt`).
 - WEB tier (trong index.html): 52pk, Tencent News (S1), 18183 (S2 Ngô/Thục), 17173 (S2, S3).
 
@@ -27,7 +27,7 @@
 - Chiến pháp thay thế chọn theo combo với đồng đội (bestSub, cSyn).
 - localStorage: tqc-season, tqc-plans, tqc-theme, tqc-khdone, kho tướng/chiến pháp.
 
-- Mô phỏng trận (cnSIM, tương đối): 2 đội × 300 trận × 8 hiệp. Chiến pháp đọc từ mô tả (tỉ lệ lấy từ wiki, thiếu thì 40%), sát thương `10*hệ số*sqrt(binh/1e4)*(1+(công-thủ)/150)`, chỉ số gốc + 50 điểm, không sao đỏ/trang bị. Thua khi chủ tướng hoặc cả đội hết quân. "Đánh giá thao lược" bỏ từng quyển, đo điểm thắng mất đi trước 5 đối thủ và ảnh hưởng tới số lần kích chiêu đồng đội. Cột Mô phỏng ở Khắc chế và khối "Thao lược và đánh đổi" ở phân tích đội dùng cùng engine. Chiêu "⚠ chưa đọc được" không được tính.
+- Menu **Mô phỏng** (`#mo-phong`, renderMP; tab con Đấu 2 đội / Khắc chế / Thao lược / Cách tính, lưu ở sessionStorage `tqc-mp`). Khắc chế: đội A đấu 80 đội tier cao nhất mùa, 40 trận mỗi cặp. Mô phỏng trận (tương đối): 2 đội × 300 trận × 8 hiệp. Chiến pháp đọc từ mô tả (tỉ lệ lấy từ wiki, thiếu thì 40%), sát thương `10*hệ số*sqrt(binh/1e4)*(1+(công-thủ)/150)`, chỉ số gốc + 50 điểm, không sao đỏ/trang bị. Thua khi chủ tướng hoặc cả đội hết quân. "Đánh giá thao lược" bỏ từng quyển, đo điểm thắng mất đi trước 5 đối thủ và ảnh hưởng tới số lần kích chiêu đồng đội. Cột Mô phỏng ở Khắc chế và khối "Thao lược và đánh đổi" ở phân tích đội dùng cùng engine. Chiêu "⚠ chưa đọc được" không được tính.
 
 ## Thiết kế
 - Người dùng dùng chế độ tối: mọi màu qua biến `light-dark()`.

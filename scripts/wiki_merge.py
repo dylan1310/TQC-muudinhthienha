@@ -214,6 +214,15 @@ for t in TL:
 # Khóa nguồn vẫn là 'xlsx' để không đổi src trong data.json.
 import csv
 SRC['xlsx'] = 'Bảng tổng hợp thao lược của người dùng (sources/thao_luoc.csv, 12/2026)'
+HCN = {h['n'].lower(): h['n'] for h in D['HC']}
+HFIX = {'Gia Cát Lượng SP': 'SP Gia Cát Lượng', 'Chu Du SP': 'SP Chu Du', 'Tôn Kiên bản Quần': 'Tôn Kiên (Quần)'}
+
+
+def hname(h):
+    h = HFIX.get(h, h)
+    return HCN.get(h.lower(), h)  # tên theo HC (khác hoa/thường), tướng chưa có trong HC giữ nguyên
+
+
 XR = []
 for c in csv.DictReader(open(f'{ROOT}/sources/thao_luoc.csv', encoding='utf-8-sig')):
     if not c.get('Tên Hán Việt'):
@@ -221,7 +230,7 @@ for c in csv.DictReader(open(f'{ROOT}/sources/thao_luoc.csv', encoding='utf-8-si
     hero = re.sub(r'\s*\(.*\)\s*$', '', c.get('Tướng sở hữu') or '').strip()
     XR.append(dict(q=c['Phẩm chất'].strip(), n=c['Tên Hán Việt'].strip(), zh=c['Tên gốc'].strip(), grp=c['Nhóm'].strip(),
                    eff=c['Hiệu ứng'].strip(), note=c['Ghi chú'].strip(),
-                   hero={'Trâu thị': 'Trâu Thị'}.get(hero, hero)))  # tên theo HC
+                   hero=hname(hero)))
 
 # Mô phỏng: hệ số đọc từ cột Hiệu ứng. Khóa (phẩm, tên, bản). Ngoài các khóa ở đầu phần TL còn có:
 #  ph {p3|p4|odd|even|from4: {thuộc tính: x}} theo hiệp; fr / bk {...} khi bản thân ở hàng trước / sau
@@ -231,44 +240,43 @@ for c in csv.DictReader(open(f'{ROOT}/sources/thao_luoc.csv', encoding='utf-8-si
 #  aura [[ai, thuộc tính, x]] ai: topW topZ topC front1 back1 o2 (2 đồng đội) team ; teamRedAct
 #  r1St [trạng thái, 'all'|1]; turnSt [trạng thái, p]; actSt [trạng thái, p, 'all'?]; lowHeal [hệ số, giảm]; prepSkip p; noPurs
 XM = {
-    ('Vàng', 'Đông Quan Hán Ký'): {'dmgIfTop': ['Võ', .12]},
-    ('Vàng', 'Hậu Chủ'): {'dmgIfTop': ['Trí', .12]},
-    ('Vàng', 'Bá Vương Truyện'): {'cleanse': .5},
-    ('Vàng', 'Vô Cụ'): {'actSt': ['Sợ Hãi', .6]},
-    ('Vàng', 'Võ Nữ Truyện'): {'combo': .12},
-    ('Vàng', 'Công Cẩn Tín'): {'ownRateAdd': .20, 'heal': -.75, 'trade': 1},
+    ('Vàng', 'Đông Quan Hán Ký'): {'aura': [['team', 'red', .03]]},
+    ('Vàng', 'Hậu Chủ'): {'cleanse': 1},
+    ('Vàng', 'Bá Vương Truyện'): {'cleanse': .65},
+    ('Vàng', 'Vô Cụ'): {'actSt': ['Sợ Hãi', .4]},
+    ('Vàng', 'Võ Nữ Truyện'): {'dmg': .05, 'combo': .12},
+    ('Vàng', 'Công Cẩn Tín'): {'ownRateAdd': .15, 'heal': -.50, 'trade': 1},
     ('Vàng', 'Tương Tư Văn Phú'): {'aoeDeb': 1, 'heal': -.50, 'trade': 1},
     ('Vàng', 'Trị Quốc Luận'): {'red': .07, 'actSt': ['Cạn Lương', 1, 'all']},
     ('Vàng', 'Sơn Lâm Đoạt Ký'): {'redB': .05, 'leechB': .05},
     ('Vàng', 'Kiếp Thuật'): {'noPurs': 1, 'endNA': .3, 'trade': 1},
-    ('Vàng', 'Hỏa Kế'): {'turnSt': ['Hỏa Công', .6]},
+    ('Vàng', 'Hỏa Kế'): {},
     ('Vàng', 'Hổ Thần'): {'lowHeal': [2, .12]},
     ('Vàng', 'Khuyến Học'): {'redM': .06, 'ph': {'from4': {'s_z': 30}}},
     ('Vàng', 'Súc Lực'): {'ph': {'even': {'pursRate': .15}}},
-    ('Vàng', 'Võ Liệt'): {'dmgB': .06},
+    ('Vàng', 'Võ Liệt'): {'redB': .08},
     ('Vàng', 'Nghi Thành'): {'r1St': ['Lũ Lụt', 1], 'red': .03},
     ('Vàng', 'Nhân Nghĩa Luận'): {'teamHealIn': .08},
     ('Vàng', 'Vương Dự'): {'rate': .05},
-    ('Vàng', 'Thủy Sư'): {'dmgB': .04, 'onHitSt': ['Lũ Lụt', .5]},
     ('Vàng', 'Tân Đình Hầu Đao Minh'): {'ownRate': 1.0, 'ownCoef': .65, 'stAbs': {'Kinh Sợ': .12}, 'trade': 1},
-    ('Vàng', 'Xuất Sư Biểu'): {'ph': {'odd': {'leechM': .06}, 'even': {'healIn': .09}}},
+    ('Vàng', 'Xuất Sư Biểu'): {'aura': [['team', 'dmg', .04], ['team', 'red', .04]]},
     ('Vàng', 'Trượng Kiếm Hành'): {'z2w': .25, 'dmgB': .10},
     ('Vàng', 'Văn Công'): {'ownCoef': 1.10},
     ('Vàng', 'Cung Thuật'): {'pursRate': .20, 'pursDmg': .20},
     ('Vàng', 'Thần Dũng'): {'dodge': .05, 'leechB': .05},
-    ('Vàng', 'Thiết Kỵ Lệnh'): {'ph': {'odd': {'crit': .12}}},
+    ('Vàng', 'Thiết Kỵ Lệnh'): {'crit': .06, 'critDmg': .10},
     ('Vàng', 'Mã Thuật'): {'critDmg': .15, 'trade': 1},
     ('Vàng', 'Long Ngâm'): {'r1St': ['Sợ Hãi', 'all']},
     ('Vàng', 'Trung Liệt'): {'st': {'Thống': 15}, 'ownStAdd': .20},
     ('Vàng', 'Mạnh Đức Tân Thư (quyển thượng)'): {'aura': [['team', 'dmgAct', .05]]},
-    ('Vàng', 'Mạnh Đức Tân Thư (quyển hạ)'): {'aura': [['topC', 'counter', .10], ['topW', 'naDmg', .10]]},
+    ('Vàng', 'Mạnh Đức Tân Thư (quyển hạ)'): {'aura': [['team', 'naDmg', .05]]},
     ('Vàng', 'Chứng Nam Quyển Tông'): {'pursRate': .05, 'pursDmg': .12},
     ('Vàng', 'Chiến Thư'): {'ph': {'p3': {'crit': .15}}},
     ('Vàng', 'Chiết Võ'): {'st': {'Võ': 10}, 'counterDmg': .20},
-    ('Vàng', 'Ngự Chiến'): {'pierce': .07, 'counterDmg': .10},
+    ('Vàng', 'Ngự Chiến'): {'counter': .10},
     ('Vàng', 'Thập Thắng Luận'): {'redAct': .12},
     ('Vàng', 'Trì Quân'): {'red': .08},
-    ('Vàng', 'Phục Hán'): {'teamM': .06},
+    ('Vàng', 'Phục Hán'): {'aura': [['topZ', 'mcrit', .06]]},
     ('Vàng', 'Cơ Biến'): {'st': {'Võ': 15}, 'rate': .03},
     ('Vàng', 'Tế Hà Luận'): {'aura': [['o2', 'pierce', .06], ['o2', 'insight', .06]]},
     ('Vàng', 'Phá Quân'): {'dmgAct': .06, 'pierce': .06},
@@ -280,16 +288,40 @@ XM = {
     ('Vàng', 'Khiếu Trận'): {'redB': .07, 'r2Duel': 1},
     ('Vàng', 'Vô Song'): {'redB': .05, 'counter': .20},
     ('Vàng', 'Hồ Già Thập Bát Phách'): {'ownRateAdd': .10, 'heal': -.20, 'trade': 1},
-    ('Vàng', 'Tí Hộ'): {'shield': 2, 'st': {'Thống': 12}},
-    ('Vàng', 'Thái Bình Đạo Pháp', 1): {'mcrit': .12},
+    ('Vàng', 'Tí Hộ'): {'shield': 2, 'aura': [['o2', 'leechB', .06], ['o2', 'leechM', .06]]},
+    ('Vàng', 'Thái Bình Đạo Pháp', 1): {'mcrit': .10, 'dmgM': .10},
     ('Vàng', 'Thái Bình Đạo Pháp', 2): {'dodge': .08},
     ('Vàng', 'Võ Thượng'): {'pursDmg': .10, 'pierce': .06, 'aura': [['topW', 'pursDmg', .10], ['topW', 'pierce', .06]]},
     ('Vàng', 'Võ Hạ'): {'red': .05},
     ('Vàng', 'Thanh Nang Kinh'): {'aura': [['team', 'dmg', .03]]},
     ('Vàng', 'Ngũ Cầm Hí'): {'aura': [['team', 'red', .03]]},
     ('Vàng', 'Tương Liên'): {'aura': [['topW', 'pierce', .09]]},
-    ('Vàng', 'Họa Thủy'): {'ownCoef': .5, 'aura': [['topW', 'combo', .30]], 'trade': 1},
+    ('Vàng', 'Họa Thủy'): {'aura': [['topW', 'combo', .30]]},
     ('Vàng', 'Vương Thần'): {'st': {'Thống': 30}},
+    ('Vàng', 'Quốc Chí Hán Thư'): {'aura': [['o2', 'dmg', .06]]},
+    ('Vàng', 'Ngạo Thượng'): {'dmg': .05},
+    ('Vàng', 'Phi Tướng'): {'ownRateAdd': .25, 'noPurs': 1, 'trade': 1},
+    ('Vàng', 'Lệ Huyền'): {'pursRate': .05, 'pursDmg': .05},
+    ('Vàng', 'Long Trung Đối'): {'fr': {'red': .12}},
+    ('Vàng', 'Giải Vây'): {'red': .05},
+    ('Vàng', 'Trí Diễm'): {'dmgM': .06},
+    ('Vàng', 'Quyền Lược'): {'ownRateAdd': .10},
+    ('Vàng', 'Phần Doanh'): {'leechM': .05},
+    ('Vàng', 'Luận Võ'): {'aura': [['topW', 'dmg', .06]]},
+    ('Vàng', 'Văn Thao'): {'aura': [['team', 'redB', .05]]},
+    ('Vàng', 'Đại Lược'): {'red': .05},
+    ('Vàng', 'Đồng Đăng'): {'redM': .06},
+    ('Vàng', 'Hán Nữ Truyện'): {'dodge': .14},
+    ('Vàng', 'Bất Khuất'): {'redB': .06},
+    ('Vàng', 'Thư Tá'): {'pursRate': .07},
+    ('Vàng', 'Hổ Uy'): {'r1St': ['Sợ Hãi', 'all']},
+    ('Vàng', 'Liên Tập'): {'aura': [['team', 'combo', .08]]},
+    ('Vàng', 'Sóc Huyết Thư'): {'fr': {'red': .05}},
+    ('Vàng', 'Bảo Nam Cảnh Thư'): {'fr': {'red': .05}},
+    ('Vàng', 'Hỏa Duệ Tuyệt Nhận'): {'vsDeb': .06},
+    ('Vàng', 'Thảo Nghịch Toàn Thư'): {'dmgB': .07},
+    ('Vàng', 'Vu Y Cổ Quyển'): {'red': .05},
+    ('Vàng', 'Lưu Tinh Chùy Phổ'): {'pursRate': .05},
     ('Tím', 'Vương Đạo'): {'dmg': .05},
     ('Tím', 'Thời Lợi'): {'vsDeb': .08},
     ('Tím', 'Huyền Cơ'): {'bk': {'dmg': .06}},
@@ -375,19 +407,22 @@ XM = {
 # Số gần đúng (hiệu ứng cộng dồn hoặc có điều kiện được quy về trung bình 8 hiệp)
 APPROX = {'Cửu Chiến', 'Tập Khí', 'Tuyệt Đạo', 'Lâm Dũng', 'Lâm Thời', 'Phân Trị', 'Địch Mưu', 'Hậu Cơ', 'Mạn Chiến', 'Mạn Đấu',
           'Cộng Địch', 'Đắc Thế', 'Chiết Phong', 'Vạn Toàn', 'Vương Dự', 'Trượng Kiếm Hành', 'Cung Thuật', 'Thái Bình Đạo Pháp',
-          'Võ Hạ', 'Thanh Nang Kinh', 'Ngũ Cầm Hí', 'Nghi Thành', 'Bá Vương Truyện', 'Lạc Thần Phú (quyển thượng)', 'Lạc Thần Phú (quyển hạ)'}
+          'Võ Hạ', 'Thanh Nang Kinh', 'Ngũ Cầm Hí', 'Nghi Thành', 'Bá Vương Truyện', 'Lạc Thần Phú (quyển thượng)', 'Lạc Thần Phú (quyển hạ)',
+          'Đông Quan Hán Ký', 'Hậu Chủ', 'Võ Liệt', 'Quốc Chí Hán Thư', 'Xuất Sư Biểu', 'Mạnh Đức Tân Thư (quyển hạ)', 'Ngự Chiến',
+          'Ngạo Thượng', 'Lệ Huyền', 'Luận Võ', 'Văn Thao', 'Hỏa Duệ Tuyệt Nhận', 'Vô Cụ', 'Giải Vây'}
 # Tên/chữ Hán lệch giữa bảng và dữ liệu cũ
 XALIAS = {'证南卷宗': '征南卷宗', '马术': '骑术'}
 # Chỗ bảng xlsx khác nguồn cũ (giữ ghi chú cho người đọc)
 XCONF = {
-    'Đông Quan Hán Ký': 'Nguồn pp ghi +10%; bảng ghi +12%.',
-    'Hậu Chủ': 'Nguồn pp ghi +11%; bảng ghi +12%.',
-    'Vô Cụ': 'Nguồn pp ghi 55%; bảng ghi 60%.',
-    'Công Cẩn Tín': 'Nguồn pp ghi +35% tỉ lệ / −30% hồi / Suy Yếu ×0,5; bảng (khớp jym) ghi +20% / −75%.',
-    'Thiết Kỵ Lệnh': 'Nguồn pp ghi +10% tỉ lệ phát động hiệp lẻ; bảng ghi +12% Hội Tâm hiệp lẻ.',
+    'Đông Quan Hán Ký': 'Nguồn pp/jym ghi bản cũ (võ lực cao nhất đội: +10–12% sát thương); bảng dùng bản cập nhật 11/09/2024.',
+    'Hậu Chủ': 'Nguồn pp/jym ghi bản cũ (trí lực cao nhất đội: +11–12% sát thương); bảng dùng bản cập nhật 31/07/2024.',
+    'Vô Cụ': 'Nguồn pp ghi 55%, bản trước 60% hiệp lẻ; bảng dùng bản cập nhật 24/12/2025 (40%, mọi hiệp).',
+    'Công Cẩn Tín': 'Nguồn pp ghi +35% / −30% hồi, bản trước +20% / −75%; bảng dùng bản cập nhật 04/02/2026 (+15% / −50%).',
+    'Thiết Kỵ Lệnh': 'Nguồn pp ghi +10% tỉ lệ phát động hiệp lẻ, bản trước +12% Hội Tâm hiệp lẻ; bảng dùng bản cập nhật 31/07/2024.',
     'Thập Thắng Luận': 'Nguồn pp mô tả giải bất lợi 60%; bảng (khớp jym) ghi −12% sát thương chủ động/truy kích.',
     'Nhân Nghĩa Luận': 'Nguồn pp ghi +9% hồi nhận; bảng ghi +8% hồi nhận, −3% sát thương nhận.',
-    'Họa Thủy': 'Nguồn pp ghi −50% sát thương chuẩn từ chiến pháp; bảng ghi Bế Nguyệt −50% sát thương.',
+    'Họa Thủy': 'Bản cũ có Bế Nguyệt −50% sát thương; bảng cập nhật 24/06/2025 đã bỏ phần trừ này.',
+    'Hỏa Kế': 'Bản cũ: 60% đặt Hỏa Công mỗi hiệp. Bản mới (Chế Thắng) chưa mô phỏng được.',
 }
 
 
@@ -475,13 +510,21 @@ for r in XR:
         r['note'] = (r['note'] + ' ' if r['note'] else '') + 'Chưa rõ tướng sở hữu.'
     nt = [x for x in [t.get('note', '') if t.get('note') != 'Chưa có số liệu hiệu ứng.' and r['n'] not in XCONF else '', XCONF.get(r['n'], ''), r['note']] if x]
     if m is not None:
-        t['m'] = m
-        if r['n'] in APPROX:
+        if m:
+            t['m'] = m
+        else:
+            t.pop('m', None)
+        if m and r['n'] in APPROX:
             nt.append('Mô phỏng dùng số gần đúng (hiệu ứng cộng dồn/có điều kiện quy về trung bình).')
     t['note'] = ' '.join(dict.fromkeys(nt))
     if not t['note']:
         t.pop('note')
     t['ok'] = 1 if len(set(t['src']) - {'wiki'}) > 1 else 0
+
+# Thao lược đã bị thay (Ghi chú "Thay cho X (...)"): bỏ khỏi thư viện
+GONE = {re.sub(r'\s*\(.*', '', g).strip() for r in XR for g in re.findall(r'Thay cho ([^()]+)\(', r['note'])}
+TL = [t for t in TL if not (t['kind'] == R and t['n'] in GONE and 'xlsx' not in t.get('src', []))]
+print('  bỏ (đã bị thay):', sorted(GONE))
 
 # Recommended heroes for generic books: who carries them in team data
 use = {}
