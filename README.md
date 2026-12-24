@@ -20,8 +20,10 @@ cd site && python3 -m http.server 8766
   - `sg.js`, `tr.py`, `s23.py` (+ `s23_desc.txt`): sgmdtx.com, bảng dịch Trung→Việt.
   - `unify.py`, `unify2.py`, `match.py`, `enrich.py`, `build.py`: gộp nguồn thành data.json.
   - `khparse.py`, `khdata.py`, `khguide.py`: cẩm nang Kim Hạo (Google Sheet) → L, DT, KHG.
+  - `wiki_merge.py`: gộp MDTH Wiki (tỉ lệ phát động, mô tả chiến pháp, Kim Thư) và bảng tổng hợp thao lược (`sources/thao_luoc.csv`) vào SC/HC/TL của data.json. Chạy lại được nhiều lần.
   - `*.js`: các khối JS đã chèn vào index.html (combo, kế hoạch, cẩm nang...), giữ để tham khảo.
 - `sources/raw/` — dữ liệu gốc đã tải: `kh/` (CSV từng tab sheet Kim Hạo), `lubo/`, `lubo2/`, `sg/`.
 - `sources/parsed/` — dữ liệu trung gian (JSON).
+- `sources/thao_luoc.csv` — bảng tổng hợp thao lược (Vàng + Tím, UTF-8). Sửa file này rồi chạy `python3 scripts/wiki_merge.py` để cập nhật data.json.
 - `tools-cdp/cdp.mjs` — chụp màn hình bằng Chrome DevTools: `node cdp.mjs URL W H out.png "jsExpr" [mobile=1]`, thêm `DARK=1` để chụp chế độ tối.
 - `docs/NOTES.md` — ghi chú thiết kế, nguồn, quy ước.

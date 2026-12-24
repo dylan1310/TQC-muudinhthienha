@@ -7,6 +7,9 @@
 - sgmdtx.com/zhenfa: JSON nhúng trong chunk Next.js, tiếng Trung đã dịch (src `sg`); /wj/<tên> chỉ số tướng, /zf/<tên> mô tả chiến pháp.
 - Cẩm nang Kim Hạo, Google Sheet `1op4Z6crMwNucjKk2oYS93L4JZQYp1fPyx4HEkJcBYhE` (src `kh`, 593 đội). Đọc từng tab bằng
   `https://docs.google.com/spreadsheets/d/ID/gviz/tq?tqx=out:csv&headers=0&gid=GID`.
+- MDTH Wiki https://wikimdth2.netlify.app/ (src `wiki`): tỉ lệ phát động, mô tả chiến pháp, Kim Thư từng tướng.
+- Bảng tổng hợp thao lược của người dùng `sources/thao_luoc.csv` (src `xlsx`, gộp từ xlsx 2 sheet): nguồn chính cho hiệu ứng thao lược. Cột: Phẩm chất, Tên Hán Việt, Tên gốc, Tướng sở hữu (chỉ Vàng, ưu tiên hơn mọi suy đoán), Nhóm, Hiệu ứng, Ghi chú.
+- Bài thao lược: jiaoyimao 191904, pp.cn 470452, tieba, Xiaomi, TapTap (dùng làm nguồn phụ / `alt`).
 - WEB tier (trong index.html): 52pk, Tencent News (S1), 18183 (S2 Ngô/Thục), 17173 (S2, S3).
 
 ## Quy ước dữ liệu (data.json)
@@ -14,6 +17,7 @@
 - `fc` chỉ dùng 6 trận bản Việt: Hàng Ngang, Cánh Cung, Cánh Nhạn, Vuông Tròn, Mũi Dùi, Vảy Cá.
   Quy đổi: Hình Quạt/Cơ Hình → Cánh Cung; Hình Chóp/Trùy Hình → Mũi Dùi; Chữ Nhất/Nhất Tự → Hàng Ngang; Nhạn Hành/Nhạn Hình → Cánh Nhạn; Ngư Lân → Vảy Cá; Phương Viên → Vuông Tròn. Yển Nguyệt, Hình Móc giữ tên, không dùng để gợi ý.
 - Mùa `ss`: 1/2/3, W1–W4 (quốc tế), CN-S4a…CN-S19 (bản Trung), VN-CD, VN-TT (Vương Nghiệp).
+- `TL` thao lược: {n, zh, en, kind (Riêng (Kim Thư)/Thường), q, grp, eff[], alt[], stat, cond, tgt, heroes, ver, src[], ok, note, m}. `ok`=1 khi ≥2 nguồn ngoài wiki khớp. `m` = hệ số cho mô phỏng (dmg/red/rate/ph/aura/r1St/...; xem TLM trong index.html). Trùng tên thì bản Thường thắng trong TLI.
 - `FAC` phe, `HC`/`SC` catalog tướng/chiến pháp, `BD` duyên, `DT` 5 đội đồng thời, `KHG` cẩm nang khai hoang.
 
 ## Logic chính (index.html)
@@ -22,6 +26,8 @@
 - Kế hoạch (autoPlan): tìm bộ 5 đội không trùng tướng, ưu tiên đủ đội rồi tổng tier tốt nhất; thay tướng thiếu bằng tướng cùng phe/binh chủng (phạt 0,5 bậc).
 - Chiến pháp thay thế chọn theo combo với đồng đội (bestSub, cSyn).
 - localStorage: tqc-season, tqc-plans, tqc-theme, tqc-khdone, kho tướng/chiến pháp.
+
+- Mô phỏng trận (cnSIM, tương đối): 2 đội × 300 trận × 8 hiệp. Chiến pháp đọc từ mô tả (tỉ lệ lấy từ wiki, thiếu thì 40%), sát thương `10*hệ số*sqrt(binh/1e4)*(1+(công-thủ)/150)`, chỉ số gốc + 50 điểm, không sao đỏ/trang bị. Thua khi chủ tướng hoặc cả đội hết quân. "Đánh giá thao lược" bỏ từng quyển, đo điểm thắng mất đi trước 5 đối thủ và ảnh hưởng tới số lần kích chiêu đồng đội. Cột Mô phỏng ở Khắc chế và khối "Thao lược và đánh đổi" ở phân tích đội dùng cùng engine. Chiêu "⚠ chưa đọc được" không được tính.
 
 ## Thiết kế
 - Người dùng dùng chế độ tối: mọi màu qua biến `light-dark()`.
