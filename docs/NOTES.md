@@ -25,7 +25,9 @@
 - Tier là trọng số cao nhất (yêu cầu người dùng); đội 1 = tier cao nhất.
 - Kế hoạch (autoPlan): tìm bộ 5 đội không trùng tướng, ưu tiên đủ đội rồi tổng tier tốt nhất; thay tướng thiếu bằng tướng cùng phe/binh chủng (phạt 0,5 bậc).
 - Chiến pháp thay thế chọn theo combo với đồng đội (bestSub, cSyn).
-- localStorage: tqc-season, tqc-plans, tqc-theme, tqc-khdone, kho tướng/chiến pháp.
+- localStorage: dùng chung `tqc-season`, `tqc-theme`, `tqc-view`; danh sách hồ sơ ở `tqc-profiles`; dữ liệu theo hồ sơ (kho tướng/chiến pháp, kế hoạch, khdone) ở `tqc:p:<id>:*` (key cũ `tqc-*` được chuyển vào hồ sơ đầu tiên). Link chia sẻ kho: `#p=<deflate base64url>`. Deep link: `#doi/<id>`, `#tuong/<tên>`.
+- Dữ liệu: `python3 scripts/normalize.py` (chuẩn hoá tier, tách "( chọn N trong M)" ra trường `pick`, bổ sung FAC; chạy lại không đổi gì) rồi `python3 scripts/validate.py [-v]` (lỗi cứng làm CI fail; trùng đội, chiêu/tướng thiếu chỉ cảnh báo). CI Pages chạy validate trước khi deploy.
+- Kiểm định mô phỏng: `node scripts/sim_corr.mjs --url http://localhost:8000/ --season 1 --n 60 --games 30 [--rows]` (mở trang với `?simcorr=1`, đấu vòng tròn các đội tier cao, in Spearman tier ↔ tỉ lệ thắng). S1 hiện ~0.25: còn yếu, chưa làm ma trận khắc chế.
 
 - Menu **Mô phỏng** (`#mo-phong`, renderMP; tab con Đấu 2 đội / Khắc chế / Thao lược / Cách tính, lưu ở sessionStorage `tqc-mp`). Khắc chế: đội A đấu 80 đội tier cao nhất mùa, 40 trận mỗi cặp. Mô phỏng trận (tương đối): 2 đội × 300 trận × 8 hiệp. Chiến pháp đọc từ mô tả (tỉ lệ lấy từ wiki, thiếu thì 40%), sát thương `10*hệ số*sqrt(binh/1e4)*(1+(công-thủ)/150)`, chỉ số gốc + 50 điểm, không sao đỏ/trang bị. Thua khi chủ tướng hoặc cả đội hết quân. "Đánh giá thao lược" bỏ từng quyển, đo điểm thắng mất đi trước 5 đối thủ và ảnh hưởng tới số lần kích chiêu đồng đội. Cột Mô phỏng ở Khắc chế và khối "Thao lược và đánh đổi" ở phân tích đội dùng cùng engine. Chiêu "⚠ chưa đọc được" không được tính.
 
