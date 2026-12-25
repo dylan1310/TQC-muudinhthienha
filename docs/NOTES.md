@@ -36,5 +36,5 @@
 - Phong cách Tam Quốc (giấy, sơn mài, ấn 謀定). Không cuộn ngang ở 400px, nút ≥44px.
 - Giao diện tiếng Việt.
 
-## Kho của người dùng (21/12/2026)
-20 tướng: Ngô Đại Kiều, Tiểu Kiều, Chu Du, Tôn Sách, Từ Thịnh, Hoàng Cái, Lữ Mông, Thái Sử Từ; Thục Lưu Bị, Trương Phi, Hoàng Nguyệt Anh, Hoàng Trung; Ngụy Quách Gia, Tuân Úc, Vu Cấm, Hạ Hầu Uyên; Quần Đổng Trác, Thái Văn Cơ, Trương Lương, Nhan Lương. (38 chiến pháp: xem `site/index.html` phần kho mặc định.)
+## Kho mẫu (giả lập, dùng cho nút "Nạp kho mẫu")
+20 tướng: Ngụy Nhạc Tiến, Chân Lạc, Tào Tháo, Điển Vi, Trương Liêu, Vương Song; Thục Bàng Thống, Từ Thứ, Mã Siêu, SP Gia Cát Lượng, Mã Vân Lộc, Khương Duy; Ngô Cam Ninh, Chu Thái; Quần Viên Thiệu, Lữ Bố, Điền Phong, Mã Đằng, Công Tôn Toản, Trần Cung. 38 chiến pháp: xem `SEEDS` trong `site/index.html`. Kho này chọn tự động để ghép đủ nhiều đội trong thư viện, không phải kho của ai.
