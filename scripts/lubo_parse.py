@@ -1,6 +1,7 @@
+import os as _os;HERE=_os.path.dirname(_os.path.abspath(__file__));SITE=_os.path.join(HERE,'..','site');WORK=_os.environ.get('TQC_WORK','/tmp')  # repo-relative site, scratch dir from $TQC_WORK
 import re,html,json
 T=lambda s:html.unescape(re.sub(r'<!-- -->','',re.sub(r'<[^>]+>','',s))).strip()
-h=open('/tmp/dl/lubo/heroes.html',encoding='utf-8').read()
+h=open(f'{WORK}/dl/lubo/heroes.html',encoding='utf-8').read()
 heroes=[]
 for li in re.findall(r'<li class="hero-card">(.*?)</li>',h,re.S):
     name=T(re.search(r'<p class="font-display leading-tight[^"]*">(.*?)</p>',li).group(1))
@@ -12,7 +13,7 @@ for li in re.findall(r'<li class="hero-card">(.*?)</li>',h,re.S):
     n=re.search(r'(\d+) đội</span>',li)
     tags=[T(x) for x in re.findall(r'<span class="chip[^"]*">(.*?)</span>',li)]
     heroes.append(dict(n=name,zh=zh,fac=fac,troop=tr,own=T(own.group(1)) if own else '',ownType=T(own.group(2)).strip('· ') if own else '',ownDesc=T(own.group(3)) if own else '',carry=T(carry.group(1)).split(' · ') if carry else [],cnt=int(n.group(1)) if n else 0))
-s=open('/tmp/dl/lubo/skills.html',encoding='utf-8').read()
+s=open(f'{WORK}/dl/lubo/skills.html',encoding='utf-8').read()
 skills=[]
 for li in re.findall(r'<li>(<a[^>]*href="/games/three-kingdoms-battle-for-the-world/skills/.*?)</li>',s,re.S):
     name=T(re.search(r'<p class="font-display[^"]*"[^>]*>(.*?)</p>',li).group(1))
@@ -28,4 +29,4 @@ print(len(heroes),len(skills))
 print(heroes[0]);print(skills[0]);print(sum(x['vn'] for x in skills))
 from collections import Counter
 print(Counter(x['fac'] for x in heroes),Counter(x['troop'] for x in heroes))
-json.dump(dict(heroes=heroes,skills=skills),open('/tmp/work/lubo_cat.json','w',encoding='utf-8'),ensure_ascii=False)
+json.dump(dict(heroes=heroes,skills=skills),open(f'{WORK}/work/lubo_cat.json','w',encoding='utf-8'),ensure_ascii=False)

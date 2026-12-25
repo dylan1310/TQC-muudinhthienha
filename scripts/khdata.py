@@ -1,5 +1,6 @@
+import os as _os;HERE=_os.path.dirname(_os.path.abspath(__file__));SITE=_os.path.join(HERE,'..','site');WORK=_os.environ.get('TQC_WORK','/tmp')  # repo-relative site, scratch dir from $TQC_WORK
 import json,re,csv
-T=json.load(open('/tmp/kh/teams.json'));D=json.load(open('/home/user/tqc-site/data.json'))
+T=json.load(open(f'{WORK}/kh/teams.json'));D=json.load(open(f'{SITE}/data.json'))
 AL={'Công Kỳ Bất Bị':'Tập Kích Bất Ngờ','Vịnh Ca Thưởng Tửu':'Uống Rượu Ca Hát','Trù Hoạch':'Bày Mưu Tính Kế','Vạn Phu Mạc Đương':'Dũng Cảm Vô Song','Thúc Thủ Vô Sách':'Bó Tay Bất Lực','Khéo Dùng Thiên Tai':'Khéo Lập Thiên Tai','Phá Quân Tập Địch':'Phá Quân Đánh Địch','Phong Quyển':'Gió Cuốn Mây Tàn','Phất Cờ Khởi Nghĩa':'Dựng Cờ Khởi Nghĩa','Kế Tập':'Mưu Đánh Kho Lương','Như Gió Xuân':'Như Tắm Gió Xuân','Kim Thành':'Kim Thành Thang Trì'}
 def fixsk(v):
     v=v.replace('\n',' / ')
@@ -31,7 +32,7 @@ for t in T:
     NEW.append(dict(id=f'KH-{code}-{t["no"]:02d}',src='kh',name=t['name'],tier=tier,form=t['form'],purpose='',ss=[ss],grp=t['group'],heroes=hs,note=(('['+tag+'] ') if tag else '')+t['note'].strip(),sub=t.get('sub',''),tv=tv(tier),fc=fc(t['form'])))
 D['L']=[x for x in D['L'] if x['src']!='kh']+NEW
 # dong thoi
-R=list(csv.reader(open('/tmp/dl/kh/dongthoi.csv',encoding='utf-8')))
+R=list(csv.reader(open(f'{WORK}/dl/kh/dongthoi.csv',encoding='utf-8')))
 DT=[];cur=None
 for r in R:
     r=[c.strip() for c in r]
@@ -44,7 +45,7 @@ for r in R:
     elif r[0] in('Chiến pháp 1','Chiến pháp 2') and cur:
         for i in range(3): cur['sk'][i].append(fixsk(r[2+i]))
 D['DT']=DT
-json.dump(D,open('/home/user/tqc-site/data.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+json.dump(D,open(f'{SITE}/data.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 from collections import Counter
 print(len(NEW),len(DT),[len(p['teams']) for p in DT]);print(Counter(x['ss'][0] for x in NEW))
 print(Counter(x['fc'] for x in NEW))

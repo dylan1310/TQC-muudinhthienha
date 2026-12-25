@@ -1,7 +1,8 @@
+import os as _os;HERE=_os.path.dirname(_os.path.abspath(__file__));SITE=_os.path.join(HERE,'..','site');WORK=_os.environ.get('TQC_WORK','/tmp')  # repo-relative site, scratch dir from $TQC_WORK
 import re,html,json,glob
 T=lambda s:html.unescape(re.sub(r'<!-- -->','',re.sub(r'<[^>]+>','',s))).strip()
 out=[]
-for f in sorted(glob.glob('/tmp/dl/lubo2/S*_*.html')):
+for f in sorted(glob.glob(f'{WORK}/dl/lubo2/S*_*.html')):
     t=open(f,encoding='utf-8').read()
     for c in t.split('<li class="card p-4">')[1:]:
         m=re.search(r'lineups/(LU-\d+)">(.*?)</a>',c)
@@ -19,4 +20,4 @@ from collections import Counter
 print(Counter(c for o in out for c in o['chips']).most_common(40))
 print(Counter(len(o['heroes']) for o in out), Counter(len(h['sk']) for o in out for h in o['heroes']))
 print(out[0])
-json.dump(out,open('/tmp/work/lubo23.json','w',encoding='utf-8'),ensure_ascii=False)
+json.dump(out,open(f'{WORK}/work/lubo23.json','w',encoding='utf-8'),ensure_ascii=False)

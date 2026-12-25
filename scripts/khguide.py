@@ -1,7 +1,8 @@
+import os as _os;HERE=_os.path.dirname(_os.path.abspath(__file__));SITE=_os.path.join(HERE,'..','site');WORK=_os.environ.get('TQC_WORK','/tmp')  # repo-relative site, scratch dir from $TQC_WORK
 import csv,json
 def rows(f):
     out=[]
-    for r in csv.reader(open(f'/tmp/dl/kh/{f}.csv',encoding='utf-8')):
+    for r in csv.reader(open(f'{WORK}/dl/kh/{f}.csv',encoding='utf-8')):
         r=[c.strip() for c in r if c.strip()]
         if r: out.append(r)
     return out
@@ -31,6 +32,6 @@ for r in Q[1:]:
         cur=dict(pos=r[0],team=r[1],h=r[2:5],sk=[]);tt.append(cur)
     elif r[0].startswith('Chiến pháp') and cur: cur['sk'].append(r[2:5])
 G['trthuong']=tt
-json.dump(G,open('/tmp/kh/guide.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
+json.dump(G,open(f'{WORK}/kh/guide.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
 print({k:len(v) for k,v in G.items()})
 print(G['moc1'][:2],G['theomua'][0],G['dienvo'],G['qt_map'][0])

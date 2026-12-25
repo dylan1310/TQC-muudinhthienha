@@ -1,13 +1,14 @@
+import os as _os;HERE=_os.path.dirname(_os.path.abspath(__file__));SITE=_os.path.join(HERE,'..','site');WORK=_os.environ.get('TQC_WORK','/tmp')  # repo-relative site, scratch dir from $TQC_WORK
 import json,re,sys
-sys.path.insert(0,'/tmp/scripts')
+sys.path.insert(0,HERE)
 from tr import *
 import json as _j
-_c=_j.load(open('/tmp/work/lubo_cat.json'))
+_c=_j.load(open(f'{WORK}/work/lubo_cat.json'))
 SK.update({x['zh']:x['n'] for x in _c['skills'] if x['zh']})
 OWNZ={}
 H.update({x['zh']:x['n'] for x in _c['heroes'] if x['zh'] and x['zh'] in H})
-raw=json.load(open('/tmp/work/raw.json'))
-sg=json.load(open('/tmp/work/sg.json'))
+raw=json.load(open(f'{WORK}/work/raw.json'))
+sg=json.load(open(f'{WORK}/work/sg.json'))
 AL={'Lã Bố':'Lữ Bố','Chân Cơ':'Chân Lạc','Tiêu Kiều':'Tiểu Kiều'}
 def hn(n):
     n=re.sub(r'\(.*?\)','',n).strip(); return AL.get(n,n)
@@ -62,7 +63,7 @@ for i,x in enumerate(s1):
 print('missing',miss)
 for x in L:
     x['tv']=tv(x['tier']); x['fc']=fc(x['form'])
-json.dump(dict(L=L,FAC=FAC),open('/tmp/work/unified.json','w',encoding='utf-8'),ensure_ascii=False)
+json.dump(dict(L=L,FAC=FAC),open(f'{WORK}/work/unified.json','w',encoding='utf-8'),ensure_ascii=False)
 from collections import Counter
 print(len(L),Counter(x['src'] for x in L))
 print(sorted(Counter(h['n'] for x in L for h in x['heroes']).items(),key=lambda a:-a[1]))

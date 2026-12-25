@@ -16,7 +16,7 @@ function tagSk(desc){
  if(/Mục tiêu có hiệu ứng bất lợi|đang có trạng thái bất lợi/i.test(s))r.gen=true;
  return r;
 }
-const D=require('/home/user/tqc-site/data.json');
+const D=require(require('path').join(__dirname,'..','site','data.json'));
 const splitSk=s=>String(s).split(/\s*\/\s*/).map(x=>x.trim()).filter(Boolean);
 const tv=x=>{const n=(String(x.tier||'').match(/\d+(?:\.\d+)?/g)||[]).map(Number);return n.length?n.reduce((p,c)=>p+c,0)/n.length:null};
 const HC=Object.fromEntries(D.HC.map(h=>[h.n,h]));const SC=Object.fromEntries(D.SC.map(s=>[s.n,s]));

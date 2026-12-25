@@ -16,7 +16,7 @@ function tagSk(desc){
  if(/Mục tiêu có hiệu ứng bất lợi|đang có trạng thái bất lợi/i.test(s))r.gen=true;
  return r;
 }
-const d=require('/home/user/tqc-site/data.json');
+const d=require(require('path').join(__dirname,'..','site','data.json'));
 const mysk=new Set(process.argv[2]?[]:[]);
 const items=[];
 for(const s of d.SC)items.push({n:s.n,d:s.d,t:s.t,tg:tagSk(s.d)});

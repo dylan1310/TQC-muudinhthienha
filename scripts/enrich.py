@@ -1,5 +1,6 @@
+import os as _os;HERE=_os.path.dirname(_os.path.abspath(__file__));SITE=_os.path.join(HERE,'..','site');WORK=_os.environ.get('TQC_WORK','/tmp')  # repo-relative site, scratch dir from $TQC_WORK
 import json,re,collections,unicodedata
-P='/home/user/tqc-site/data.json'
+P=f'{SITE}/data.json'
 d=json.load(open(P,encoding='utf-8'))
 N=lambda s:unicodedata.normalize('NFC',s)
 FIXZH={'Trương Giác':'张角','Pháp Chính':'法正','Tôn Kiên':'孙坚','Đổng Trác':'董卓','Trương Bảo':'张宝','Trương Lương':'张梁'}
@@ -7,7 +8,7 @@ for h in d['HC']:
     if not h['zh'] and h['n'] in FIXZH:h['zh']=FIXZH[h['n']]
 zh={h['zh']:h['n'] for h in d['HC'] if h['zh']}
 zh.update({'严颜':'Nghiêm Nhan','凌统':'Lăng Thống','吕玲绮':'Lữ Linh Khởi','吴国太':'Ngô Quốc Thái','周瑜2':'Chu Du (SP)','孙坚2':'Tôn Kiên (SP)','张昭':'Trương Chiêu','张曼成':'Trương Mạn Thành','张辽2':'Trương Liêu (SP)','曹真':'Tào Chân','沙摩柯':'Sa Ma Kha','潘璋':'Phan Chương','皇甫嵩2':'Hoàng Phủ Tung (SP)','董袭':'Đổng Tập','蒋钦':'Tưởng Khâm','蒋钦2':'Tưởng Khâm (SP)','诸葛亮2':'Gia Cát Lượng (SP)','陈武':'Trần Vũ','高顺':'Cao Thuận','黃忠':'Hoàng Trung','曹洪':'Tào Hồng','王平':'Vương Bình'})
-W={w['name']:w for w in json.load(open('/tmp/work/sgwj.json',encoding='utf-8'))}
+W={w['name']:w for w in json.load(open(f'{WORK}/work/sgwj.json',encoding='utf-8'))}
 ROLE={'兵刃':'Binh đao','谋略':'Mưu lược','辅助':'Phụ trợ','防御':'Phòng ngự','追击':'Truy kích','文武':'Văn võ (cả hai hệ)','治疗':'Hồi binh','前排':'Hàng trước','反击':'Phản kích','增伤':'Tăng sát thương','谋略追击':'Truy kích mưu lược','专属辅助':'Phụ trợ chuyên biệt'}
 def roles(tags):
     out=[];tier=None

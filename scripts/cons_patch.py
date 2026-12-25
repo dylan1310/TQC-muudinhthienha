@@ -1,10 +1,11 @@
-p='/home/user/tqc-site/index.html';s=open(p,encoding='utf-8').read()
+import os as _os;HERE=_os.path.dirname(_os.path.abspath(__file__));SITE=_os.path.join(HERE,'..','site');WORK=_os.environ.get('TQC_WORK','/tmp')  # repo-relative site, scratch dir from $TQC_WORK
+p=f'{SITE}/index.html';s=open(p,encoding='utf-8').read()
 def rep(a,b):
     global s
     assert s.count(a)==1,(a[:70],s.count(a));s=s.replace(a,b)
-tv=open('/tmp/scripts/tierval.js',encoding='utf-8').read().strip()
+tv=open(f'{HERE}/tierval.js',encoding='utf-8').read().strip()
 i=s.index("let BT=null;const tkey=");j=s.index("function autoPlan(){",i)
-cons=tv+"\n"+open('/tmp/scripts/cons.js',encoding='utf-8').read()
+cons=tv+"\n"+open(f'{HERE}/cons.js',encoding='utf-8').read()
 s=s[:i]+cons+s[j:]
 rep("const t=tt?.t||x.tier;return t?`<span title=\"Tier tốt nhất của bộ 3 này giữa các nguồn\" class=\"tier ${tcls(tt?.tv??x.tv)}\"","const t=tt?.t||x.tier;return t?`<span title=\"Tier đồng thuận giữa các nguồn: ${esc(tierWhy(tt))}\" class=\"tier ${tcls(tt?.tv??x.tv)}\"")
 a=s[s.index("${x.tier?`<span>Tier ${esc(x.tier)}${(x.ott||trioTier(x))"):]
