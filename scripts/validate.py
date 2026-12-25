@@ -80,7 +80,7 @@ def main():
     # warnings
     dup = collections.defaultdict(list)
     for x in L:
-        k = (x.get('src'), tuple(sorted(h['n'] for h in x['heroes'])),
+        k = (x.get('src'), tuple(sorted(h.get('n', '') for h in x['heroes'])),
              tuple(sorted(s for h in x['heroes'] for s in h.get('sk') or [])))
         dup[k].append(x['id'])
     for v in dup.values():
@@ -98,7 +98,7 @@ def main():
     for n, c in unk.most_common():
         warns['skill not in catalog SC'].append(f'{n} ({c})')
     hc = {h['n'] for h in D['HC']}
-    seen = collections.Counter(h['n'] for x in L for h in x['heroes'])
+    seen = collections.Counter(h.get('n', '') for x in L for h in x['heroes'])
     for n, c in seen.most_common():
         if n in WILD:
             continue

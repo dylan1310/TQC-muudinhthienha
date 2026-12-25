@@ -51,10 +51,13 @@ def main():
                 x['note'] = (pick + '. ' + note).strip()
             n_name += 1
     for n, f in FAC_ADD.items():
-        if n not in D['FAC'] and any(h['n'] == n for x in D['L'] for h in x['heroes']):
+        if n not in D['FAC'] and any(h.get('n') == n for x in D['L'] for h in x['heroes']):
             D['FAC'][n] = f
             n_fac += 1
-    json.dump(D, open(P, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    tmp = P + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(D, f, ensure_ascii=False, separators=(',', ':'))
+    os.replace(tmp, P)
     print(f'normalize: {n_tier} tier, {n_name} team names, {n_fac} FAC entries changed')
 
 

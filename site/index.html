@@ -1457,7 +1457,7 @@ function cnMB(){
 function cnTC(){const K=LALL.filter(x=>x.src==='kh');
  return `<div class="panel"><h3>Tra cứu đội hình mọi mùa</h3><p class="note">Tìm trong ${K.length} đội của cẩm nang Kim Hạo, gồm cả biến thể, ở mọi mùa và kịch bản. Gõ tên tướng, tên đội hoặc tên chiến pháp. Không cần gõ dấu.</p><input id="tcq" class="tcq" type="search" placeholder="Ví dụ: Quách Gia, Thương Tân Hỏa, Bóc Lột…" value="${E(TCQ)}" autocomplete="off"><div id="tcr">${tcRows(TCQ)}</div></div>`}
 document.addEventListener('input',e=>{if(e.target.id!=='tcq')return;TCQ=e.target.value;clearTimeout(cnTC.t);cnTC.t=setTimeout(()=>{$('tcr').innerHTML=tcRows(TCQ)},150)});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tco]');if(!b)return;const[ss,h]=b.dataset.tco.split('|');$('season').value=ss;setSeason(ss);location.hash='doi-hinh';const q=$('q');if(q){q.value=h;q.dispatchEvent(new Event('input'))}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tco]');if(!b)return;const[ss,h]=b.dataset.tco.split('|');$('season').value=ss;setSeason(ss);location.hash='doi-hinh';$('fHave').value='all';$('fTier').value='9';$('fPur').value='';Object.keys(SRC).forEach(k=>src.add(k));renderSrc();const q=$('q');if(q){q.value=h;q.dispatchEvent(new Event('input'))}});
 const tBase=t=>/Cung|Nỏ/.test(t)?'Cung':/Thuẫn|Khiên/.test(t)?'Khiên':/Thương|Mâu|Giáo/.test(t)?'Thương':/Kỵ/.test(t)?'Kỵ':'';
 const tLbl=t=>{t=String(t).split(/[·\/]/)[0].replace(/\*$/,'').trim();const b=tBase(t);return b&&b!==t?`${t} (${b})`:t};
 function metaEx(){const EX=[['KH-S2-14','3 Cung Binh → +5% sát thương gây ra','Tiểu Kiều và Tôn Thượng Hương cùng phe Ngô nên còn đạt mốc +5% mọi thuộc tính. Cẩn thận khi gặp Khiên Binh.'],['KH-S2-15','3 tướng Thục → +10% mọi thuộc tính','Ba tướng cùng phe nhưng khác binh chủng: đạt mốc 3 tướng cùng phe, không có cặp cùng binh chủng.']];
@@ -1685,10 +1685,12 @@ function altHtml(i){
  ${isNew?'':`<div class="pag"><h5>Mượn tướng từ đội khác <span class="note">${B.length} bộ</span></h5>${B.length?`<div class="pal">${more(B,5,fb)}</div>`:'<p class="note">Không có bộ nào chỉ cần mượn tướng của một đội.</p>'}</div>`}
  <div class="pag"><h5>Thiếu 1–2 tướng <span class="note">nên kiếm thêm tướng để mở</span></h5>${C.length?`<div class="pal">${more(C,5,fc)}</div>`:'<p class="note">Không có.</p>'}</div>`;
 }
-function planP(){return plan.map(pid=>{const[id,sub]=pid.split('|');const x=L.find(y=>y.id===id);if(!x)return null;if(!sub)return{...x,pid};const[f,t]=sub.split('>');return{...x,pid,ott:trioTier(x),subNote:`${t} thế ${f}`,heroes:x.heroes.map(h=>h.n===f?{n:t,sk:h.sk,alt:h.alt,opt:h.opt,sub:f}:h)}}).filter(Boolean)}
+function planP(){return plan.map(pidX).filter(Boolean)}
+function pidX(pid){{pid=String(pid);const[id,sub]=pid.split('|');const x=L.find(y=>y.id===id);if(!x)return null;if(!sub)return{...x,pid};const[f,t]=sub.split('>');return{...x,pid,ott:trioTier(x),subNote:`${t} thế ${f}`,heroes:x.heroes.map(h=>h.n===f?{n:t,sk:h.sk,alt:h.alt,opt:h.opt,sub:f}:h)}}}
 // đội của Kế hoạch dạng nguồn cho Mô phỏng: tướng, chiến pháp đang có, thao lược, trận hình
 const planSrc=({x,team})=>{const hs=team.map(({h,slots})=>({n:h.n,sk:slots.map(z=>z.got).filter(Boolean),books:(h.books&&!h.sub)?h.books:''}));return{heroes:hs,fc:formBlock(x,hs).f}};
 function renderPlan(){
+ if(L.length){const ok=new Set(L.map(y=>y.id)),n0=plan.length;plan=plan.filter(p=>ok.has(String(p).split('|')[0]));if(plan.length!==n0)save()}
  const ab=$('auto');if(ab)ab.textContent=owned.size?'Tự xếp 5 đội từ kho':'Đánh dấu kho trước';
  const OPEN=[...document.querySelectorAll('#plan details[open]')].map(d=>d.dataset.k).filter(Boolean);
  const P=planP();
@@ -1743,7 +1745,7 @@ function wantList(){const hW={},sW={};const w=g=>{const tv=trioTier(g.heroes)?.t
   else if(!miss.length){let one=null;for(const x of g.items){const ms=[];for(const h of x.heroes)for(const z of h.sk||[])if(!splitSk(z).some(q=>mysk.has(q)))ms.push(splitSk(z)[0]);if(!ms.length){one=null;break}if(ms.length===1&&!one)one=ms[0]}
    if(one){const o=sW[one]??={n:one,c:0,w:0,ex:[]};o.c++;o.w+=w(g);if(o.ex.length<3)o.ex.push(nm(g))}}}
  const srt=o=>Object.values(o).sort((a,b)=>b.w-a.w||b.c-a.c).slice(0,8);return{h:srt(hW),s:srt(sW)}}
-function planOf(id){if(id===PROF.active)return planP();const d=profData(id),pl=(d.plans&&Array.isArray(d.plans[SEASON]))?d.plans[SEASON]:[];return pl.map(pid=>{const[i]=String(pid).split('|');return L.find(y=>y.id===i)}).filter(Boolean)}
+function planOf(id){if(id===PROF.active)return planP();const d=profData(id),pl=(d.plans&&Array.isArray(d.plans[SEASON]))?d.plans[SEASON]:[];return pl.map(pidX).filter(Boolean)}
 function renderPlanTop(A,info){const box=$('planTop');if(!box)return;let h='';
  if(A.length)h+=`<div class="ptop">${A.map(({x,team},i)=>{const{ns,nm,tt}=info[i];return `<button class="ptile" data-jump="${i}" title="Tới Đội ${i+1}"><span class="pt1">${seal(tt,'sm')}<b>Đội ${i+1}</b><span class="lb ${nm?'lb-bad':ns?'lb-mid':'lb-ok'}">${nm?'thiếu '+nm:ns?'thay '+ns:'✓ đủ'}</span></span><span class="pt2">${team.map(({h:hh,slots})=>`<span class="pth2">${miniAv(hh.n)}<span><b>${esc(hh.n)}</b>${slots.map(z=>`<i class="${!z.got?'miss':z.sub?'sub':'ok'}">${esc(z.got||splitSk(z.orig||'')[0]||'–')}</i>`).join('')}</span></span>`).join('')}</span></button>`}).join('')}</div>`;
  if(owned.size){const W=wantList();const li=(o,k)=>`<li>${k==='h'?`<a class="bnm" href="#tuong/${esc(encodeURIComponent(o.n))}">${miniAv(o.n)}${esc(o.n)}</a>`:`<span class="${QC[SCI[o.n]?.q]||''}" title="${esc(SCI[o.n]?.d||'')}"><span class="sli">${TYG[SCI[o.n]?.t]||'?'}</span>${esc(o.n)}</span>`}<span class="note">mở thêm <b>${o.c}</b> bộ${o.w>o.c?` (${o.w-o.c} điểm tier cao)`:''} · vd: ${o.ex.map(esc).join('; ')}</span></li>`;
@@ -2229,8 +2231,8 @@ function turn(B,u){
  for(const s of DOTS)if(u.st[s]&&u.dot[s])hit(B,u.dot[s],u,'M',40,{sk:s});if(!u.alive)return;
  if(u.st['Kinh Sợ']){lg(B,` ${u.n} bị Kinh Sợ, mất lượt`)}
  else{
-  if(!u.st['Hết Kế']){if(u.prep){const sk=u.prep;u.prep=null;fireSk(B,u,sk)}
-   for(const sk of u.sks)if(sk.typ==='Chủ động'&&sk!==u.prepd&&rnd()<rate(B,u,sk)){if(sk.prep&&!(u.m.prepSkip&&rnd()<u.m.prepSkip)){u.prep=sk;bump(B.R.prep,u.side+'|'+u.n+'|'+sk.n);lg(B,` ${u.n} chuẩn bị ${sk.n}`)}else fireSk(B,u,sk)}}
+  if(!u.st['Hết Kế']){u.prepd=null;if(u.prep){const sk=u.prep;u.prep=null;u.prepd=sk;fireSk(B,u,sk)}
+   for(const sk of u.sks)if(sk.typ==='Chủ động'&&sk!==u.prepd&&!(sk.prep&&u.prep)&&rnd()<rate(B,u,sk)){if(sk.prep&&!(u.m.prepSkip&&rnd()<u.m.prepSkip)){u.prep=sk;bump(B.R.prep,u.side+'|'+u.n+'|'+sk.n);lg(B,` ${u.n} chuẩn bị ${sk.n}`)}else fireSk(B,u,sk)}}
   if(u.m.turnSt&&u.alive&&rnd()<u.m.turnSt[1]){const t=pick(B,u,{e:1});if(t)addSt(B,u,t[0],u.m.turnSt[0],2,null)}
   if(!u.st['Tước Vũ']&&u.alive){na(B,u);if(u.alive&&rnd()<prop(u,'combo')){lg(B,` ${u.n} Liên Kích`);na(B,u)}}}
  for(const s of Object.keys(u.st)){if(--u.st[s]<=0)delete u.st[s]}}
@@ -2715,10 +2717,10 @@ document.addEventListener('click',e=>{
  else if(t.dataset.var){const[i,id]=t.dataset.var.split('|');const PP=pinOf();if(PP.delete(plan[+i])){PP.add(id);savePins()}delete ovrOf()[plan[+i]];plan[+i]=id;saveOvr();save();renderPlan()}
  else if(t.dataset.mv){const[i,d]=t.dataset.mv.split('|').map(Number);const j=i+d;if(j<0||j>=plan.length)return;[plan[i],plan[j]]=[plan[j],plan[i]];save();renderPlan();$('team-'+j)?.scrollIntoView({block:'start',behavior:'smooth'})}
  else if(t.dataset.pin){const P=pinOf(),k=t.dataset.pin;P.has(k)?P.delete(k):P.add(k);savePins();renderPlan()}
- else if(t.dataset.borrow){const[i,k,id]=t.dataset.borrow.split('|');const oldK=plan[+k],oldI=plan[+i];delete ovrOf()[plan[+i]];delete ovrOf()[plan[+k]];plan[+i]=id;
+ else if(t.dataset.borrow){const[i,k,id]=t.dataset.borrow.split('|');const oldK=plan[+k],oldI=plan[+i];const sO=ovrOf(),oI=sO[oldI],oK=sO[oldK];delete ovrOf()[plan[+i]];delete ovrOf()[plan[+k]];plan[+i]=id;
   const used=new Set();plan.forEach((pid,j)=>{if(j===+k)return;const[pi,ps]=pid.split('|');const x=L.find(y=>y.id===pi);if(!x)return;let hs=x.heroes.map(h=>h.n);if(ps){const[f,tt]=ps.split('>');hs=hs.map(n=>n===f?tt:n)}hs.forEach(n=>used.add(n))});
   const inP=new Set(plan.map(p=>p.split('|')[0]));let rep=null;for(const c of planCands()){if(inP.has(c.x.id)||c.x.heroes.some(h=>h.n===WILD))continue;const tp=tryPick(c,used);if(tp){rep=tp.id;break}}
-  if(rep)plan[+k]=rep;else plan.splice(+k,1);saveOvr();save();renderPlan();toast(`Đội ${+i+1} đã mượn tướng. ${rep?`Đội ${+k+1} được ráp lại bằng bộ khác.`:`Không ráp lại được Đội ${+k+1} nên đã bỏ.`}`,()=>{const pl=plan.slice();pl[+i]=oldI;if(rep)pl[+k]=oldK;else pl.splice(+k,0,oldK);plan=pl;save();renderPlan()})}
+  if(rep)plan[+k]=rep;else plan.splice(+k,1);saveOvr();save();renderPlan();toast(`Đội ${+i+1} đã mượn tướng. ${rep?`Đội ${+k+1} được ráp lại bằng bộ khác.`:`Không ráp lại được Đội ${+k+1} nên đã bỏ.`}`,()=>{const pl=plan.slice();pl[+i]=oldI;if(rep)pl[+k]=oldK;else pl.splice(+k,0,oldK);plan=pl;const O2=ovrOf();if(oI)O2[oldI]=oI;if(oK)O2[oldK]=oK;saveOvr();save();renderPlan()})}
  else if(t.dataset.swap){const k=t.dataset.swap.indexOf('|'),i=+t.dataset.swap.slice(0,k);if(plan[i])delete ovrOf()[plan[i]];plan[i]=t.dataset.swap.slice(k+1);saveOvr();save();renderPlan();$('team-'+i)?.scrollIntoView({block:'start',behavior:'smooth'})}
  else if(t.dataset.jump){$('team-'+t.dataset.jump)?.scrollIntoView({block:'start',behavior:'smooth'})}
  else if(t.dataset.prof){if($('tuong').hidden)location.hash='#tuong';renderProf(t.dataset.prof);$('prof').scrollTop=0;$('prof').scrollIntoView({block:'nearest'})}
@@ -2741,14 +2743,14 @@ $('pasteGo').addEventListener('click',()=>{
 $('clearAll').addEventListener('click',()=>{const o=[...owned],k=[...mysk];if(!o.length&&!k.length)return;if(!confirm(`Xoá toàn bộ kho (${o.length} tướng, ${k.length} chiến pháp)?`))return;owned.clear();mysk.clear();refreshOwned();toast(`Đã xoá kho: ${o.length} tướng, ${k.length} chiến pháp.`,()=>{owned=new Set(o);mysk=new Set(k);refreshOwned()})});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-seed]');if(b){e.preventDefault();$('seedLoad').click()}});
 /* ---------- Hồ sơ, xuất/nhập file, link chia sẻ ---------- */
-const PSAN=d=>{d=d&&typeof d==='object'?d:{};const A=v=>Array.isArray(v)?v.filter(x=>typeof x==='string').map(x=>x.normalize('NFC').slice(0,80)).slice(0,2000):[];const O=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};const SK=k=>/^[\w-]{1,16}$/.test(k);
+const PSAN=d=>{d=d&&typeof d==='object'?d:{};const A=v=>Array.isArray(v)?v.filter(x=>typeof x==='string').map(x=>x.normalize('NFC').slice(0,80)).slice(0,2000):[];const O=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};const SK=k=>/^[\w-]{1,16}$/.test(k);const PID=k=>{const a=String(k).split('|');return a.length<=2&&/^[\w-]{1,40}$/.test(a[0])&&(a.length===1||/^[^|<>"]{1,40}>[^|<>"]{1,40}$/.test(a[1]))};
  const plans={},pins={},ovr={};for(const[k,v]of Object.entries(O(d.plans)))if(SK(k))plans[k]=A(v).slice(0,12);for(const[k,v]of Object.entries(O(d.pins)))if(SK(k))pins[k]=A(v).slice(0,12);
- for(const[k,v]of Object.entries(O(d.ovr)))if(SK(k)){const o={};for(const[p,hs]of Object.entries(O(v))){if(!SK(p))continue;const q={};for(const[h,arr]of Object.entries(O(hs)))if(Array.isArray(arr))q[String(h).slice(0,60)]=arr.slice(0,2).map(x=>typeof x==='string'?x.slice(0,80):null);o[p]=q}ovr[k]=o}
+ for(const[k,v]of Object.entries(O(d.ovr)))if(SK(k)){const o={};for(const[p,hs]of Object.entries(O(v))){if(!PID(p))continue;const q={};for(const[h,arr]of Object.entries(O(hs)))if(Array.isArray(arr))q[String(h).slice(0,60)]=arr.slice(0,2).map(x=>typeof x==='string'?x.slice(0,80):null);o[p]=q}ovr[k]=o}
  return{owned:A(d.owned),skills:A(d.skills),plans,pins,ovr,pclr:A(d.pclr).slice(0,40)}};
 function profData(id){const o={};for(const k of PKEYS){try{const v=localStorage.getItem('tqc:p:'+id+':'+k);if(v!=null)o[k]=JSON.parse(v)}catch(_){}}return o}
 function profWrite(id,d){for(const k of PKEYS)if(d[k]!=null)try{localStorage.setItem('tqc:p:'+id+':'+k,JSON.stringify(d[k]))}catch(_){}}
 function profNew(name,d){const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);const used=new Set(PROF.list.map(p=>p.color));PROF.list.push({id,name:String(name).trim().slice(0,40)||'Hồ sơ mới',color:PCOL.find(c=>!used.has(c))||PCOL[PROF.list.length%PCOL.length]});if(d)profWrite(id,PSAN(d));profSave();return id}
-function profGo(id,hash){save();PROF.active=id;profSave();try{['tqc-simc','tqc-sims','tqc-simx','tqc-kcx','tqc-kc','tqc-kcl'].forEach(k=>sessionStorage.removeItem(k))}catch(_){}if(hash)history.replaceState(null,'',hash);location.reload()}
+function profGo(id,hash,season){save();if(season)try{localStorage.setItem('tqc-season',season)}catch(_){}PROF.active=id;profSave();try{['tqc-simc','tqc-sims','tqc-simx','tqc-kcx','tqc-kc','tqc-kcl'].forEach(k=>sessionStorage.removeItem(k))}catch(_){}if(hash)history.replaceState(null,'',hash);location.reload()}
 function renderProfUI(){const c=profCur();const sel=$('profSel');if(sel){sel.innerHTML=PROF.list.map(p=>`<option value="${esc(p.id)}"${p.id===PROF.active?' selected':''}>${esc(p.name)}</option>`).join('')+'<option value="__m">⚙ Quản lý hồ sơ…</option>';sel.style.setProperty('--pc',c.color)}
  const pb=$('profBar');if(pb){pb.style.setProperty('--pc',c.color);$('profName').textContent=c.name;const np=Object.values(PLANS).filter(a=>a&&a.length).length;$('profInfo').textContent=`Hồ sơ đang dùng · ${owned.size} tướng · ${mysk.size} chiến pháp · kế hoạch ở ${np} mùa${PROF.list.length>1?' · có '+PROF.list.length+' hồ sơ':''}`;pb.querySelector('[data-pf="del"]').hidden=PROF.list.length<2}}
 const fname=n=>fold(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'kho';
@@ -2773,9 +2775,9 @@ $('profSel').addEventListener('change',e=>{const v=e.target.value;if(v==='__m'){
 addEventListener('storage',e=>{if(!e.key)return;if(e.key==='tqc-profiles'){try{const P=JSON.parse(e.newValue||'null');if(P&&Array.isArray(P.list)&&P.list.some(p=>p.id===PROF.active)){PROF.list=P.list;renderProfUI()}}catch(_){}return}
  if(e.key.startsWith('tqc:p:'+PROF.active+':')){clearTimeout(addEventListener.st);addEventListener.st=setTimeout(()=>location.reload(),400)}});
 async function shareIn(){const h=location.hash;if(!h.startsWith('#p='))return false;const box=$('shareIn');let P;try{P=await unb64z(h.slice(3))}catch(_){box.hidden=false;box.innerHTML='Link chia sẻ bị hỏng hoặc bị cắt mất một phần. <button class="btn sm" data-shx>Đóng</button>';return true}
- const A=v=>Array.isArray(v)?v.filter(x=>typeof x==='string'):[];const o=A(P.o),k=A(P.k),pl=A(P.pl),sn=typeof P.s==='string'&&/^[\w-]{1,16}$/.test(P.s)?P.s:'1',nm=String(P.n||'Kho được chia sẻ').slice(0,30);
+ const A=v=>Array.isArray(v)?v.filter(x=>typeof x==='string'):[];const o=A(P.o),k=A(P.k),pl=A(P.pl),sn=typeof P.s==='string'&&[...$('season').options].some(op=>op.value===P.s)?P.s:'1',nm=String(P.n||'Kho được chia sẻ').slice(0,30);
  box.hidden=false;box.innerHTML=`<span>Link chia sẻ kho <b>${esc(nm)}</b>: ${o.length} tướng, ${k.length} chiến pháp${pl.length?`, kế hoạch ${pl.length} đội (mùa ${esc(sn)})`:''}. Kho của bạn chưa bị thay đổi.</span><button class="btn sm pri" data-shsave>Lưu thành hồ sơ mới</button><button class="btn sm" data-shx>Bỏ qua</button>`;
- box.onclick=ev=>{if(ev.target.closest('[data-shsave]')){const d={owned:o,skills:k,plans:pl.length?{[sn]:pl}:{}};const id=profNew(nm+' (chia sẻ)',d);if(pl.length)try{localStorage.setItem('tqc-season',sn)}catch(_){}profGo(id,pl.length?'#ke-hoach':'#kho')}if(ev.target.closest('[data-shx]')){box.hidden=true;history.replaceState(null,'','#doi-hinh');route()}};return true}
+ box.onclick=ev=>{if(ev.target.closest('[data-shsave]')){const d={owned:o,skills:k,plans:pl.length?{[sn]:pl}:{}};const id=profNew(nm+' (chia sẻ)',d);profGo(id,pl.length?'#ke-hoach':'#kho',pl.length?sn:null)}if(ev.target.closest('[data-shx]')){box.hidden=true;history.replaceState(null,'','#doi-hinh');route()}};return true}
 $('seedLoad').addEventListener('click',()=>{const o=[...owned],k=[...mysk];SEEDH.split(',').forEach(n=>owned.add(n.normalize('NFC')));SEEDS.split(',').forEach(n=>mysk.add(n.normalize('NFC')));refreshOwned();toast(`Đã nạp kho mẫu: ${owned.size-o.length} tướng, ${mysk.size-k.length} chiến pháp mới.`,()=>{owned=new Set(o);mysk=new Set(k);refreshOwned()})});
 $('planCompact').addEventListener('click',e=>{const on=$('plan').classList.toggle('compact');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Mở rộng tất cả':'Thu gọn tất cả'});
 $('auto').addEventListener('click',()=>{const n=Object.keys(ovrOf()).length;if(plan.length&&!confirm(`Tự xếp lại 5 đội? Các đội chưa ghim sẽ bị thay${n?' và chiến pháp bạn đã chọn tay sẽ bị xoá':''}.`))return;autoPlan()});
@@ -2783,6 +2785,7 @@ $('season').addEventListener('change',e=>setSeason(e.target.value));
 const pClr=()=>{try{return new Set(JSON.parse(localStorage.getItem(PK('pclr'))||'[]'))}catch(_){return new Set()}};const pClrSet=(on)=>{const S=pClr();on?S.add(SEASON):S.delete(SEASON);try{localStorage.setItem(PK('pclr'),JSON.stringify([...S]))}catch(_){}};
 $('planClear').addEventListener('click',()=>{if(plan.length&&!confirm('Xoá cả kế hoạch, kể cả chiến pháp đã chọn tay và đội đã ghim?'))return;pClrSet(true);pinOf().clear();savePins();plan=[];OVR[SEASON]={};saveOvr();save();renderPlan()});
 addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#p='))shareIn()});
 addEventListener('hashchange',()=>{const t=$('toast');if(t&&Date.now()-(toast.at||0)>800)t.className=''});
 document.addEventListener('change',e=>{if(e.target.id==='profAll'){PROFALL=e.target.checked;renderProf(PROFN)}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-khj]');if(!b)return;const el=$(b.dataset.khj);if(!el)return;el.scrollIntoView({block:'start'});requestAnimationFrame(()=>{const tb=document.querySelector('.cntabs');const top=tb?tb.getBoundingClientRect().bottom:60;window.scrollBy(0,el.getBoundingClientRect().top-top-16)})});

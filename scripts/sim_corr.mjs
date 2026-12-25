@@ -21,14 +21,15 @@ const port = 9400 + Math.floor(Math.random() * 400);
 const dir = mkdtempSync(join(tmpdir(), 'tqc-simcorr-'));
 const ch = spawn(CHROME, ['--headless=new', '--disable-gpu', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, 'about:blank'], {stdio: 'ignore'});
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const done = code => {ch.kill(); setTimeout(() => {try {rmSync(dir, {recursive: true, force: true})} catch {} process.exit(code)}, 300)};
+const done = async code => {ch.kill(); await sleep(300); try {rmSync(dir, {recursive: true, force: true})} catch {} process.exit(code)};
+ch.on('error', e => {console.error(`Cannot start Chrome (${e.message}). Set CHROME=/path/to/chrome.`); try {rmSync(dir, {recursive: true, force: true})} catch {} process.exit(2)});
 
 let tgt;
 for (let i = 0; i < 50 && !tgt; i++) {
   try {tgt = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === 'page')} catch {}
   if (!tgt) await sleep(200);
 }
-if (!tgt) {console.error('Chrome did not start. Set CHROME=/path/to/chrome.'); done(2)}
+if (!tgt) {console.error('Chrome did not start. Set CHROME=/path/to/chrome.'); await done(2)}
 const ws = new WebSocket(tgt.webSocketDebuggerUrl);
 await new Promise(r => ws.onopen = r);
 let id = 0; const pend = {};
@@ -41,17 +42,17 @@ await send('Page.navigate', {url: u.href});
 let ready = false;
 for (let i = 0; i < 60 && !ready; i++) {
   await sleep(500);
-  const r = await send('Runtime.evaluate', {expression: "typeof tqcSimCorr==='function'&&!!document.querySelector('#season option')", returnByValue: true});
+  const r = await send('Runtime.evaluate', {expression: "typeof tqcSimCorr==='function'&&/\\d/.test(document.getElementById('cnt')?.textContent||'')", returnByValue: true});
   ready = r.result?.result?.value === true;
 }
-if (!ready) {console.error('Page did not load or has no tqcSimCorr hook: ' + u.href); done(2)}
+if (!ready) {console.error('Page did not load or has no tqcSimCorr hook: ' + u.href); await done(2)}
 const expr = `(async()=>{const s=document.getElementById('season');if(s.value!==${JSON.stringify(SEASON)}){s.value=${JSON.stringify(SEASON)};s.dispatchEvent(new Event('change'));await new Promise(r=>setTimeout(r,800))}return tqcSimCorr({n:${N},N:${GAMES}})})()`;
 const t0 = Date.now();
 const r = await send('Runtime.evaluate', {expression: expr, awaitPromise: true, returnByValue: true});
 const v = r.result?.result?.value;
-if (!v) {console.error('Run failed', JSON.stringify(r.result?.exceptionDetails || r).slice(0, 500)); done(1)}
+if (!v) {console.error('Run failed', JSON.stringify(r.result?.exceptionDetails || r).slice(0, 500)); await done(1)}
 console.log(`season ${v.season}: ${v.teams} teams, ${v.gamesPerPair} games per pair, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 console.log(`Spearman (tier vs win rate): ${v.spearman}`);
 console.log(`Spearman, teams with every skill read (${v.fullCoverageTeams}): ${v.spearmanFullCoverage ?? 'too few'}`);
 if (process.argv.includes('--rows')) console.table(v.rows);
-done(0);
+await done(0);
