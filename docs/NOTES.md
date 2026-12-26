@@ -45,6 +45,8 @@
 
 - bestBuild chia chiến pháp tham lam theo tần suất trên cả bộ 3, mỗi chiến pháp chỉ 1 tướng (luật game) và không trùng kỹ năng tự mang. Đề xuất ở trang tướng xếp cùng thứ tự với Đội hình (shTv trước). Link `#tuong/<tên lạ>` báo toast thay vì giữ hồ sơ cũ. Đã test tự động mọi tướng × 21 mùa: danh sách và đề xuất đủ đội, đúng tướng, đúng thứ tự tier.
 
+- Mô phỏng: `skFit(tướng, chiến pháp)` dùng cùng luật `fit()` của Kế hoạch (binh đao ăn Võ, mưu lược ăn Trí, lệch ≥20 là Không hợp; hồi máu theo Thống là hợp), trừ khi nguồn dữ liệu/carry có ghi tướng đó dùng chiêu đó. Gợi ý cải thiện (optCands) bỏ chiến pháp không hợp; trình chỉnh sửa hiện cảnh báo; Nhận xét nhanh liệt kê. Vd. Trương Phi không còn được gợi ý Bó Tay Bất Lực.
+
 ## Thiết kế
 - Người dùng dùng chế độ tối: mọi màu qua biến `light-dark()`.
 - Phong cách Tam Quốc (giấy, sơn mài, ấn 謀定). Không cuộn ngang ở 400px, nút ≥44px.

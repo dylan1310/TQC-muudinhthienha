@@ -623,7 +623,7 @@ button.bnm{cursor:pointer}button.bnm:hover{background:var(--skbg);color:var(--in
 .shc-r{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:6px}.shc-l{font-size:11.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.shc-3{display:flex;flex-direction:column;gap:4px}.simside .shc select,.simside .simedt select,.simhd select{width:100%;margin:0;min-width:0;font-size:13px;min-height:32px;height:32px;padding:4px 26px 4px 8px}.simside .shc-hi>select{height:36px;min-height:36px}
 .shc-own,.shc-sk{display:block;padding:5px 8px;border:1px solid var(--line);border-radius:6px;font-size:13px;background:var(--card);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shc-own{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));background:color-mix(in srgb,var(--gold) 12%,var(--card));font-weight:600}.shc-sk.own{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));background:color-mix(in srgb,var(--gold) 12%,var(--card))}.shc-own small,.shc-sk small{display:inline-block;margin-right:6px;font-size:10.5px;font-weight:700;color:var(--gold);text-transform:uppercase}.shc-sk i{font-style:normal;font-size:11px;color:var(--mute)}.shc-own.na,.shc-sk.na{opacity:.6;font-weight:400}.shc-hint{margin:4px 0 0}
 .shc-bk{display:flex;flex-direction:column;gap:3px;font-size:13px}
-.shc-bk .ckbox{min-height:30px;gap:6px}.shc-bk .ckbox small{margin-left:-2px}
+.shc-warn{margin:4px 0 0;font-size:12px;color:light-dark(#b3261e,#ff8a80)}.shc-bk .ckbox{min-height:30px;gap:6px}.shc-bk .ckbox small{margin-left:-2px}
 .wreco h4{flex-wrap:wrap}.wreco h4 .note{flex-basis:100%;font-weight:400}
 .tcqk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}.shc-bk .simktl{display:flex;gap:6px;align-items:center}.shc-bk .simktl select{width:auto!important;flex:1}
 .simft{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-top:10px}.siminfo{margin:0;flex:1;min-width:300px}.simvs{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0;padding:10px;border:1px dashed var(--line);border-radius:10px}.vsx{font-weight:900;font-size:22px;letter-spacing:.06em;color:var(--gold)}.simvs .note{flex-basis:100%;text-align:center}.simvs.simrunbar{position:static;margin:14px 0;padding:10px;border:1px dashed var(--line);background:color-mix(in srgb,var(--gold) 6%,transparent)}
@@ -2396,7 +2396,7 @@ function simEditor(side){simcOpts();const C=SIMC[side];const kho=SIMS['k'+side]=
   if(!h.n)return `<div class="shc empty">${head}${i===firstEmpty?`<p class="note shc-hint">Chọn tướng trước: máy tự điền chiến pháp${kho&&mysk.size?' (trong kho)':''} và thao lược hay dùng của tướng đó, rồi đổi tùy ý ở 2 hàng dưới.</p>`:'<p class="note shc-hint">Chưa chọn tướng.</p>'}</div>`;
   const own=hc.own?`<span class="shc-own" title="${esc((hc.ownType||'')+(hc.ownDesc?' · '+hc.ownDesc:''))}"><small>Tự mang</small>${esc(hc.own)}</span>`:'<span class="shc-own na"><small>Tự mang</small>chưa có dữ liệu</span>';
   return `<div class="shc" style="--c:${fc}">${head}
-   <div class="shc-r"><span class="shc-l">Chiến pháp</span><div class="shc-3">${own}${simcSel(k('s1'),h.s1,SKO,L('Chiến pháp 2'),'— chiến pháp 2 —',allSk)}${simcSel(k('s2'),h.s2,SKO,L('Chiến pháp 3'),'— chiến pháp 3 —',allSk)}</div></div>
+   <div class="shc-r"><span class="shc-l">Chiến pháp</span><div class="shc-3">${own}${simcSel(k('s1'),h.s1,SKO,L('Chiến pháp 2'),'— chiến pháp 2 —',allSk)}${simcSel(k('s2'),h.s2,SKO,L('Chiến pháp 3'),'— chiến pháp 3 —',allSk)}</div></div>${[h.s1,h.s2].map(z=>skFit(h.n,z)).filter(f=>!f.ok).map(f=>`<p class="shc-warn">⚠ Không hợp chỉ số: ${esc(f.why)}.</p>`).join('')}
    <div class="shc-r"><span class="shc-l">Thao lược</span><div class="shc-3">${simcSel(k('b1'),h.b1,(go?`<optgroup label="Kim Thư của ${esc(h.n)}">${go}</optgroup>`:'')+PUOPT,L('Thao lược 1'),'— thao lược 1 —',bk)}${simcSel(k('b2'),h.b2,PUOPT,L('Thao lược 2'),'— thao lược 2 —',bk)}${simcSel(k('b3'),h.b3,PUOPT,L('Thao lược 3'),'— thao lược 3 —',bk)}</div></div></div>`}).join('');
  return{cards,bd:bdHint(C,kho),kho}}
 function simSide(side,src,P,T){const cus=src.k==='c'+side;
@@ -2444,6 +2444,8 @@ function simRun(){const{a,b}=simGet();if(a.inc||b.inc)return;const PA=simPrep(a,
 function simDiag(S,TA,TB){const L=[];
  const ctr=(X,Y)=>{let n=0;for(const x of X.heroes)for(const y of Y.heroes)if(x.tr&&TRK[x.tr]===y.tr)n++;return n};const ab=ctr(TA,TB),ba=ctr(TB,TA),np=TA.heroes.length*TB.heroes.length;
  L.push(`Binh chủng: A ${trSum(TA)} · B ${trSum(TB)}. A khắc B ở ${ab}/${np} cặp tướng, bị B khắc ${ba}/${np} cặp${ab>ba?' — <b>A lợi thế binh chủng</b>.':ba>ab?' — <b>B lợi thế binh chủng</b>, A nên thử đổi tướng sang binh chủng khắc lại (xem gợi ý bên dưới).':'.'}`);
+ const mf=T=>T.heroes.flatMap(h=>h.sks.filter(x=>x.n!==HCI[h.n]?.own).map(x=>skFit(h.n,x.n)).filter(f=>!f.ok).map(f=>f.why));const ma=mf(TA),mb=mf(TB);
+ if(ma.length||mb.length)L.push(`<b>Chiến pháp không hợp chỉ số tướng</b> (sát thương/hồi máu sẽ thấp): ${[ma.length?'A — '+ma.map(esc).join('; '):'',mb.length?'B — '+mb.map(esc).join('; '):''].filter(Boolean).join(' · ')}.`);
  const un=T=>T.heroes.flatMap(h=>h.sks.filter(x=>!x.ok).map(x=>x.n));const ua=un(TA),ub=un(TB);
  if(ua.length||ub.length)L.push(`Chiêu máy chưa đọc được nên không tính: ${[ua.length?'A — '+ua.map(esc).join(', '):'',ub.length?'B — '+ub.map(esc).join(', '):''].filter(Boolean).join('; ')}. Đội có chiêu ⚠ bị đánh giá thấp hơn thực tế.`);
  const top=sd=>{const m={};for(const[k,v]of Object.entries(S.dmg))if(k.startsWith(sd+'|')){const n=k.split('|')[1];m[n]=(m[n]||0)+v}const t=Object.values(m).reduce((x,y)=>x+y,0)||1;return Object.entries(m).sort((x,y)=>y[1]-x[1]).map(([n,v])=>`${esc(n)} ${Math.round(v/t*100)}%`).join(' · ')||'–'};
@@ -2451,6 +2453,12 @@ function simDiag(S,TA,TB){const L=[];
  L.push(`Chia sát thương — A: ${top(0)}. B: ${top(1)}.`);
  const r=S.n?Math.round(S.draw/S.n*100):0;if(r>=30)L.push(`${r}% số trận hết 8 hiệp vẫn còn quân: hai đội thiên về thủ, thiếu sát thương dứt điểm.`);
  return `<ul class="simdiag">${L.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+// ---- độ hợp chiến pháp với chỉ số tướng: cùng luật fit() của Kế hoạch (binh đao ăn Võ, mưu lược ăn Trí, lệch ≥20 là Không hợp) ----
+// ngoại lệ: nguồn có ghi tướng này dùng chiêu đó (vd. tướng Trí mang Bát Chiến để gây Sợ Hãi)
+let HUSE=null;
+function skFit(hn,n){if(!hn||!n||n===HCI[hn]?.own)return{ok:true};
+ if(!HUSE){HUSE={};for(const x of LALL)for(const h of x.heroes){const u=(HUSE[h.n]??=new Set());for(const z of h.sk||[])for(const t of splitSk(z))u.add(t)}for(const hc of HCAT)for(const z of hc.carry||[])for(const t of splitSk(z))(HUSE[hc.n]??=new Set()).add(t)}
+ if(HUSE[hn]?.has(n))return{ok:true};const[v,why]=fit(hn,n);return v==='Không hợp'?{ok:false,why:`${hn} + ${n}: ${why.replace(/\.$/,'')}`}:{ok:true}}
 // ---- gợi ý cải thiện: thử đổi từng thứ, sàng 30 trận, kiểm lại 400 trận, ghép gói ----
 let SKP=null,TLP=null;
 function optCands(C,kho){
@@ -2459,7 +2467,7 @@ function optCands(C,kho){
  for(const f of Object.keys(FX))if(f!==C.fc)add('Trận hình',`Trận hình ${C.fc} → ${f}`,['fc'],x=>{x.fc=f});
  C.h.forEach((h,i)=>{
   if(!trp(HCI[h.n]?.troop))for(const t of TRS)if(t!==h.tr)add('Binh chủng',`${h.n}: ${h.tr||'–'} → ${t}`,['tr'+i],x=>{x.h[i].tr=t});
-  for(const f of['s1','s2']){const wn=!skOk(h[f]);for(const c of SKP){if(used.has(c)||kho&&mysk.size&&!mysk.has(c))continue;add('Chiến pháp',`${h.n}: ${h[f]||'(ô trống)'} → ${c}`,[f+i],x=>{x.h[i][f]=c},wn)}}
+  for(const f of['s1','s2']){const wn=!skOk(h[f]);for(const c of SKP){if(used.has(c)||kho&&mysk.size&&!mysk.has(c)||!skFit(h.n,c).ok)continue;add('Chiến pháp',`${h.n}: ${h[f]||'(ô trống)'} → ${c}`,[f+i],x=>{x.h[i][f]=c},wn)}}
   const hb=[h.b1,h.b2,h.b3],g1=h.b1&&TLI[fold(h.b1)]?.kind!=='Thường';
   for(const f of g1?['b2','b3']:['b1','b2','b3'])for(const n of TLP){if(hb.includes(n))continue;add('Thao lược',`${h.n}: ${h[f]||'(ô trống)'} → ${n}`,[f+i],x=>{x.h[i][f]=n})}
   for(const t of goldOf(h.n))if(t.n!==h.b1&&Object.keys(t.m||{}).length)add('Thao lược',`${h.n}: ${h.b1||'(ô trống)'} → ${t.n} (Kim Thư)`,['b1'+i],x=>{x.h[i].b1=t.n});
