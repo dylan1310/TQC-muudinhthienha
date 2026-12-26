@@ -58,7 +58,7 @@ textarea{width:100%;min-height:90px}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .h{border-top:4px solid var(--c,var(--mute));padding-top:6px}
 .h .n{font-weight:700;line-height:1.2}
-.h.miss .n{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mute)}
+.h.miss .n{color:inherit}
 .h small{display:block;color:var(--c);font-size:13px;font-weight:600}
 .sk{list-style:none;margin:6px 0 0;padding:0;font-size:13.5px;line-height:1.35}
 .sk li{margin-bottom:3px}
@@ -296,9 +296,11 @@ section>h2::after{flex-basis:100%;margin-top:2px}
 .av.av3{font-size:13px;letter-spacing:-.05em}
 .card .h .n{font-size:15px;line-height:1.2}
 .card .h small{font-size:12px;color:var(--c);font-weight:600}
-.card .h.miss{border-style:dashed;background:var(--card);opacity:.92}
-.card .h.miss .av{filter:grayscale(1);opacity:.55}
-.lack{color:light-dark(#a12a1d,#ff9a8c)}
+.card .h.miss{background:var(--card)}
+.card 
+.lack{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;font-size:11px;line-height:17px;font-weight:700;color:light-dark(#a12a1d,#ff9a8c);background:color-mix(in srgb,currentColor 12%,transparent);border:1px solid color-mix(in srgb,currentColor 35%,transparent);vertical-align:1px}
+.skp .skno{margin-left:auto;padding:0 6px;border-radius:999px;font-size:10.5px;font-style:normal;font-weight:600;line-height:16px;color:light-dark(#a12a1d,#ff9a8c);border:1px solid color-mix(in srgb,currentColor 35%,transparent);white-space:nowrap}
+body.nokho .skno{display:none}
 .skm{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .skp{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.25;padding:5px 7px;border-radius:5px;background:var(--skbg);border:1px solid var(--line);border-left:3px solid var(--q,var(--line));color:var(--ink);font-weight:500}
 .skrow{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 2px}.skrow .skp{display:inline-flex}
@@ -391,7 +393,7 @@ footer .seal{font:400 22px "Ma Shan Zheng",serif;color:var(--red);letter-spacing
 
 /* chưa có: ảnh mờ; đã có: ảnh rõ, nổi */
 .av.pic img{transition:filter .15s}
-.tiles .tile[aria-pressed=false] .av.pic img,.card .h.miss .av.pic img{filter:blur(1.6px) grayscale(.75) brightness(.8)}
+.tiles .tile[aria-pressed=false] .av.pic img,.card 
 .tiles .tile[aria-pressed=false] .av.pic{box-shadow:0 0 0 1px var(--line)}
 .tiles .tile[aria-pressed=false]:hover .av.pic img{filter:none}
 .card .h.miss .av.pic{filter:none;opacity:1}
@@ -436,11 +438,11 @@ footer .seal{font:400 22px "Ma Shan Zheng",serif;color:var(--red);letter-spacing
 .ptb{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px 4px}
 .ph{position:relative;display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));border-top:3px solid var(--c);border-radius:6px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 12%,var(--card)),var(--card) 70px)}
-.ph.miss{border-style:dashed}
+
 .phh{display:flex;gap:10px;align-items:flex-start}
 .ph .av.pic{width:64px;height:80px;border-radius:5px;flex:none;box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 70%,var(--gold2)),0 3px 8px rgb(0 0 0/.35)}
 .ph .av:not(.pic){width:48px;height:48px;font-size:22px}
-.ph.miss .av.pic img{filter:blur(1.4px) grayscale(.7) brightness(.8)}
+
 .phb{min-width:0;flex:1}
 .phn{font:700 16px/1.25 "Noto Serif",serif;color:var(--c)}
 .phm{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.phm .lb{margin:0}
@@ -1084,7 +1086,7 @@ function skCov(x){let a=0,b=0;for(const h of x.heroes)for(const s of h.sk||[]){b
 function filtered(){
  if(FOCUS){const g=G.find(g=>g.items.some(x=>x.id===FOCUS));if(g){const x=g.items.find(x=>x.id===FOCUS);return[{...g,vis:[x,...g.items.filter(y=>y!==x)]}]}FOCUS=null}
  const q=fold($('q').value),hv=$('fHave').value,tm=+$('fTier').value,pu=$('fPur').value,ks=$('fSort')?.value==='kho';
- const terms=q.split(/\s*,\s*|\s{2,}/).filter(Boolean).map(t=>{const r=resolveHero(t);return r?fold(r):t});
+ const terms=q.split(/\s*,\s*|\s{2,}/).filter(Boolean).map(t=>{const r=resolveHero(t);return r?{h:r}:t});
  return G.map(g=>{
   if(tm<9){const v=shTv(g);if(v==null||v>tm+1e-9)return null}
   let items=g.items.filter(x=>src.has(x.src)&&(!pu||x.purpose===pu||(pu!=='PvP'&&x.purpose==='Dùng chung')));
@@ -1094,8 +1096,8 @@ function filtered(){
   const oc=ownCount(g.heroes);
   if((hv==='3'||hv==='full')&&oc<3)return false;
   if(hv==='2'&&oc<2)return false;
-  if(terms.length&&!terms.every(t=>g.text.includes(t)))return false;
-  return true}).sort((a,b)=>(ks?(ownCount(b.heroes)-ownCount(a.heroes)):0)||((shTv(a)??1.5)-(shTv(b)??1.5))||((trioTier(a.heroes)?.tv??1.5)-(trioTier(b.heroes)?.tv??1.5))||(b.srcs.length-a.srcs.length)||(ks?(bestCov(b)-bestCov(a)):0)||(b.items.length-a.items.length));
+  if(terms.length&&!terms.every(t=>t.h?g.heroes.includes(t.h):g.text.includes(t)))return false;
+  return true}).sort((a,b)=>(ks?(ownCount(b.heroes)-ownCount(a.heroes)):0)||((shTv(a)??9)-(shTv(b)??9))||((trioTier(a.heroes)?.tv??9)-(trioTier(b.heroes)?.tv??9))||(b.srcs.length-a.srcs.length)||(ks?(bestCov(b)-bestCov(a)):0)||(b.items.length-a.items.length));
 }
 function bestCov(g){return Math.max(...g.vis.map(x=>{const[a,b]=skCov(x);return b?a/b:0}))}
 const skTag=s=>splitSk(s).some(o=>mysk.has(o))?`<span class="ok">${esc(s)}</span>`:esc(s);
@@ -1104,7 +1106,7 @@ const QC={'Cam':'q-o','Tím':'q-p','Lam':'q-b'};
 function skPill(s,c,tag='li'){
  const parts=splitSk(s),own=parts.some(o=>mysk.has(o)),ci=SCI[parts[0]]||{},ty=ci.t||'';
  const tip=[s,s.includes('>')&&'Thứ tự ưu tiên: có chiêu đầu thì dùng, thiếu mới lấy chiêu sau',ty&&('Loại: '+ty),ci.q&&('Phẩm: '+ci.q),c>1&&(c+' biến thể dùng'),own&&'Bạn đã có'].filter(Boolean).join(' · ');
- return `<${tag} class="skp ${QC[ci.q]||''}${own?' own':''}" title="${esc(tip)}">${ty?`<span class="ty" aria-label="${esc(ty)}">${TYG[ty]||''}</span>`:''}<span class="sn">${esc(s)}</span>${c>1?`<i aria-label="${c} biến thể">×${c}</i>`:''}</${tag}>`;
+ return `<${tag} class="skp ${QC[ci.q]||''}${own?' own':''}" title="${esc(tip)}">${ty?`<span class="ty" aria-label="${esc(ty)}">${TYG[ty]||''}</span>`:''}<span class="sn">${esc(s)}</span>${!own&&mysk.size?'<span class="skno">chưa có</span>':''}${c>1?`<i aria-label="${c} biến thể">×${c}</i>`:''}</${tag}>`;
 }
 let PORT={};const DESK=matchMedia('(min-width:821px)');
 function portrait(n,cls='pt'){const p=DESK.matches&&(PORT[n]||PORT[n.replace(/^SP /,'').replace(/ \(.+\)$/,'')]);return p?`<span class="${cls}" aria-hidden="true"><img src="assets/heroes/${esc(p[0])}" style="object-position:${esc(p[1]||'50% top')}" loading="lazy" decoding="async" alt=""></span>`:''}
@@ -1116,7 +1118,7 @@ function heroBlock(g,n){
  const tc={};for(const x of g.items)for(const h of x.heroes)if(h.n===n&&h.troop){const t=h.troop.split(/[\/,(]/)[0].trim();if(t)tc[t]=(tc[t]||0)+1}
  const tt=Object.entries(tc).sort((a,b)=>b[1]-a[1])[0],tr=tt?tt[0]:HCI[n]?.troop;
  const BP=bkPts(g.items,n);
- return `<div class="h${has(n)?'':' miss'}" style="--c:${col(n)}"><div class="hh">${avatar(n)}<div><div class="n">${esc(n)}</div><small>${esc(facOf(n)||'—')}${tr?` · <span title="${tt?'Binh chủng đội này dùng':'Binh chủng mặc định của tướng'}">${esc(tr)}</span>`:''}${has(n)?'':'<b class="lack"> · thiếu</b>'}</small></div></div><div class="hs"><ul class="skm">${main.map(([s,c])=>skPill(s,c)).join('')}${!main.length&&!opt.length?'<li class="skn">chưa có chiến pháp</li>':''}</ul>${f.length<2&&opt.length?`<div class="ska"><b>Chọn từ:</b> ${skChips(opt,4)}</div>`:''}${alt.length?`<div class="ska"><b>Thay:</b> ${skChips(alt.map(([s])=>s))}</div>`:''}${BP}</div></div>`;
+ return `<div class="h${has(n)?'':' miss'}" style="--c:${col(n)}"><div class="hh">${avatar(n)}<div><div class="n">${esc(n)}</div><small>${esc(facOf(n)||'—')}${tr?` · <span title="${tt?'Binh chủng đội này dùng':'Binh chủng mặc định của tướng'}">${esc(tr)}</span>`:''}${has(n)?'':'<b class="lack">Chưa có</b>'}</small></div></div><div class="hs"><ul class="skm">${main.map(([s,c])=>skPill(s,c)).join('')}${!main.length&&!opt.length?'<li class="skn">chưa có chiến pháp</li>':''}</ul>${f.length<2&&opt.length?`<div class="ska"><b>Chọn từ:</b> ${skChips(opt,4)}</div>`:''}${alt.length?`<div class="ska"><b>Thay:</b> ${skChips(alt.map(([s])=>s))}</div>`:''}${BP}</div></div>`;
 }
 // thao lược + cộng điểm hay dùng nhất của tướng trong các biến thể; thiếu thì lấy thống kê chung của tướng
 const nPt=v=>v.replace(/^(?:Full|Toàn) (Võ|Trí|Thống|Tốc)(?: (?:Lực|Lĩnh|Soái|Độ))?$/,'$1 toàn bộ');

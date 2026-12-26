@@ -41,6 +41,8 @@
 
 - Tab Đội hình: mặc định xếp theo tier đồng thuận (shTv, trioTier, số nguồn), không theo kho. Ô `#fSort` "Ưu tiên hợp kho" đưa đội có nhiều tướng trong kho lên trước.
 
+- Tìm đội theo tên tướng (ô tìm Đội hình, nút "Xem các đội có X") lọc theo `g.heroes`, không theo chữ trong chiến pháp/tướng thay. Đội chưa có tier xuống cuối. Tướng/chiến pháp chưa có hiện nhãn "Chưa có" (`.lack`, `.skno`), không làm xám ảnh hay gạch tên.
+
 ## Thiết kế
 - Người dùng dùng chế độ tối: mọi màu qua biến `light-dark()`.
 - Phong cách Tam Quốc (giấy, sơn mài, ấn 謀定). Không cuộn ngang ở 400px, nút ≥44px.
