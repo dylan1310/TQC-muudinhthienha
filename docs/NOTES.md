@@ -37,6 +37,8 @@
 
 - Cẩm nang "Tra cứu mọi mùa": khi ô tìm trống hiện chip 12 tướng xuất hiện nhiều nhất (data-tcq). Tự xếp đội báo toast khi kho chỉ đủ dưới 5 đội.
 
+- Bản tối ưu không theo kho: `bestBuild(g)` lấy thứ tự tướng + trận hình của biến thể tier tốt nhất, chiến pháp/thao lược dùng nhiều nhất giữa các biến thể. Nút ▶ Mô phỏng ở thẻ Đội hình và ở Đội hình đề xuất (hồ sơ tướng) dùng `data-simg` → bestBuild. Biến thể trong thẻ xếp theo tier trước, độ khớp kho chỉ là phụ. "Gợi ý cải thiện" mặc định không giới hạn theo kho.
+
 ## Thiết kế
 - Người dùng dùng chế độ tối: mọi màu qua biến `light-dark()`.
 - Phong cách Tam Quốc (giấy, sơn mài, ấn 謀定). Không cuộn ngang ở 400px, nút ≥44px.
