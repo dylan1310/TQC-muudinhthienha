@@ -3,7 +3,7 @@
 ## Nguồn
 - Doc 1 `15giREzX8...`: 20 đội S1 (src `doc1`). Doc 2 `1kJdYYYJ...`: tier tướng, trận pháp (src `doc2`).
 - Excel `10gf1N3CP...`: 25 đội + kèo đấu (src `xlsx`).
-- lubo.vn/lineups?season=S1|S2|S3 (src `lubo`), catalog 111 tướng / 140 chiến pháp (HC/SC).
+- lubo.vn/lineups?season=S1|S2|S3 (src `lubo`), catalog lubo 109 tướng / 140 chiến pháp; sau khi gộp nguồn data có HC 103 tướng, SC 151 chiến pháp.
 - sgmdtx.com/zhenfa: JSON nhúng trong chunk Next.js, tiếng Trung đã dịch (src `sg`); /wj/<tên> chỉ số tướng, /zf/<tên> mô tả chiến pháp.
 - Cẩm nang Kim Hạo, Google Sheet `1op4Z6crMwNucjKk2oYS93L4JZQYp1fPyx4HEkJcBYhE` (src `kh`, 593 đội). Đọc từng tab bằng
   `https://docs.google.com/spreadsheets/d/ID/gviz/tq?tqx=out:csv&headers=0&gid=GID`.
@@ -23,13 +23,19 @@
 ## Logic chính (index.html)
 - Tier đồng thuận: mỗi nguồn góp tier tốt nhất 1 lần cho bộ 3; trọng số SW = {doc1:1, xlsx:1, kh:1, web:0.9, sg:0.8, lubo:0.6, doc2:0.5}.
 - Tier là trọng số cao nhất (yêu cầu người dùng); đội 1 = tier cao nhất.
-- Kế hoạch (autoPlan): tìm bộ 5 đội không trùng tướng, ưu tiên đủ đội rồi tổng tier tốt nhất; thay tướng thiếu bằng tướng cùng phe/binh chủng (phạt 0,5 bậc).
+- Kế hoạch (autoPlan): tìm bộ 5 đội không trùng tướng, ưu tiên đủ đội rồi tổng tier tốt nhất; thay tướng thiếu bằng tướng cùng phe/binh chủng (phạt 0,3 bậc).
 - Chiến pháp thay thế chọn theo combo với đồng đội (bestSub, cSyn).
 - localStorage: dùng chung `tqc-season`, `tqc-theme`, `tqc-view`; danh sách hồ sơ ở `tqc-profiles`; dữ liệu theo hồ sơ (kho tướng/chiến pháp, kế hoạch, khdone) ở `tqc:p:<id>:*` (key cũ `tqc-*` được chuyển vào hồ sơ đầu tiên). Link chia sẻ kho: `#p=<deflate base64url>`. Deep link: `#doi/<id>`, `#tuong/<tên>`.
 - Dữ liệu: `python3 scripts/normalize.py` (chuẩn hoá tier, tách "( chọn N trong M)" ra trường `pick`, bổ sung FAC; chạy lại không đổi gì) rồi `python3 scripts/validate.py [-v]` (lỗi cứng làm CI fail; trùng đội, chiêu/tướng thiếu chỉ cảnh báo). CI Pages chạy validate trước khi deploy.
 - Kiểm định mô phỏng: `node scripts/sim_corr.mjs --url http://localhost:8000/ --season 1 --n 60 --games 30 [--rows]` (mở trang với `?simcorr=1`, đấu vòng tròn các đội tier cao, in Spearman tier ↔ tỉ lệ thắng). S1 hiện ~0.25: còn yếu, chưa làm ma trận khắc chế.
 
 - Menu **Mô phỏng** (`#mo-phong`, renderMP; tab con Đấu 2 đội / Khắc chế / Thao lược / Cách tính, lưu ở sessionStorage `tqc-mp`). Khắc chế: đội A đấu 80 đội tier cao nhất mùa, 40 trận mỗi cặp. Mô phỏng trận (tương đối): 2 đội × 300 trận × 8 hiệp. Chiến pháp đọc từ mô tả (tỉ lệ lấy từ wiki, thiếu thì 40%), sát thương `10*hệ số*sqrt(binh/1e4)*(1+(công-thủ)/150)`, chỉ số gốc + 50 điểm, không sao đỏ/trang bị. Thua khi chủ tướng hoặc cả đội hết quân. "Đánh giá thao lược" bỏ từng quyển, đo điểm thắng mất đi trước 5 đối thủ và ảnh hưởng tới số lần kích chiêu đồng đội. Cột Mô phỏng ở Khắc chế và khối "Thao lược và đánh đổi" ở phân tích đội dùng cùng engine. Chiêu "⚠ chưa đọc được" không được tính.
+
+- Chọn hồ sơ: ngoài ô ở thanh menu, Kho (`#profBar`) và Kế hoạch (`#planProf`, bước 1 trước khi xếp) có `select[data-pfsel]` + nút "+ Thêm hồ sơ"; đổi hồ sơ gọi `profGo(id, hash hiện tại)` (reload, giữ tab).
+- Hồ sơ tướng có khối **Đội hình đề xuất** (`recoHtml`): mọi bộ 3 có tướng đó ở mùa đang chọn, xếp theo tier đồng thuận (`trioTier`), rồi số nguồn, số biến thể. Không dùng kho (coi như đủ tướng, đủ chiến pháp); biến thể hiển thị là biến thể tier tốt nhất.
+- Mô phỏng: đội A ở trên, thanh VS (Chạy / Đổi A↔B) ở giữa, đội B ở dưới. Mỗi đội 3 thẻ tướng: hàng tướng (chọn tướng, phe, binh chủng, tier), hàng chiến pháp (ô 1 = chiêu tự mang, cố định; ô 2–3 chọn), hàng thao lược (3 ô; ô 1 có Kim Thư riêng của tướng). Đội có sẵn hiện cùng dạng thẻ, chỉ đọc, có bật/tắt thao lược. Bấm "Tự tạo" khi đội tự tạo đang trống thì điền sẵn đội có sẵn đang chọn.
+
+- Cẩm nang "Tra cứu mọi mùa": khi ô tìm trống hiện chip 12 tướng xuất hiện nhiều nhất (data-tcq). Tự xếp đội báo toast khi kho chỉ đủ dưới 5 đội.
 
 ## Thiết kế
 - Người dùng dùng chế độ tối: mọi màu qua biến `light-dark()`.
@@ -38,3 +44,6 @@
 
 ## Kho mẫu (giả lập, dùng cho nút "Nạp kho mẫu")
 20 tướng: Ngụy Nhạc Tiến, Chân Lạc, Tào Tháo, Điển Vi, Trương Liêu, Vương Song; Thục Bàng Thống, Từ Thứ, Mã Siêu, SP Gia Cát Lượng, Mã Vân Lộc, Khương Duy; Ngô Cam Ninh, Chu Thái; Quần Viên Thiệu, Lữ Bố, Điền Phong, Mã Đằng, Công Tôn Toản, Trần Cung. 38 chiến pháp: xem `SEEDS` trong `site/index.html`. Kho này chọn tự động để ghép đủ nhiều đội trong thư viện, không phải kho của ai.
+- Tên chiến pháp: bảng đội Kim Hạo dùng tên Hán-Việt, catalog SC dùng tên dịch. `scripts/normalize.py` đổi tên đội sang tên SC (SK_ALIAS) và lưu bản đồ vào `SKA` để trang chuyển tên trong kho cũ của người dùng.
+- Số liệu chiến pháp riêng của tướng (ownDesc) có chỗ khác sgmdtx (vd Triệu Vân, Quan Vũ, Mã Siêu, Tiểu Kiều): có thể do bản máy chủ VN; chưa sửa, cần đối chiếu trong game.
+- Sheet Kim Hạo có vài đội hai tướng cùng ghi một chiến pháp đầu (KH-CN-S11-08, S15-13, S19-04) nhưng đều có chiêu thay thế sau dấu "/", và vài build thao lược lặp tên ("giảm sát thương · giảm sát thương" là dòng phụ khi tẩy; SG3-06 "Đoạt Kế · Đoạt Kế" từ sgmdtx). Giữ nguyên như nguồn.
