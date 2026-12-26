@@ -836,6 +836,10 @@ body:not([data-sec=doi-hinh]) .cmpbar{display:none}
     <option value="2">Thiếu tối đa 1 tướng</option>
     <option value="full">Đủ cả tướng và chiến pháp</option>
    </select>
+   <select id="fSort" aria-label="Sắp xếp" title="Mặc định xếp theo tier đồng thuận, coi như đủ tướng và chiến pháp">
+    <option value="tier">Xếp theo tier</option>
+    <option value="kho">Ưu tiên hợp kho</option>
+   </select>
    <select id="fTier" aria-label="Tier">
     <option value="9">Mọi tier</option><option value="0.3">T0 – T0.3</option><option value="0.5">Đến T0.5</option><option value="1">Đến T1</option>
    </select>
@@ -1079,7 +1083,7 @@ function bestBuild(g){const x=bestItem(g);const top=(n,k)=>{const m={};for(const
 function skCov(x){let a=0,b=0;for(const h of x.heroes)for(const s of h.sk||[]){b++;if(splitSk(s).some(o=>mysk.has(o)))a++}return[a,b]}
 function filtered(){
  if(FOCUS){const g=G.find(g=>g.items.some(x=>x.id===FOCUS));if(g){const x=g.items.find(x=>x.id===FOCUS);return[{...g,vis:[x,...g.items.filter(y=>y!==x)]}]}FOCUS=null}
- const q=fold($('q').value),hv=$('fHave').value,tm=+$('fTier').value,pu=$('fPur').value;
+ const q=fold($('q').value),hv=$('fHave').value,tm=+$('fTier').value,pu=$('fPur').value,ks=$('fSort')?.value==='kho';
  const terms=q.split(/\s*,\s*|\s{2,}/).filter(Boolean).map(t=>{const r=resolveHero(t);return r?fold(r):t});
  return G.map(g=>{
   if(tm<9){const v=shTv(g);if(v==null||v>tm+1e-9)return null}
@@ -1091,7 +1095,7 @@ function filtered(){
   if((hv==='3'||hv==='full')&&oc<3)return false;
   if(hv==='2'&&oc<2)return false;
   if(terms.length&&!terms.every(t=>g.text.includes(t)))return false;
-  return true}).sort((a,b)=>(ownCount(b.heroes)-ownCount(a.heroes))||((shTv(a)??1.5)-(shTv(b)??1.5))||((trioTier(a.heroes)?.tv??1.5)-(trioTier(b.heroes)?.tv??1.5))||(bestCov(b)-bestCov(a))||(b.items.length-a.items.length));
+  return true}).sort((a,b)=>(ks?(ownCount(b.heroes)-ownCount(a.heroes)):0)||((shTv(a)??1.5)-(shTv(b)??1.5))||((trioTier(a.heroes)?.tv??1.5)-(trioTier(b.heroes)?.tv??1.5))||(b.srcs.length-a.srcs.length)||(ks?(bestCov(b)-bestCov(a)):0)||(b.items.length-a.items.length));
 }
 function bestCov(g){return Math.max(...g.vis.map(x=>{const[a,b]=skCov(x);return b?a/b:0}))}
 const skTag=s=>splitSk(s).some(o=>mysk.has(o))?`<span class="ok">${esc(s)}</span>`:esc(s);
@@ -1199,7 +1203,7 @@ function renderCmp(){const gs=[...CMP].map(k=>G.find(g=>g.k===k)).filter(Boolean
  </tbody></table></div>`;const d=$('cmpDlg');if(!d.open)d.showModal()}
 document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset.cmp==null)return;const k=t.dataset.cmp;if(t.checked){if(CMP.size>=3){t.checked=false;toast('Chỉ so sánh tối đa 3 đội. Bỏ bớt một đội trước.');return}CMP.add(k)}else CMP.delete(k);document.querySelectorAll('[data-cmp]').forEach(c=>{if(c.dataset.cmp===k)c.checked=CMP.has(k)});renderCmpBar()});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-vm],[data-cmpgo],[data-cmpclr],[data-cmpx],[data-full],[data-unfocus],[data-link],[data-freset]');if(!t)return;const D=t.dataset;
- if(D.freset!=null){$('q').value='';$('fHave').value=$('fHave').options[0].value;$('fTier').value='9';$('fPur').value='';src=new Set(Object.keys(SRC));renderSrc();shown=60;renderList();return}
+ if(D.freset!=null){$('q').value='';$('fSort').value='tier';$('fHave').value=$('fHave').options[0].value;$('fTier').value='9';$('fPur').value='';src=new Set(Object.keys(SRC));renderSrc();shown=60;renderList();return}
  if(D.vm){VIEW=D.vm;try{localStorage.setItem('tqc-view',VIEW)}catch(_){}renderList();return}
  if(D.cmpgo!=null){renderCmp();return}
  if(D.cmpclr!=null){CMP.clear();document.querySelectorAll('[data-cmp]').forEach(c=>c.checked=false);renderCmpBar();return}
@@ -2684,7 +2688,7 @@ function obState(){let o={};try{o=JSON.parse(localStorage.getItem('tqc-ob')||'{}
 function obSet(k){const o=obState();if(o[k])return;o[k]=1;try{localStorage.setItem('tqc-ob',JSON.stringify(o))}catch(_){}renderOB()}
 function renderOB(){const b=$('ob');if(!b)return;const o=obState();const sec=document.body.dataset.sec||'doi-hinh';const os=$('ownSum');if(os)os.hidden=false;if(o.x||owned.size||!['doi-hinh','kho','ke-hoach'].includes(sec)){b.hidden=true;return}if(os)os.hidden=true;
  const st=[[o.k,'#kho','Đánh dấu kho',`Bấm vào tướng và chiến pháp bạn có. Đang có ${owned.size} tướng, ${mysk.size} chiến pháp.`],
-  [o.d,'#doi-hinh','Xem đội xây được','Tab Đội hình đưa đội bạn đủ tướng lên trước. Viền xanh là thứ bạn đã có.'],
+  [o.d,'#doi-hinh','Xem đội xây được','Tab Đội hình xếp theo tier; chọn "Ưu tiên hợp kho" hoặc "Tôi có đủ 3 tướng" để đưa đội bạn xây được lên trước. Viền xanh là thứ bạn đã có.'],
   [o.p,'#ke-hoach','Tự xếp 5 đội','Kế hoạch chia tướng và chiến pháp không trùng giữa các đội, báo combo và chỗ còn thiếu.']];
  for(let i=1;i<st.length;i++)if(!st[i-1][0])st[i][0]=0;const n=st.filter(z=>z[0]).length;if(n===3){b.hidden=true;return}b.hidden=false;
  b.innerHTML=`<div class="obh"><b>Bắt đầu trong 3 bước</b><span class="obp"><i style="--p:${Math.round(n/3*100)}%"></i></span><span class="note">${n}/3 xong</span>${sec==='kho'?'':'<a class="btn sm pri" href="#kho">Đánh dấu kho</a><button class="btn sm" data-seed title="Nạp một kho mẫu 20 tướng để thử nhanh">Nạp kho mẫu</button>'}<button class="obx" data-obx title="Ẩn hướng dẫn">×</button></div><ol>${st.map(([d,h,t,z],i)=>`<li class="${d?'ok':''}"><a href="${h}"><span class="obn">${d?'✓':i+1}</span><span><b>${t}</b><small>${z}</small></span></a></li>`).join('')}</ol>`}
@@ -2785,7 +2789,7 @@ document.addEventListener('click',e=>{
 
 });
 function alertBox(m){const p=document.createElement('p');p.className='note';p.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;z-index:9';p.textContent=m;document.body.append(p);setTimeout(()=>p.remove(),3500)}
-const unFocus=()=>{if(FOCUS){FOCUS=null;history.replaceState(null,'','#doi-hinh')}};let qT=0;['q','fHave','fTier','fPur'].forEach(id=>$(id).addEventListener('input',()=>{unFocus();clearTimeout(qT);qT=setTimeout(()=>{shown=60;renderList()},id==='q'?130:0)}));
+const unFocus=()=>{if(FOCUS){FOCUS=null;history.replaceState(null,'','#doi-hinh')}};let qT=0;['q','fHave','fSort','fTier','fPur'].forEach(id=>$(id).addEventListener('input',()=>{unFocus();clearTimeout(qT);qT=setTimeout(()=>{shown=60;renderList()},id==='q'?130:0)}));
 $('hq').addEventListener('input',e=>{kf.hq=e.target.value;clearTimeout(kf.t);kf.t=setTimeout(renderKho,120)});
 $('sq').addEventListener('input',e=>{kf.sk=e.target.value;clearTimeout(kf.t);kf.t=setTimeout(renderKho,120)});
 $('vnOnly').addEventListener('change',e=>{kf.vn=e.target.checked;renderKho()});

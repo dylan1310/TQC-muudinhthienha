@@ -39,6 +39,8 @@
 
 - Bản tối ưu không theo kho: `bestBuild(g)` lấy thứ tự tướng + trận hình của biến thể tier tốt nhất, chiến pháp/thao lược dùng nhiều nhất giữa các biến thể. Nút ▶ Mô phỏng ở thẻ Đội hình và ở Đội hình đề xuất (hồ sơ tướng) dùng `data-simg` → bestBuild. Biến thể trong thẻ xếp theo tier trước, độ khớp kho chỉ là phụ. "Gợi ý cải thiện" mặc định không giới hạn theo kho.
 
+- Tab Đội hình: mặc định xếp theo tier đồng thuận (shTv, trioTier, số nguồn), không theo kho. Ô `#fSort` "Ưu tiên hợp kho" đưa đội có nhiều tướng trong kho lên trước.
+
 ## Thiết kế
 - Người dùng dùng chế độ tối: mọi màu qua biến `light-dark()`.
 - Phong cách Tam Quốc (giấy, sơn mài, ấn 謀定). Không cuộn ngang ở 400px, nút ≥44px.
