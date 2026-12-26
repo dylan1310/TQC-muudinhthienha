@@ -43,6 +43,8 @@
 
 - Tìm đội theo tên tướng (ô tìm Đội hình, nút "Xem các đội có X") lọc theo `g.heroes`, không theo chữ trong chiến pháp/tướng thay. Đội chưa có tier xuống cuối. Tướng/chiến pháp chưa có hiện nhãn "Chưa có" (`.lack`, `.skno`), không làm xám ảnh hay gạch tên.
 
+- bestBuild chia chiến pháp tham lam theo tần suất trên cả bộ 3, mỗi chiến pháp chỉ 1 tướng (luật game) và không trùng kỹ năng tự mang. Đề xuất ở trang tướng xếp cùng thứ tự với Đội hình (shTv trước). Link `#tuong/<tên lạ>` báo toast thay vì giữ hồ sơ cũ. Đã test tự động mọi tướng × 21 mùa: danh sách và đề xuất đủ đội, đúng tướng, đúng thứ tự tier.
+
 ## Thiết kế
 - Người dùng dùng chế độ tối: mọi màu qua biến `light-dark()`.
 - Phong cách Tam Quốc (giấy, sơn mài, ấn 謀定). Không cuộn ngang ở 400px, nút ≥44px.

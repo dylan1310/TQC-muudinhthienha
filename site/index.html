@@ -1081,7 +1081,12 @@ function renderOwnSum(){
 // bản xếp tối ưu của một bộ 3 (không phụ thuộc kho): thứ tự tướng + trận hình của biến thể tier tốt nhất, chiến pháp và thao lược dùng nhiều nhất giữa các biến thể (đúng như thẻ đội hiển thị)
 function bestItem(g){return g.items.slice().sort((a,b)=>((a.tv??9)-(b.tv??9))||(b.heroes.reduce((s,h)=>s+(h.sk||[]).length,0)-a.heroes.reduce((s,h)=>s+(h.sk||[]).length,0)))[0]}
 function bestBuild(g){const x=bestItem(g);const top=(n,k)=>{const m={};for(const y of g.items)for(const h of y.heroes)if(h.n===n&&!h.sub&&h[k]){const v=String(h[k]).trim();m[v]=(m[v]||0)+1}return Object.entries(m).sort((a,b)=>b[1]-a[1])[0]?.[0]||''};
- return{x,fc:x.fc,heroes:x.heroes.map(h=>{const f=(g.freq[h.n]||[]).map(([z])=>z);const sk=f.length>=2?f.slice(0,2):(h.sk||[]);return{n:h.n,sk,books:top(h.n,'books')||h.books,troop:top(h.n,'troop')||h.troop}})}}
+ // skills: most-used first across the trio, a skill goes to one hero only (game rule) and never repeats a hero's own skill
+ const used=new Set(x.heroes.map(h=>HCI[h.n]?.own).filter(Boolean)),pick=Object.fromEntries(x.heroes.map(h=>[h.n,[]]));
+ const C=[];x.heroes.forEach((h,i)=>(g.freq[h.n]||[]).forEach(([z,c])=>C.push({n:h.n,z,c,i})));C.sort((a,b)=>(b.c-a.c)||(a.i-b.i));
+ for(const o of C){const P=pick[o.n];if(P.length<2&&!used.has(o.z)){P.push(o.z);used.add(o.z)}}
+ for(const h of x.heroes){const P=pick[h.n];for(const s of h.sk||[]){if(P.length>=2)break;const z=splitSk(s).find(t=>!used.has(t));if(z){P.push(z);used.add(z)}}}
+ return{x,fc:x.fc,heroes:x.heroes.map(h=>({n:h.n,sk:pick[h.n],books:top(h.n,'books')||h.books,troop:top(h.n,'troop')||h.troop}))}}
 function skCov(x){let a=0,b=0;for(const h of x.heroes)for(const s of h.sk||[]){b++;if(splitSk(s).some(o=>mysk.has(o)))a++}return[a,b]}
 function filtered(){
  if(FOCUS){const g=G.find(g=>g.items.some(x=>x.id===FOCUS));if(g){const x=g.items.find(x=>x.id===FOCUS);return[{...g,vis:[x,...g.items.filter(y=>y!==x)]}]}FOCUS=null}
@@ -1272,7 +1277,7 @@ const gNorm=v=>String(v).replace(/(\p{Ll})(\p{Lu})/gu,'$1 / $2').replace(/\s*\/\
 function heroFreq(n,pool=L){const sk={};for(const x of pool)for(const h of x.heroes)if(h.n===n)for(const s of h.sk||[])for(const p of splitSk(s))sk[p]=(sk[p]||0)+1;return Object.entries(sk).sort((a,b)=>b[1]-a[1])}
 function recoHtml(n){
  const R=G.filter(g=>g.heroes.includes(n)).map(g=>{const tt=trioTier(g.heroes);const B=bestBuild(g);return{g,tt,x:B.x,B}})
-  .sort((a,b)=>((a.tt?.tv??9)-(b.tt?.tv??9))||(b.g.srcs.length-a.g.srcs.length)||(b.g.items.length-a.g.items.length));
+  .sort((a,b)=>((shTv(a.g)??9)-(shTv(b.g)??9))||((a.tt?.tv??9)-(b.tt?.tv??9))||(b.g.srcs.length-a.g.srcs.length)||(b.g.items.length-a.g.items.length));
  if(!R.length)return `<div class="wsec"><h4>Đội hình đề xuất</h4><p class="note">Mùa ${esc(SEASON)} chưa có đội nào ghi nhận ${esc(n)}. Thử đổi mùa ở thanh menu.</p></div>`;
  const K=6,row=({g,tt,x,B},i)=>{const ord=[...B.heroes].sort((a,b)=>(a.n===n?-1:b.n===n?1:0));const title=g.names[0]||'';
   return `<div class="rco${i>=K?' rmore':''}"${i>=K?' hidden':''}>${seal(tt,'sm')}<div class="rcb"><div class="rct">${title?`<b>${esc(title)}</b>`:''}<span class="note">${x.fc?esc(x.fc)+' · ':''}${g.srcs.length} nguồn · ${g.items.length} biến thể</span></div>
@@ -2700,7 +2705,7 @@ function route(){
  const top0=()=>window.scrollTo(0,0);top0();requestAnimationFrame(top0);setTimeout(top0,60);
  let id=(location.hash||'#doi-hinh').slice(1);if(id==='kho-tuong')id='kho';FOCUS=null;
  {let raw='';try{raw=decodeURIComponent(id).normalize('NFC')}catch(_){}
-  if(raw.startsWith('tuong/')){const q=raw.slice(6);const n=resolveHero(q)||q;if(HCI[n]||ALLH.includes(n))PROFN=n;id='tuong'}
+  if(raw.startsWith('tuong/')){const q=raw.slice(6);const n=resolveHero(q)||q;if(HCI[n]||ALLH.includes(n))PROFN=n;else{history.replaceState(null,'','#tuong');setTimeout(()=>toast(`Không có hồ sơ tướng “${esc(q)}”.`),0)}id='tuong'}
   else if(raw.startsWith('doi/')){const tid=raw.slice(4),x=LALL.find(y=>y.id===tid);if(x){if(!inSeason(x)){const prev=SEASON;setSeason((x.ss||['1'])[0]);$('season').value=SEASON;setTimeout(()=>toast(`Đã chuyển sang mùa ${SEASON} để mở đội ${tid}.`,()=>{setSeason(prev);$('season').value=SEASON;history.replaceState(null,'','#doi-hinh');route()}),0)}FOCUS=tid}id='doi-hinh'}}
  const ok=['doi-hinh','kho','ke-hoach','tuong','mo-phong','cam-nang','kien-thuc'].includes(id)?id:'doi-hinh';
  if(ok==='cam-nang')renderCN();
