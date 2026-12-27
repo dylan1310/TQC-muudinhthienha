@@ -729,6 +729,7 @@ abbr.gl{text-decoration:underline dotted color-mix(in srgb,var(--gold2) 80%,tran
 .wact .btn{font-size:13px;padding:6px 12px;min-height:34px}
 .wact .btn.on{background:var(--own-ink);border-color:var(--own-ink);color:#fff}
 .wsec{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:12px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.skmx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.skmx>div{display:flex;flex-direction:column;gap:5px;align-items:flex-start}.skmx>div>.note{font-size:11px;margin-bottom:2px}
 .wsec h4{margin:0 0 8px;font-size:14px;color:var(--gold);letter-spacing:.03em;display:flex;align-items:center;gap:8px}
 .wsec h4::before{content:"";width:4px;height:14px;background:var(--gold2);border-radius:2px}
 .wsec h4 .note{font-weight:400;letter-spacing:0;margin-left:auto;font-size:11.5px}
@@ -1022,7 +1023,7 @@ const SRCL=[['TapTap: 阵法有什么用 (tác dụng các trận)','https://www
  ['lubo.vn – Chân dung tướng','https://lubo.vn/games/three-kingdoms-battle-for-the-world/heroes','ảnh chân dung tướng (chỉ hiện trên máy tính), bản quyền thuộc lubo.vn'],
  ['Hướng dẫn đội hình (Excel)','https://docs.google.com/spreadsheets/d/10gf1N3CPEqQa6ET0ABtGwG3jUlray3qp/edit','25 đội meta, kèo đấu, chiến pháp thay thế'],['sgmdtx.com: trang tướng và chiến pháp','https://www.sgmdtx.com/wujiang/','Chỉ số gốc, vai trò, duyên tướng, mô tả tự mang, bảng thuật ngữ trạng thái và thế trận (đã dịch)'],['PP助手: tổng hợp thao lược vàng','https://wap.pp.cn/news/470452.html','Hiệu ứng thao lược vàng riêng của từng tướng (tóm tắt, diễn đạt lại)']];
 
-let L=[],FAC={},G=[],ALLH=[],HCAT=[],SCAT=[],BD=[];const ANA={};const HCI={},SCI={};
+let L=[],FAC={},G=[],ALLH=[],HCAT=[],SCAT=[],BD=[],SKPF={};const ANA={};const HCI={},SCI={};
 const SEEDH='Nhạc Tiến,Chân Lạc,Tào Tháo,Điển Vi,Trương Liêu,Vương Song,Bàng Thống,Từ Thứ,Mã Siêu,SP Gia Cát Lượng,Mã Vân Lộc,Khương Duy,Cam Ninh,Chu Thái,Viên Thiệu,Lữ Bố,Điền Phong,Mã Đằng,Công Tôn Toản,Trần Cung';
 const SEEDS='Xả Thân Vì Nghĩa,Chí Lớn Vượt Khó,Mặc Giáp Cầm Binh,Bát Chiến,Binh Quý Thần Tốc,Vượt Khó Diệt Địch,Càng Thắng Càng Mạnh,Bách Chiến Bất Bại,Quét Sạch Quân Thù,Dũng Quán Tam Quân,Dũng Cảm Vô Song,Kim Thành,Bóc Lột Tàn Nhẫn,Thế Chẻ Tre,Văn Võ Song Toàn,Dồn Sức Chờ,Không Thành Kế,Lấy Tĩnh Chế Động,Tập Kích Bất Ngờ,Rèn Giáp Luyện Quân,Khinh Trang Chi Viện,Đột Kích Ngàn Dặm,Kỳ Chính Tương Sinh,Đột Kích Linh Hoạt,Chặn Đường Lương Địch,Vững Như Thành Đồng,Đuổi Giặc Cùng Đường,Quan Sát Tinh Tường,Đồng Lòng Vượt Khó,Cuồng Phong Nổi Lên,Vững Như Bàn Thạch,Biết Người Khéo Dùng,Điều Hòa Âm Dương,Hiểu Rõ Thực Hư,Nước Dìm Bảy Quân,Liệu Sự Như Thần,Lửa Rực Đốt Doanh,Giấu Mình Chờ Thời';
 let mysk=new Set();
@@ -1309,6 +1310,7 @@ function renderProf(n){
  ${rows.length?`<div class="wsec"><h4>Thông số trong đội meta</h4><label class="ckbox" style="margin:4px 0 8px"><input type="checkbox" id="profAll" ${PROFALL?'checked':''}> Gộp mọi mùa và kịch bản (${itsA.length} đội)</label><table class="wtb">${rows.map(r=>`<tr><th>${r[0]}</th><td><div class="wchips">${r[1]}</div></td></tr>`).join('')}</table><p class="note">Số trong ngoặc = số cách xếp (${PROFALL?'mọi mùa':'mùa đang chọn'}) có lựa chọn đó. Không có số = gom từ bảng tướng.</p></div>`:''}
  ${(()=>{const G=goldList(hc);return G.length?`<div class="wsec"><h4>Thao lược vàng riêng</h4>${G.map(([a,b])=>`<p><b>${esc(a)}</b>: <span class="note">${esc(b)}</span></p>`).join('')}</div>`:''})()}
  ${sk.length?`<div class="wsec"><h4>Chiến pháp hay mang <span class="note">viền xanh = bạn có · ×n = số cách xếp</span></h4><div class="wchips">${sk.map(([s,c])=>{const ci=SCI[s]||{},o=mysk.has(s);return `<span class="wc sk ${QC[ci.q]||''}${o?' own':''}" title="${esc([ci.t,ci.q,o?'Bạn có':'Bạn chưa có',ci.d].filter(Boolean).join(' · '))}">${ci.t?`<span class="ty">${TYG[ci.t]||''}</span>`:''}${esc(s)}${ci.tr?' <span class="ty">tạm dịch</span>':''} <i>×${c}</i></span>`}).join('')}</div></div>`:''}
+ ${hc.st?(()=>{const B=skBest(n),TD={'Chỉ huy':'mở trận là có hiệu lực, không sợ khống chế','Chủ động':'phát động theo tỉ lệ khi tới lượt, sợ Hết Kế','Truy kích':'phát động sau đánh thường, sợ Tước Vũ Khí','Bị động':'luôn có hiệu lực, không bị khống chế'};return `<div class="wsec"><h4>Chiến pháp hợp nhất theo chỉ số <span class="note">viền xanh = bạn có · ×n = số lần tướng này mang trong đội meta · rê chuột xem lý do</span></h4><div class="skmx">${SKTY.map(t=>`<div><b>${TYG[t]||''} ${t}</b><span class="note">${TD[t]}</span>${B[t].length?B[t].map(x=>{const ci=SCI[x.n]||{},o=mysk.has(x.n);return `<span class="wc sk ${QC[ci.q]||''}${o?' own':''}" title="${esc(`${x.v} · điểm ${x.rk} · ${x.why}\n${ci.d||''}`)}">${esc(x.n)}${x.pc?` <i>×${x.pc}</i>`:''}</span>`}).join(''):`<span class="note">${t==='Chủ động'&&heroTg(n).noact?'Chiến pháp riêng tự gây Hết Kế cho bản thân, nên tránh mang chủ động':'Không có chiêu đủ hợp'}</span>`}</div>`).join('')}</div><p class="note">Xếp theo độ hợp chỉ số (Võ cho binh đao, Trí cho mưu lược và hồi quân, Thống cho chịu đòn) cộng phẩm chất, độ phổ biến trong meta và số lần chính tướng này mang. Nên trộn loại: toàn chủ động dễ bị Hết Kế khắc, toàn truy kích dễ bị Tước Vũ Khí khắc.</p></div>`})():''}
  ${pt.length?`<div class="wsec"><h4>Hay đi cùng <span class="note">bấm để xem hồ sơ</span></h4><div class="wchips">${pt.map(([m,c])=>`<button class="wc${owned.has(m)?' own':''}" data-prof="${esc(m)}">${miniAv(m)}${esc(m)} <i>×${c}</i></button>`).join('')}</div></div>`:''}
  ${bs.length?`<div class="wsec"><h4>Duyên</h4>${bs.map(b=>`<p><b>${esc(b.n)}</b>: ${esc(b.d)}<br><span class="note">Cần thêm 1 trong:</span> ${b.m.filter(m=>m!==n).map(m=>`<button class="bnm in${owned.has(m)?' own':''}" data-prof="${esc(m)}">${esc(m)}</button>`).join(', ')}</p>`).join('')}</div>`:''}`;
 }
@@ -1619,7 +1621,7 @@ function toast(html,undo,ms){let el=$('toast');if(!el){el=document.createElement
  toast.at=Date.now();clearTimeout(toast.t);toast.t=setTimeout(()=>el.className='',ms||(undo?9000:5000));
  $('toastX').onclick=()=>el.className='';if(undo){const s0=SEASON;$('toastU').onclick=()=>{el.className='';if(SEASON===s0)undo()}}}
 function skScore(n,c,S,R,alt0){
- const ci=cpTI()[c];if(!ci)return null;const f=fit(n,c)[0];let sc=f==='Hợp'?3:f==='Tạm được'?1:-6;
+ const ci=cpTI()[c];if(!ci)return null;const fr=fit(n,c),f=fr[0];let sc=(f==='Hợp'?3:f==='Tạm được'?1:-6)+((fr.sc??70)-70)/10;
  let cb=0;for(const o of S){if(o.n===c)continue;if(cSyn(ci,o))cb++;if(cSyn(o,ci))cb++}sc+=Math.min(cb,3)*2.5;
  if(R){if(ci.t===R.t)sc+=1;if(ci.tg.B===R.tg.B&&ci.tg.M===R.tg.M)sc+=1;if(R.tg.heal&&ci.tg.heal)sc+=1;if(R.tg.red&&ci.tg.red)sc+=1;if(R.tg.app.length&&ci.tg.app.length)sc+=1}
  if(alt0&&alt0.has(c))sc+=1.5;sc+=Math.min(1,(ci.cnt||0)/400);
@@ -1896,21 +1898,54 @@ function tagSk(desc){
  return r;
 }
 const mainStat=n=>{const st=HCI[n]?.st;if(!st)return null;const[w,z]=st;return w-z>=20?'Võ':z-w>=20?'Trí':w-z>=10?'Võ+':z-w>=10?'Trí+':'Cân'};
-function fit(n,sk){
- const s=SCI[sk];if(!s||s.stub)return['Tạm được','Chưa có dữ liệu chiến pháp này.'];
- const t=tagSk(s.d),st=HCI[n]?.st;
- if(!st)return['Tạm được','Chưa có chỉ số tướng để đối chiếu.'];
- const[w,z,ts]=st;
- if(t.B&&!t.M&&z-w>=20)return['Không hợp',`Sát thương binh đao ăn theo Võ Lực, mà ${n} thiên Trí (${z} Trí / ${w} Võ).`];
- if(t.M&&!t.B&&w-z>=20)return['Không hợp',`Sát thương mưu lược ăn theo Trí Lực, mà ${n} thiên Võ (${w} Võ / ${z} Trí).`];
- if(t.B&&!t.M&&z-w>=10)return['Tạm được',`Binh đao trên tướng hơi thiên Trí (${z} Trí / ${w} Võ).`];
- if(t.M&&!t.B&&w-z>=10)return['Tạm được',`Mưu lược trên tướng hơi thiên Võ (${w} Võ / ${z} Trí).`];
- if(/^Đồng minh[^.]{0,30}cao nhất gây|cho đồng minh[^.]{0,30}cao nhất gây/i.test(s.d))return['Hợp','Sát thương do đồng minh Võ/Trí cao nhất gây ra, không phụ thuộc chỉ số người mang.'];
- if(/Thống Lĩnh/.test(s.d)&&(t.heal||t.red))return['Hợp',ts>=100?`Hiệu quả theo Thống Lĩnh, ${n} có ${ts} Thống.`:`Hiệu quả theo Thống Lĩnh; ${n} chỉ có ${ts} Thống nên hơi phí.`];
- if(t.B)return['Hợp',`Binh đao hợp tướng ${w} Võ.`];
- if(t.M)return['Hợp',`Mưu lược hợp tướng ${z} Trí.`];
- return['Hợp','Chiến pháp hỗ trợ, không phụ thuộc hệ sát thương.'];
-}
+// ---- ma trận độ hợp tướng × chiến pháp ----
+// hồ sơ chiến pháp SKP đọc tay từ mô tả (sources/skill_profile.csv → scripts/skill_profile.py): hệ sát thương, chỉ số chi phối,
+// chỉ số hồi quân, thẻ (atk sau đánh thường, act tăng chủ động, tank chịu đòn, selfcc tự khóa người mang, mdps/bdps cần gây hệ đó).
+// Luật game: binh đao ăn Võ, mưu lược và hồi quân ăn Trí (trừ khi mô tả ghi khác), Thống giảm sát thương nhận, Tốc quyết định ra đòn trước.
+// Chỉ huy không sợ khống chế; chủ động bị Hết Kế chặn; truy kích cần đánh thường nên sợ Tước Vũ Khí.
+const SKN={V:'Võ',T:'Trí',H:'Thống',S:'Tốc',hi:'Võ/Trí cao hơn'},FRK={'Hợp':0,'Tạm được':1,'Không hợp':2};
+const skProf=sk=>SKPF[sk]||SKPF[String(sk).split(' · ')[0]]||null;
+const HTG={};function heroTg(n){if(HTG[n])return HTG[n];const hc=HCI[n]||{},r=hc.role||[],tx=[hc.ownDesc,...(hc.gold||[]).map(g=>g[1])].join(' ');
+ return HTG[n]={act:hc.ownType==='Chủ động'||/tỉ lệ phát động|chiến pháp chủ động|Chủ Động tự mang/i.test(tx),atk:r.some(x=>/Truy kích/.test(x))||/Liên Kích|đánh thường thêm|truy kích/i.test(tx),
+  tank:r.some(x=>/Phòng ngự|Phản kích/.test(x))||/Khiêu Khích|Phản Kích/.test(tx),heal:r.includes('Hồi binh'),noact:/Tự Hết Kế/i.test(tx),carry:!r.includes('Phụ trợ')&&r.some(x=>/^(Binh đao|Mưu lược|Truy kích|Văn võ)/.test(x))}}
+function skMatch(n,sk){
+ const s=SCI[sk],p=skProf(sk);if(!s||s.stub||!p)return{v:'Tạm được',why:'Chưa có dữ liệu chiến pháp này',sc:50};
+ const st=HCI[n]?.st;if(!st)return{v:'Tạm được',why:'Chưa có chỉ số tướng để đối chiếu',sc:50};
+ const[V,T,H,S]=st,val={V,T,H,S,hi:Math.max(V,T)},top=Math.max(V,T,H),tg=heroTg(n),t=p.tags||[],why=[];let v='Hợp';
+ const dn=(nv,m)=>{if(FRK[nv]>FRK[v])v=nv;why.push(m)};
+ let ws=0,acc=0;for(const[k,x]of Object.entries(p.w||{})){acc+=x*(k==='S'?Math.min(1,S/90):val[k]/top);ws+=x}
+ let sc=ws?100*acc/ws:75;
+ const lean=(need,k1,k2)=>{const a=val[k1],b=val[k2];if(b-a>=20)dn('Không hợp',`${need} ăn theo ${SKN[k1]} Lực, mà ${n} thiên ${SKN[k2]} (${b} ${SKN[k2]} / ${a} ${SKN[k1]})`);else if(b-a>=10)dn('Tạm được',`${need} trên tướng hơi thiên ${SKN[k2]} (${b} ${SKN[k2]} / ${a} ${SKN[k1]})`)};
+ if(p.dmg==='B'||t.includes('bdps'))lean('Sát thương binh đao','V','T');
+ if(p.dmg==='M'||t.includes('mdps'))lean('Sát thương mưu lược','T','V');
+  if(p.heal&&!p.dmg){const h=p.heal;
+  if(h==='T'){if(V-T>=30||T<70)dn('Không hợp',`Hồi quân ăn theo Trí Lực, mà ${n} chỉ có ${T} Trí`);else if(T<80)dn('Tạm được',`Hồi quân ăn theo Trí Lực; ${n} có ${T} Trí nên lượng hồi vừa phải`)}
+  else if(h==='H'&&H<75)dn('Tạm được',`Hồi quân ăn theo Thống Lĩnh; ${n} chỉ có ${H} Thống`);
+  else if(h==='TH'&&T+H<160)dn('Tạm được',`Hồi quân ăn theo Trí và Thống; ${n} có ${T} Trí / ${H} Thống`)}
+ if(!p.dmg&&!p.heal&&ws){const k=Object.entries(p.w).sort((a,b)=>b[1]-a[1])[0][0];
+  if(k==='V'||k==='T'){const o=k==='V'?'T':'V',g=val[o]-val[k],self=t.includes('dps')||t.includes('atk');
+   if(g>=30&&self)dn('Không hợp',`Hiệu quả ăn theo ${SKN[k]} Lực của người mang, mà ${n} thiên ${SKN[o]} (${val[o]} / ${val[k]})`);else if(g>=20)dn('Tạm được',`Hiệu quả ăn theo ${SKN[k]} Lực, ${n} thiên ${SKN[o]} (${val[o]} / ${val[k]})`)}
+  if(k==='H'&&H<0.85*top&&H<95)dn('Tạm được',`Hiệu quả ăn theo Thống Lĩnh; ${n} chỉ có ${H} Thống`)}
+ if(t.includes('taunt')&&!tg.tank&&H<0.85*top)dn('Tạm được',`Chiến pháp Khiêu Khích kéo đòn về người mang, nên cho tướng Thống cao đứng trước; ${n} có ${H} Thống`);
+ if(v==='Không hợp'&&t.includes('util')){v='Tạm được';why.push('meta vẫn đặt lên tướng lệch chỉ số để lấy hiệu ứng trạng thái, chấp nhận sát thương thấp')}
+ if(t.includes('selfcc')&&tg.carry)dn('Tạm được',`Chiến pháp tự khóa người mang (không đánh thường/không phát động), không nên đặt lên tướng gây sát thương chính`);
+ if(s.t==='Chủ động'&&tg.noact)dn('Tạm được',`Chiến pháp riêng của ${n} tự gây Hết Kế cho bản thân, chiến pháp chủ động mang theo sẽ bị khóa vài hiệp đầu`);
+ if(t.includes('atk')&&tg.atk){sc+=10;why.push(`${n} hay đánh thường/có Liên Kích nên truy kích phát động nhiều`)}
+ if(t.includes('act')&&tg.act){sc+=10;why.push(`${n} có hiệu ứng tăng chiến pháp chủ động`)}
+ if(t.includes('tank')&&tg.tank)sc+=8;if(p.heal&&tg.heal)sc+=8;
+ if(s.t==='Chủ động'&&tg.act)sc+=4;
+ if(!why.length)why.push(p.dmg==='ally'?'Sát thương do đồng minh Võ/Trí cao nhất gây ra, không phụ thuộc chỉ số người mang':p.dmg==='B'?`Binh đao hợp tướng ${V} Võ`:p.dmg==='M'?`Mưu lược hợp tướng ${T} Trí`:p.dmg==='hi'||p.dmg==='BM'?`Hợp tướng ${V} Võ / ${T} Trí`:p.heal?`Hồi quân hợp chỉ số ${n}`:ws?`Hợp chỉ số ${n}`:'Chiến pháp hỗ trợ số cố định, tướng nào mang cũng được');
+ sc=Math.round(v==='Không hợp'?Math.min(sc,30):v==='Tạm được'?Math.min(sc,65):sc);
+ return{v,why:why.join('; '),sc}}
+function fit(n,sk){const r=skMatch(n,sk);return Object.assign([r.v,r.why+'.'],{sc:r.sc})}
+// hạng gợi ý = độ hợp chỉ số (sc) + phẩm chất (Cam +10 / Lam −10) + độ phổ biến toàn meta (≤20) + số lần chính tướng này mang chiêu đó trong đội hình nguồn (pc, ≤25)
+function skRank(n,sk,pc){const r=skMatch(n,sk),c=SCI[sk]||{};return{...r,pc,rk:Math.round(r.sc+(c.q==='Cam'?10:c.q==='Lam'?-10:0)+Math.min(20,6*Math.log2(1+(c.cnt||0)/20))+Math.min(25,8*Math.log2(1+pc)))}}
+let HPC=null;const pairCnt=(hn,sk)=>{if(!HPC){HPC={};for(const x of LALL)for(const h of x.heroes)for(const z of h.sk||[])for(const t of splitSk(z))HPC[h.n+'|'+t]=(HPC[h.n+'|'+t]||0)+1}return HPC[hn+'|'+sk]||0};
+// chiến pháp nên mang theo từng loại: chỉ lấy Hợp, hoặc meta đã dùng trên chính tướng này; bỏ chiêu tự mang của tướng
+const SKTY=['Chỉ huy','Chủ động','Truy kích','Bị động'];let OWNSK=null;
+function skBest(n,k=5){OWNSK??=new Set(HCAT.map(h=>h.own).filter(Boolean));const o={};SKTY.forEach(t=>o[t]=[]);
+ for(const c of SCAT){if(c.stub||OWNSK.has(c.n)||!o[c.t])continue;const r=skRank(n,c.n,pairCnt(n,c.n));if(r.v==='Hợp'||r.pc&&r.v!=='Không hợp')o[c.t].push({n:c.n,...r})}
+ for(const t of SKTY)o[t]=o[t].sort((x,y)=>y.rk-x.rk).slice(0,k);return o}
 const lbl=v=>`<span class="lb lb-${v==='Hợp'?'ok':v==='Không hợp'?'bad':'mid'}">${v}</span>`;
 function curPrune(c,have){if(!c)return c;const SK=Object.keys(SCI);
  return c.replace(/(<br>)?• <b>Nên kiếm:<\/b> ([^<]*)/,(m,br,t)=>{const ps=t.replace(/\.\s*$/,'').split(/, và |, | và /);const keep=ps.filter(p=>!SK.some(n=>p.includes(n)&&(have.has(n)||mysk.has(n))));
@@ -2446,6 +2481,8 @@ function simDiag(S,TA,TB){const L=[];
  L.push(`Binh chủng: A ${trSum(TA)} · B ${trSum(TB)}. A khắc B ở ${ab}/${np} cặp tướng, bị B khắc ${ba}/${np} cặp${ab>ba?' — <b>A lợi thế binh chủng</b>.':ba>ab?' — <b>B lợi thế binh chủng</b>, A nên thử đổi tướng sang binh chủng khắc lại (xem gợi ý bên dưới).':'.'}`);
  const mf=T=>T.heroes.flatMap(h=>h.sks.filter(x=>x.n!==HCI[h.n]?.own).map(x=>skFit(h.n,x.n)).filter(f=>!f.ok).map(f=>f.why));const ma=mf(TA),mb=mf(TB);
  if(ma.length||mb.length)L.push(`<b>Chiến pháp không hợp chỉ số tướng</b> (sát thương/hồi máu sẽ thấp): ${[ma.length?'A — '+ma.map(esc).join('; '):'',mb.length?'B — '+mb.map(esc).join('; '):''].filter(Boolean).join(' · ')}.`);
+ const tyb=(T,lab)=>{const c={};for(const h of T.heroes)for(const x of h.sks){const t=SCI[x.n]?.t||(x.n===HCI[h.n]?.own?HCI[h.n]?.ownType:'');if(t)c[t]=(c[t]||0)+1}const w=[];if((c['Chủ động']||0)>=6)w.push(`${c['Chủ động']} chiến pháp chủ động — đối thủ có Hết Kế sẽ khóa phần lớn sát thương, nên đổi bớt sang chỉ huy/bị động`);if((c['Truy kích']||0)>=4)w.push(`${c['Truy kích']} chiến pháp truy kích — sợ Tước Vũ Khí, và chỉ tướng hay đánh thường mới phát động đều`);return w.length?`${lab}: ${w.join('; ')}`:''};const tb=[tyb(TA,'A'),tyb(TB,'B')].filter(Boolean);
+ if(tb.length)L.push(`<b>Cơ cấu loại chiến pháp</b> — ${tb.join(' · ')}.`);
  const un=T=>T.heroes.flatMap(h=>h.sks.filter(x=>!x.ok).map(x=>x.n));const ua=un(TA),ub=un(TB);
  if(ua.length||ub.length)L.push(`Chiêu máy chưa đọc được nên không tính: ${[ua.length?'A — '+ua.map(esc).join(', '):'',ub.length?'B — '+ub.map(esc).join(', '):''].filter(Boolean).join('; ')}. Đội có chiêu ⚠ bị đánh giá thấp hơn thực tế.`);
  const top=sd=>{const m={};for(const[k,v]of Object.entries(S.dmg))if(k.startsWith(sd+'|')){const n=k.split('|')[1];m[n]=(m[n]||0)+v}const t=Object.values(m).reduce((x,y)=>x+y,0)||1;return Object.entries(m).sort((x,y)=>y[1]-x[1]).map(([n,v])=>`${esc(n)} ${Math.round(v/t*100)}%`).join(' · ')||'–'};
@@ -2456,9 +2493,9 @@ function simDiag(S,TA,TB){const L=[];
 // ---- độ hợp chiến pháp với chỉ số tướng: cùng luật fit() của Kế hoạch (binh đao ăn Võ, mưu lược ăn Trí, lệch ≥20 là Không hợp) ----
 // ngoại lệ: nguồn có ghi tướng này dùng chiêu đó (vd. tướng Trí mang Bát Chiến để gây Sợ Hãi)
 let HUSE=null;
-function skFit(hn,n){if(!hn||!n||n===HCI[hn]?.own)return{ok:true};
+function skFit(hn,n){if(!hn||!n||n===HCI[hn]?.own)return{ok:true,best:true};
  if(!HUSE){HUSE={};for(const x of LALL)for(const h of x.heroes){const u=(HUSE[h.n]??=new Set());for(const z of h.sk||[])for(const t of splitSk(z))u.add(t)}for(const hc of HCAT)for(const z of hc.carry||[])for(const t of splitSk(z))(HUSE[hc.n]??=new Set()).add(t)}
- if(HUSE[hn]?.has(n))return{ok:true};const[v,why]=fit(hn,n);return v==='Không hợp'?{ok:false,why:`${hn} + ${n}: ${why.replace(/\.$/,'')}`}:{ok:true}}
+ const[v,why]=fit(hn,n),u=!!HUSE[hn]?.has(n);if(u)return{ok:true,best:v!=='Không hợp'};return v==='Không hợp'?{ok:false,why:`${hn} + ${n}: ${why.replace(/\.$/,'')}`}:{ok:true,best:v==='Hợp'}}
 // ---- gợi ý cải thiện: thử đổi từng thứ, sàng 30 trận, kiểm lại 400 trận, ghép gói ----
 let SKP=null,TLP=null;
 function optCands(C,kho){
@@ -2467,7 +2504,7 @@ function optCands(C,kho){
  for(const f of Object.keys(FX))if(f!==C.fc)add('Trận hình',`Trận hình ${C.fc} → ${f}`,['fc'],x=>{x.fc=f});
  C.h.forEach((h,i)=>{
   if(!trp(HCI[h.n]?.troop))for(const t of TRS)if(t!==h.tr)add('Binh chủng',`${h.n}: ${h.tr||'–'} → ${t}`,['tr'+i],x=>{x.h[i].tr=t});
-  for(const f of['s1','s2']){const wn=!skOk(h[f]);for(const c of SKP){if(used.has(c)||kho&&mysk.size&&!mysk.has(c)||!skFit(h.n,c).ok)continue;add('Chiến pháp',`${h.n}: ${h[f]||'(ô trống)'} → ${c}`,[f+i],x=>{x.h[i][f]=c},wn)}}
+  for(const f of['s1','s2']){const wn=!skOk(h[f]);for(const c of SKP){if(used.has(c)||kho&&mysk.size&&!mysk.has(c)||!skFit(h.n,c).best)continue;add('Chiến pháp',`${h.n}: ${h[f]||'(ô trống)'} → ${c}`,[f+i],x=>{x.h[i][f]=c},wn)}}
   const hb=[h.b1,h.b2,h.b3],g1=h.b1&&TLI[fold(h.b1)]?.kind!=='Thường';
   for(const f of g1?['b2','b3']:['b1','b2','b3'])for(const n of TLP){if(hb.includes(n))continue;add('Thao lược',`${h.n}: ${h[f]||'(ô trống)'} → ${n}`,[f+i],x=>{x.h[i][f]=n})}
   for(const t of goldOf(h.n))if(t.n!==h.b1&&Object.keys(t.m||{}).length)add('Thao lược',`${h.n}: ${h.b1||'(ô trống)'} → ${t.n} (Kim Thư)`,['b1'+i],x=>{x.h[i].b1=t.n});
@@ -2899,7 +2936,7 @@ function setSeason(v){{const e=$('toast');if(e){e.className='';clearTimeout(toas
  renderStats();renderSrc();renderList();renderCombo();
  renderOwnSum();const id=(location.hash||'#doi-hinh').slice(1);if(id==='ke-hoach'){if(!plan.length&&owned.size&&!pClr().has(SEASON))autoPlan();else renderPlan()}if(id==='tuong'){renderTier();renderHB();renderProf(PROFN)}if(id==='kho')renderKho();if(id==='cam-nang')renderCN();if(id==='mo-phong'){mpReset();renderMP()}}
 Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),fetch('assets/heroes/map.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,pm])=>{PORT=pm;
- LALL=d.L;L=LALL.filter(inSeason);FAC=d.FAC;KHG=d.KHG||null;DT=d.DT||[];HCAT=d.HC;SCAT=d.SC;BD=(d.BD||[]).map(b=>({...b,m:(b.m||[]).map(n=>String(n).replace(/^(.+?) \(SP\)$/,'SP $1'))}));
+ LALL=d.L;L=LALL.filter(inSeason);FAC=d.FAC;KHG=d.KHG||null;DT=d.DT||[];HCAT=d.HC;SCAT=d.SC;SKPF=d.SKP||{};BD=(d.BD||[]).map(b=>({...b,m:(b.m||[]).map(n=>String(n).replace(/^(.+?) \(SP\)$/,'SP $1'))}));
  HCAT.forEach(h=>HCI[h.n]=h);SCAT.forEach(s=>SCI[s.n]=s);{const A=d.SKA||{},mv=n=>{let c=String(n).replace(/^(.+) · Diễn Nghĩa$/,'$1 · Diễn');const m=c.match(/^(.+?)( · .+)?$/);return A[m[1]]?A[m[1]].split(' · ')[0]+(m[2]||''):c};let ch=false;for(const n of[...mysk]){const v=mv(n);if(v!==n){mysk.delete(n);mysk.add(v);ch=true}}if(ch)try{localStorage.setItem(PK('skills'),JSON.stringify([...mysk]))}catch(_){}}TL=d.TL||[];TL.forEach(t=>TLI[fold(t.n)]=t);
  {const C0=p=>{let c=String(p).replace(/^chuyên\s*·\s*/i,'').replace(/\s*\(\s*dùng chung\s*\)\s*/gi,' ').replace(/\(\s*\d+\s*cấp\s*\)/gi,'').replace(/\*+/g,'').replace(/\s+/g,' ').trim();const m=c.match(/^(Diễn Nghĩa|Ảnh|Diễn|Kính)\s*·\s*(.+)$/);if(m)c=m[2]+' · '+m[1];return c};
   const AN=new Set(SCAT.map(c=>c.n));for(const x of LALL)for(const h of x.heroes)for(const z of h.sk||[])for(const p of splitSk(z))AN.add(C0(p));

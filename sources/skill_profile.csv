@@ -1,0 +1,152 @@
+n,dmg,w,heal,tags,note
+Né Tránh Nhuệ Khí,,,,,giảm sát thương bản thân + 1 đồng đội; số cố định
+Bóc Lột Tàn Nhẫn,,H2,H,tank deb,tự hồi theo Thống sau khi gây bất lợi: hợp tướng có chiêu gây trạng thái
+Không Thể Ngăn Chặn,,,,dps,tăng sát thương gây ra (mọi hệ); Phá Giáp chỉ cho binh đao
+Bát Chiến,B,V3,,util,meta hay đặt lên tướng Trí để lấy Sợ Hãi toàn địch
+Thanh Nang Cấp Cứu,,T2,T,,hồi quân mặc định ăn Trí
+Mặc Giáp Cầm Binh,,,,,hồi quân nhỏ theo Thống; giá trị chính là giảm binh đao và đòn thêm của đồng minh Võ cao nhất
+Đẩy Lùi Quân Thù,,T3,T,,giảm sát thương và hồi quân đều ăn Trí
+Uy Danh Hiển Hách,B,V3,,,
+Liệu Sự Như Thần,M,T3,,,
+Vạch Đường Chỉ Lối,ally,,,,sát thương do đồng minh Võ/Trí cao nhất gây; người mang không quan trọng
+Hết Lòng Tương Trợ,,H2,H,tank,kích hoạt khi người mang bị đánh
+Càng Thắng Càng Mạnh,,hi2,,dps,cộng Võ/Trí theo loại sát thương người mang gây
+Binh Quý Thần Tốc,B,V3 S1,,atk,ăn thêm Chủ Động (tốc)
+Vững Như Bàn Thạch,,H2,,tank taunt,Khiêu Khích
+Nước Dìm Bảy Quân,B,V3,,,khống chế theo tỉ lệ Võ người mang
+Đúc Giáp Hạ Khiên,,,,,
+Lửa Rực Đốt Doanh,M,T3,,,
+Xả Thân Vì Nghĩa,,,,selfcc,người mang bị Kinh Sợ 2 hiệp: tránh đặt lên chủ lực
+Gió Lành Trừ Bệnh,,T2,T,,
+Dồn Sức Chờ,,,,,
+Cuồng Phong Nổi Lên,M,T3,,,
+Đánh Bất Ngờ,M,T3,,,
+Thế Chẻ Tre,B,V3,,,
+Kim Thành,,,,,
+Chí Lớn Vượt Khó,,,,,
+Hiểu Rõ Thực Hư,M,T3,,,
+Kỳ Môn Độn Giáp,M,T3,,,
+Chặn Đường Lương Địch,M,T3,,,
+Trảm Tướng Đoạt Cờ,B,V3,,,
+Thiết Kỵ Càn Quét,B,V3,,atk,
+Bách Chiến Bất Bại,,,,,
+Hiền Tài Phò Tá,,T2,,mdps,cần người mang gây sát thương mưu lược
+Khinh Trang Chi Viện,,,,atk,
+Vượt Khó Diệt Địch,B,V3,,bdps,cần gây nhiều lần binh đao
+Dũng Quán Tam Quân,B,V3,,atk,
+Kỳ Chính Tương Sinh,M,T3,T,,
+Lập Kế,,T2,,,mức đổi chỉ số ăn Trí
+Thần Linh Giúp Sức,,,,act,tăng tỉ lệ và sát thương chiến pháp chủ động của người mang
+Văn Võ Song Toàn,BM,V2 T2,,,
+Dũng Cảm Vô Song,B,V3,,atk,
+Nói Cười Diệt Địch,M,T3,,,
+Giấu Mình Chờ Thời,,T2,,act mdps,
+Tập Kích Bất Ngờ,B,V3,,atk,
+Tùy Địch Ứng Biến,,T1 H1,,tank,kích hoạt khi người mang nhận sát thương
+Bẻ Gãy Mũi Nhọn,,H2,,,
+Quét Sạch Quân Thù,B,V3,,atk,
+Từng Bước Vững Chắc,,H2,,tank,
+Thay Gân Đổi Cốt,,hi2,hi,dps,
+Sét Đánh Trên Đầu,M,T3,,,
+Lấy Tĩnh Chế Động,,,,tank selfcc,hiệp lẻ không đánh thường; hiệp chẵn không phát động chủ động
+Đột Kích Ngàn Dặm,B,V3 S2,,atk,ăn chênh lệch Chủ Động (tốc)
+Quan Sát Tinh Tường,,T2,T,,
+Lửa Cháy Ngút Trời,BM,V2 T2,,,
+Phá Trận Giải Vây,B,V3,,,
+Phục Binh Tứ Bề,B,V3,,,
+Đồng Lòng Vượt Khó,,T2 H2,TH,,
+Vườn Không Nhà Trống,,H2,,tank taunt,Khiêu Khích
+Bắn Kích Viên Môn,B,V3,,atk back,
+Răn Trước Ngừa Sau,M,T3,T,,
+Phá Đê Diệt Địch,M,T3,,,
+Nhìn Người Chọn Thế,,,,,
+Xông Trận Uống Máu,,V2,,tank,kích hoạt khi bị đánh: hợp tướng Võ đứng trước
+Đột Kích Linh Hoạt,B,V3,,,
+Biết Người Khéo Dùng,,T2,,,
+Không Thành Kế,,,,,
+Vững Như Thành Đồng,,H3,,tank taunt,Khiêu Khích theo Thống
+Dáng Vẻ Dũng Mãnh,,V2,,atk dps,Liên Kích: thêm đánh thường (binh đao)
+Mưu Đánh Kho Lương,M,T3,,atk,
+Vận Trí Bày Mưu,,T2,,atk mdps,
+Gió Cuốn Mây Tàn,B,V3,,,
+Khuất Phục Quân Thù,,,,,
+Một Kế Quyết Thắng,M,T3,,,
+Khéo Lập Thiên Tai,M,T3,,,
+Kinh Thiên Vĩ Địa,M,T3,,,
+Chặn Địch Trước Trận,,S2 T1,TS,tank,
+Thừa Cơ Xâm Nhập,B,V3,,atk util,đặt Suy Yếu
+Trời Vàng Mê Hoặc,M,T3,,,
+Uống Rượu Ca Hát,,T2,T,,
+Rèn Giáp Luyện Quân,,V2,,tank,Phản Kích là binh đao
+Thu Quân Nghỉ Ngơi,,T2,T,,
+Dùng Mưu Ly Gián,M,T3,,,
+Tính Kỹ Mới Đánh,M,T3,,atk,
+Gió Thổi Lửa Bùng,,V1 T1,,,
+Mượn Gió Bẻ Măng,BM,V2 T2,,,
+Điều Hòa Âm Dương,,T2,T,tank,
+Bó Tay Bất Lực,M,T3,,,
+Đoạt Khí Ba Quân,,,,atk,
+Rồng Ẩn Dưới Vực,hi,hi3,,selfcc,3 hiệp đầu không đánh thường
+Rút Đao Đối Đầu,,hi2,,act,
+Càn Trận Phá Quân,hi,hi3,,,
+Dùng Mưu Chiến Thắng,M,T3,,,
+Tập Kích Thần Tốc,B,V3,,,
+Mai Phục Mười Phía,B,V3,,,
+Phá Đội Hình Địch,B,V3,,atk,
+Phá Quân Đánh Địch,B,V3,,,
+Truy Đuổi Không Tha,B,V3,,,
+Trừng Mắt Cầm Mâu,,,,,hiệu ứng ăn Võ của đồng minh giữ Hoành Mâu
+Bẻ Giáo Đoạt Gươm,B,V3,,,
+Đột Kích Giữa Trận,B,V3,,atk,
+Văn Trị Võ Công,BM,V2 T2,,,
+Biến Hóa Khôn Lường,M,T3,,,
+Đuổi Giặc Cùng Đường,,V2,,,"kích hoạt khi gây mưu lược nhưng phần thưởng là đánh thường (binh đao, ăn Võ)"
+Mưu Sâu Tính Kỹ,,T1,,,
+Thừa Thế Ra Tay,B,V3,,,
+Vạn Quân Lùi Bước,B,V3,,atk,
+Hỏa Vũ,B,V3,,util,meta hay đặt lên tướng Trí để lấy Hỏa Công toàn địch
+Ân Uy Song Hành,M,T2 H1,,,
+Dựng Cờ Khởi Nghĩa,B,V3,,,
+Lo Xa Phòng Bị,M,T3,,,
+Như Tắm Gió Xuân,,H2,H,tank,tự hồi mỗi hiệp
+Dạ Tập,B,V3 S1,,atk,
+Dũng Liệt Lúc Nguy,,V2,,tank,Phản Kích là binh đao
+Lặng Lẽ Đánh Xa,M,T2,,,
+Nghênh Địch,B,V3,,,
+Sừng Sững Bất Động,,T1 H1,TH,,
+Thần Lược Ứng Biến,M,T3,T,,
+Chiến Dưỡng Chiến,,V2,V,atk,tự hồi ăn Võ
+Cuồng Phong Diệt Địch,B,V3,,,
+Dụ Địch Vào Sâu,,S1,,tank taunt,Khiêu Khích
+Kế Hay Liên Tiếp,M,T3,,atk,
+Trọng Dụng Hiền Tài,,,,,
+Văn Thao Võ Lược,BM,V2 T2,,atk,
+Vui Quên Đất Thục,,H2,,,
+Bày Mưu Tính Kế,M,T3,,,
+Bắn Ngựa,,,,atk,
+Bắn Người,B,V3,,atk,
+Cường Tập,,V2,,atk,lặp lại đòn đánh thường (binh đao)
+Đoạn Hậu,,H1,,tank,
+Hổ Bộ Liên Hoàn,B,V3,,atk,
+Khai Trí,,,,,
+Khích Lệ,,,,,
+Lén Qua Âm Bình,,,,,
+Mưu Trí,M,T3,,,
+Phá Trận,,,,atk,
+Tâm Sự,,,,,
+Thừa Cơ Lẻn Vào,M,T3,,atk,
+Trí Phá Ngàn Quân,M,T3,,atk,
+Trọng Kích,B,V3,,atk,
+Võ Dũng,,V2,,dps,cộng Võ phẳng: chỉ có ích với tướng đánh bằng Võ
+Xuất Kích,B,V3,,,
+Đẩy Lùi Quân Thù · Ảnh,,T3,T,,nhãn Binh đao nhưng mô tả ăn Trí
+Tinh La Kỳ Bố,,T2,,,
+Đồ Mi Tâm Kế,ally,,,,đòn do đồng minh Trí cao nhất gây
+Trực Gián Cố Chính,,T3,T,,
+Xảo Sách Dẫn Phong,M,T3,,atk,
+Phong Cấp Vũ Hối,M,T3,T,act,
+Binh Động Nhược Thần,,H3,,tank,sát thương ăn chênh lệch Thống
+Thái Bình Dư Hưởng,M,T3,,,
+Vi Sư Tất Khuyết,M,T3 H1,,,
+Tính Toán Hoàn Hảo,,T1,,act,
+Thập Nhị Kỳ Sách,M,T3,,,
