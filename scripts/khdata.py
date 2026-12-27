@@ -1,7 +1,7 @@
 import os as _os;HERE=_os.path.dirname(_os.path.abspath(__file__));SITE=_os.path.join(HERE,'..','site');WORK=_os.environ.get('TQC_WORK','/tmp')  # repo-relative site, scratch dir from $TQC_WORK
 import json,re,csv
 T=json.load(open(f'{WORK}/kh/teams.json'));D=json.load(open(f'{SITE}/data.json'))
-AL={'Công Kỳ Bất Bị':'Tập Kích Bất Ngờ','Vịnh Ca Thưởng Tửu':'Uống Rượu Ca Hát','Trù Hoạch':'Bày Mưu Tính Kế','Vạn Phu Mạc Đương':'Dũng Cảm Vô Song','Thúc Thủ Vô Sách':'Bó Tay Bất Lực','Khéo Dùng Thiên Tai':'Khéo Lập Thiên Tai','Phá Quân Tập Địch':'Phá Quân Đánh Địch','Phong Quyển':'Gió Cuốn Mây Tàn','Phất Cờ Khởi Nghĩa':'Dựng Cờ Khởi Nghĩa','Kế Tập':'Mưu Đánh Kho Lương','Như Gió Xuân':'Như Tắm Gió Xuân','Kim Thành':'Kim Thành Thang Trì'}
+AL={'Công Kỳ Bất Bị':'Tập Kích Bất Ngờ','Vịnh Ca Thưởng Tửu':'Uống Rượu Ca Hát','Trù Hoạch':'Bày Mưu Tính Kế','Vạn Phu Mạc Đương':'Dũng Cảm Vô Song','Thúc Thủ Vô Sách':'Bó Tay Bất Lực','Khéo Dùng Thiên Tai':'Mượn Lực Thiên Tai','Phá Quân Tập Địch':'Phá Quân Đánh Địch','Phong Quyển':'Gió Cuốn Mây Tàn','Phất Cờ Khởi Nghĩa':'Dựng Cờ Khởi Nghĩa','Kế Tập':'Mưu Đánh Kho Lương','Như Gió Xuân':'Như Tắm Gió Xuân','Kim Thành':'Kim Thành Thang Trì'}
 def fixsk(v):
     v=v.replace('\n',' / ')
     parts=[p.strip() for p in re.split(r'\s*/\s*|\s*>\s*',v) if p.strip()]

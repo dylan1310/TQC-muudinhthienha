@@ -9,7 +9,7 @@ Usage: python3 scripts/fix_kh_sk.py [input data.json]  (writes site/data.json)
 import json, re, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AL={'Công Kỳ Bất Bị':'Tập Kích Bất Ngờ','Vịnh Ca Thưởng Tửu':'Uống Rượu Ca Hát','Trù Hoạch':'Bày Mưu Tính Kế','Vạn Phu Mạc Đương':'Dũng Cảm Vô Song','Thúc Thủ Vô Sách':'Bó Tay Bất Lực','Khéo Dùng Thiên Tai':'Khéo Lập Thiên Tai','Phá Quân Tập Địch':'Phá Quân Đánh Địch','Phong Quyển':'Gió Cuốn Mây Tàn','Phất Cờ Khởi Nghĩa':'Dựng Cờ Khởi Nghĩa','Kế Tập':'Mưu Đánh Kho Lương','Như Gió Xuân':'Như Tắm Gió Xuân','Kim Thành':'Kim Thành Thang Trì'}
+AL={'Công Kỳ Bất Bị':'Tập Kích Bất Ngờ','Vịnh Ca Thưởng Tửu':'Uống Rượu Ca Hát','Trù Hoạch':'Bày Mưu Tính Kế','Vạn Phu Mạc Đương':'Dũng Cảm Vô Song','Thúc Thủ Vô Sách':'Bó Tay Bất Lực','Khéo Dùng Thiên Tai':'Mượn Lực Thiên Tai','Phá Quân Tập Địch':'Phá Quân Đánh Địch','Phong Quyển':'Gió Cuốn Mây Tàn','Phất Cờ Khởi Nghĩa':'Dựng Cờ Khởi Nghĩa','Kế Tập':'Mưu Đánh Kho Lương','Như Gió Xuân':'Như Tắm Gió Xuân','Kim Thành':'Kim Thành Thang Trì'}
 def fixsk(v):
     v=v.replace('\n',' / ')
     parts=[p.strip() for p in re.split(r'\s*/\s*|\s*>\s*',v) if p.strip()]

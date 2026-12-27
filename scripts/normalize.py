@@ -38,8 +38,8 @@ SK_ALIAS = {
     'Bạt Đao': 'Rút Đao Đối Đầu', 'Mưu Nhi Hậu Động': 'Tính Kỹ Mới Đánh',
     'Mưu Rồi Mới Động': 'Tính Kỹ Mới Đánh', 'Kính Mưu Nhi': 'Tính Kỹ Mới Đánh · Kính',
     'Vững Như Núi': 'Sừng Sững Bất Động', 'Phòng Bị Từ Sớm': 'Lo Xa Phòng Bị',
-    'Mượn Lực Thiên Tai': 'Khéo Lập Thiên Tai', 'Khéo Dùng Thiên Tai': 'Khéo Lập Thiên Tai',
-    'Thiên Tai': 'Khéo Lập Thiên Tai', 'Vạn Quân Tị Dịch': 'Vạn Quân Lùi Bước',
+    'Mượn Lực Thiên Tai': 'Mượn Lực Thiên Tai', 'Khéo Dùng Thiên Tai': 'Mượn Lực Thiên Tai',
+    'Thiên Tai': 'Mượn Lực Thiên Tai', 'Vạn Quân Tị Dịch': 'Vạn Quân Lùi Bước',
     'Duệ Lự Hợp Đồ': 'Mưu Sâu Tính Kỹ', 'Đoạn Qua Đoạt Phong': 'Bẻ Giáo Đoạt Gươm',
     'Hoàng Thiên Họa Tâm': 'Trời Vàng Mê Hoặc', 'Hoàng Thiên Hoặc Tâm': 'Trời Vàng Mê Hoặc',
     'Lạc Bất Tư Thục': 'Vui Quên Đất Thục', 'Lạc Bất': 'Vui Quên Đất Thục',
@@ -53,8 +53,18 @@ SK_ALIAS = {
     'Thập Diện': 'Mai Phục Mười Phía', 'Nhiệm Nhân Trạch Thế': 'Nhìn Người Chọn Thế',
     'Diễn Nghĩa Nhậm Nhân': 'Nhìn Người Chọn Thế · Diễn', 'Diễn Nghĩa Vương Tá': 'Hiền Tài Phò Tá · Diễn',
 }
+# Catalog renames (sources/skill_renames.csv, applied by scripts/rename_skills.py): old name -> new name,
+# merged into SK_ALIAS so team sheets and saved kho names follow; chains (A->B, B->C) resolve to the last name.
+import csv as _csv
+_REN = {r['old'].strip(): r['new'].strip() for r in _csv.DictReader(open(os.path.join(ROOT, 'sources', 'skill_renames.csv'), encoding='utf-8')) if r['old'].strip()}
+def _final(n, seen=()):
+    b = n.split(' · ')[0]
+    return _final(_REN[b] + n[len(b):], seen + (b,)) if b in _REN and b not in seen else n
+SK_ALIAS = {k: _final(v) for k, v in SK_ALIAS.items()}
+SK_ALIAS.update({o: _final(n) for o, n in _REN.items()})
+SK_ALIAS = {k: v for k, v in SK_ALIAS.items() if k != v}
 # Catalog names map to themselves so a short alias inside one ("Thiên Tai" in
-# "Khéo Lập Thiên Tai") is never rewritten: this keeps the script idempotent.
+# "Mượn Lực Thiên Tai") is never rewritten: this keeps the script idempotent.
 _SK_ALL = {**{v.split(' · ')[0]: v.split(' · ')[0] for v in SK_ALIAS.values()}, **SK_ALIAS}
 SK_RE = re.compile(r'(?<!\w)(' + '|'.join(re.escape(k) for k in sorted(_SK_ALL, key=len, reverse=True)) + r')(?!\w)')
 # Strings in skill slots that are not skill names: replaced by "?" (unknown).
