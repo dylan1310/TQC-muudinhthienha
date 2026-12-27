@@ -10,6 +10,8 @@ One row per skill in SC: hand-read from the skill description.
          bdps / mdps (needs the holder to deal binh đao / mưu lược damage), deb (needs the holder to apply debuffs),
          dps (self damage amp), taunt (Khiêu Khích: wants a high-Thống front hero),
          util (meta also carries it on off-stat heroes for its status effect: off-stat is Tạm được, not Không hợp)
+Also fills missing hero stats (sgmdtx has no page for them) from sources/hero_stats_extra.csv,
+only where HC has no st: Võ, Trí, Thống, Tốc base values, same scale as sgmdtx.
 Run: python3 scripts/skill_profile.py
 """
 import csv, json, os, re, sys
@@ -37,5 +39,11 @@ miss = sorted(names - set(SKP))
 if miss: bad.append('missing profile: ' + ', '.join(miss))
 if bad: sys.exit('\n'.join(bad))
 D['SKP'] = SKP
+HCN = {h['n']: h for h in D['HC']}
+nst = 0
+for r in csv.DictReader(open(os.path.join(ROOT, 'sources', 'hero_stats_extra.csv'), encoding='utf-8')):
+    h = HCN.get(r['n'].strip())
+    if not h: sys.exit('unknown hero in hero_stats_extra.csv: ' + r['n'])
+    if not h.get('st'): h['st'] = [int(r[k]) for k in ('vo', 'tri', 'thong', 'toc')]; nst += 1
 json.dump(D, open(DJ, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print(len(SKP), 'skill profiles written')
+print(len(SKP), 'skill profiles written,', nst, 'hero stats filled')
